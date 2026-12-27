@@ -1,0 +1,4279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOEIC Part 5 集中ノック｜第3章：前置詞・接続詞</title>
+  <style>
+    /* =========================================================================
+       デザインシステム（第1章・第2章と完全統一・ライト / ダークモード対応）
+       ========================================================================= */
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+
+      --star: #f59e0b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.18s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #162032;
+      --bg-hover: #293548;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-strong: #475569;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.4);
+
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.35);
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.35);
+
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.35);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ヘッダー */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .brand-sub-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all var(--transition);
+      min-height: 38px;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.danger:hover {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    /* カード共通 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 収録状況バー */
+    .collection-banner {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .collection-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .collection-id-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #818cf8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 4カラムKPIカード */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .stat-value.accent { color: var(--primary); }
+    .stat-value.danger { color: var(--danger); }
+    .stat-value.star { color: var(--star); }
+
+    /* カテゴリ別・難易度別ミニバー */
+    .cat-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .cat-bar-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .cat-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cat-bar-rate {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .mini-fill.high { background: var(--success); }
+    .mini-fill.mid { background: var(--warning); }
+    .mini-fill.low { background: var(--danger); }
+
+    /* 難易度バッジ（回答後・サマリー・統計用） */
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .level-badge.lv1 {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .level-badge.lv2 {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .level-badge.lv3 {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .exp-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .exp-header-row .result-badge {
+      margin-bottom: 0;
+    }
+
+    /* 設定パネル */
+    .setting-group {
+      margin-bottom: 16px;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      min-height: 38px;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+
+    .start-area {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: all var(--transition);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      min-height: 50px;
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      min-height: 46px;
+    }
+
+    .secondary-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .match-hint {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .match-hint.error {
+      color: var(--danger);
+    }
+
+    /* =========================================================================
+       演習画面
+       ========================================================================= */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .badge.id-badge {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      min-height: 36px;
+      white-space: nowrap;
+    }
+
+    .bookmark-btn.active {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--star);
+    }
+
+    /* タイマー */
+    .timer-wrap {
+      margin-bottom: 14px;
+    }
+
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-sub);
+    }
+
+    .timer-value.urgent {
+      color: var(--danger);
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.1s linear, background-color 0.2s ease;
+    }
+
+    .timer-fill.urgent {
+      background: var(--danger);
+    }
+
+    /* 問題文 */
+    .question-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      font-size: 1.12rem;
+      line-height: 1.75;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .blank-highlight {
+      display: inline-block;
+      min-width: 84px;
+      padding: 0 10px;
+      margin: 0 4px;
+      text-align: center;
+      border-bottom: 3px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      border-radius: 6px 6px 2px 2px;
+      line-height: 1.4;
+    }
+
+    /* 選択肢 */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      min-height: 54px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--text-main);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--text-main);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .shortcut-hint {
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* 解説パネル */
+    .explanation-panel {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 18px;
+      margin-top: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-badge.correct {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .result-badge.wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .exp-block {
+      margin-bottom: 12px;
+    }
+
+    .exp-block:last-of-type {
+      margin-bottom: 16px;
+    }
+
+    .exp-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    .exp-point {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .exp-text {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* =========================================================================
+       結果サマリー画面
+       ========================================================================= */
+    .summary-hero {
+      text-align: center;
+      padding: 18px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .summary-score {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .summary-sub {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .summary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background-color var(--transition);
+    }
+
+    .review-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .review-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+
+    .review-mark {
+      font-weight: 900;
+      font-size: 1rem;
+      width: 22px;
+      text-align: center;
+    }
+
+    .review-mark.ok { color: var(--success); }
+    .review-mark.ng { color: var(--danger); }
+
+    .review-answer-diff {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .review-answer-diff strong {
+      color: var(--text-main);
+    }
+
+    .review-detail {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.88rem;
+    }
+
+    /* カスタムモーダル（alert / confirm の代替） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 40px;
+      white-space: nowrap;
+    }
+
+    .modal-btn.cancel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .modal-btn.confirm-danger {
+      background: var(--danger);
+      color: #ffffff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* レスポンシブ調整 */
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .summary-actions {
+        grid-template-columns: 1fr;
+      }
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .question-box {
+        font-size: 1.02rem;
+        padding: 16px;
+      }
+      .shortcut-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 共通ヘッダー -->
+    <header class="app-header">
+      <div class="brand">
+        <h1 class="brand-title">TOEIC Part 5 集中ノック</h1>
+        <span class="brand-sub-badge">第3章：前置詞・接続詞</span>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" id="backToTopBtn" class="icon-btn" aria-label="トップページへ戻る">🏠 トップへ戻る</a>
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="テーマ切替">🌙 ダーク</button>
+        <button type="button" id="resetHistoryBtn" class="icon-btn danger" aria-label="学習履歴をリセット">🗑️ 履歴リセット</button>
+      </div>
+    </header>
+
+    <!-- ==================== ホーム画面 ==================== -->
+    <main id="homeView">
+      <!-- ダッシュボード -->
+      <section class="card">
+        <div class="section-title">
+          <span>📊 学習ダッシュボード</span>
+        </div>
+
+        <!-- 収録進捗バー -->
+        <div class="collection-banner">
+          <div class="collection-meta">
+            <span id="collectionCountText">収録数: 0 / 200問</span>
+            <span id="latestIdBadge" class="collection-id-badge">最新収録ID: ---</span>
+          </div>
+          <div class="progress-track">
+            <div id="collectionProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- 4カラムKPIカード -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">解答済み</div>
+            <div id="statAttempted" class="stat-value">0 / 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">累計正答率</div>
+            <div id="statAccuracy" class="stat-value accent">--%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">未解決の苦手</div>
+            <div id="statReview" class="stat-value danger">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">★ブックマーク</div>
+            <div id="statBookmarked" class="stat-value star">0</div>
+          </div>
+        </div>
+
+        <!-- カテゴリ別 進捗・正答率 -->
+        <div class="setting-label">カテゴリ別 進捗・正答率</div>
+        <div id="categoryBars" class="cat-bars" style="margin-bottom: 16px;"></div>
+
+        <!-- 難易度別 進捗・正答率 -->
+        <div class="setting-label">難易度別 進捗・正答率</div>
+        <div id="levelBars" class="cat-bars"></div>
+      </section>
+
+      <!-- 出題設定パネル -->
+      <section class="card">
+        <div class="section-title">
+          <span>⚙️ 出題設定</span>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">出題数</span>
+          <div class="pill-group" id="countOptions">
+            <button type="button" class="pill-btn" data-value="5">5問</button>
+            <button type="button" class="pill-btn active" data-value="10">10問</button>
+            <button type="button" class="pill-btn" data-value="20">20問</button>
+            <button type="button" class="pill-btn" data-value="30">30問</button>
+            <button type="button" class="pill-btn" data-value="all">全問</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">出題モード</span>
+          <div class="pill-group" id="modeOptions">
+            <button type="button" class="pill-btn active" data-value="all">すべて</button>
+            <button type="button" class="pill-btn" data-value="unanswered">未解答のみ</button>
+            <button type="button" class="pill-btn" data-value="wrong">間違えた問題のみ</button>
+            <button type="button" class="pill-btn" data-value="bookmarked">★ブックマークのみ</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">出題順</span>
+          <div class="pill-group" id="orderOptions">
+            <button type="button" class="pill-btn active" data-value="random">ランダム</button>
+            <button type="button" class="pill-btn" data-value="id">ID順</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">カテゴリ絞り込み</span>
+          <div class="pill-group" id="categoryOptions">
+            <button type="button" class="pill-btn active" data-value="all">すべて</button>
+            <button type="button" class="pill-btn" data-value="前置詞 vs 接続詞">前置詞 vs 接続詞</button>
+            <button type="button" class="pill-btn" data-value="接続副詞・等位接続詞">接続副詞・等位接続詞</button>
+            <button type="button" class="pill-btn" data-value="時・期限・場所の前置詞">時・期限・場所の前置詞</button>
+            <button type="button" class="pill-btn" data-value="理由・譲歩・条件・目的">理由・譲歩・条件・目的</button>
+            <button type="button" class="pill-btn" data-value="複合前置詞・熟語表現">複合前置詞・熟語表現</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">難易度絞り込み</span>
+          <div class="pill-group" id="levelOptions">
+            <button type="button" class="pill-btn active" data-value="all">すべて</button>
+            <button type="button" class="pill-btn" data-value="1">★1 基礎</button>
+            <button type="button" class="pill-btn" data-value="2">★2 標準</button>
+            <button type="button" class="pill-btn" data-value="3">★3 応用</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">1問タイマー</span>
+          <div class="pill-group" id="timerOptions">
+            <button type="button" class="pill-btn" data-value="0">OFF</button>
+            <button type="button" class="pill-btn" data-value="15">15秒</button>
+            <button type="button" class="pill-btn active" data-value="20">20秒（本番目安）</button>
+            <button type="button" class="pill-btn" data-value="30">30秒</button>
+          </div>
+        </div>
+
+        <div class="start-area">
+          <div id="matchHint" class="match-hint">該当問題数：30問</div>
+          <button type="button" id="startQuizBtn" class="primary-btn">演習をスタート</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 演習画面 ==================== -->
+    <section id="quizView" class="card hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-meta-left">
+          <button type="button" id="backHomeBtn" class="icon-btn">← ホーム</button>
+          <span id="quizProgressBadge" class="badge">1 / 10</span>
+          <span id="quizIdBadge" class="badge id-badge">Q001</span>
+        </div>
+        <button type="button" id="quizBookmarkBtn" class="bookmark-btn">☆ ブックマーク</button>
+      </div>
+
+      <!-- タイマー -->
+      <div id="timerWrap" class="timer-wrap hidden">
+        <div class="timer-header">
+          <span>⏱️ 残り時間</span>
+          <span id="timerValue" class="timer-value">20.0秒</span>
+        </div>
+        <div class="timer-track">
+          <div id="timerBar" class="timer-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- 問題文（設問中は難易度・カテゴリを非表示にして集中） -->
+      <div id="questionText" class="question-box"></div>
+
+      <!-- PC向けキーボードショートカット案内 -->
+      <div class="shortcut-hint">ショートカット: [1-4] または [A-D] で解答 / [Enter] または [Space] で次へ</div>
+
+      <!-- 4択選択肢 -->
+      <div id="optionsContainer" class="options-list"></div>
+
+      <!-- 即時解説パネル（回答直後にのみ難易度・カテゴリを表示） -->
+      <div id="explanationPanel" class="explanation-panel hidden">
+        <div class="exp-header-row">
+          <div id="resultBadge" class="result-badge"></div>
+          <span id="expLevelBadge" class="level-badge"></span>
+          <span id="expCategoryBadge" class="badge"></span>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-label">⚡ 即決ポイント</div>
+          <div id="expPoint" class="exp-point"></div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-label">📝 詳しい解説</div>
+          <div id="expDetail" class="exp-text"></div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-label">🇯🇵 日本語訳</div>
+          <div id="expTranslation" class="exp-text"></div>
+        </div>
+
+        <button type="button" id="nextQuestionBtn" class="primary-btn">次の問題へ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 結果サマリー画面 ==================== -->
+    <section id="summaryView" class="card hidden">
+      <div class="section-title">
+        <span>🏁 演習結果サマリー</span>
+      </div>
+
+      <div class="summary-hero">
+        <div id="summaryScore" class="summary-score">0 / 0 (0%)</div>
+        <div id="summaryAvgTime" class="summary-sub">平均解答時間: 0.0秒</div>
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" id="retryWrongBtn" class="primary-btn">間違えた問題だけ復習する</button>
+        <button type="button" id="summaryHomeBtn" class="secondary-btn">ホームへ戻る</button>
+      </div>
+
+      <div class="setting-label">今回の問題一覧（タップで解説を展開）</div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <!-- 履歴リセット確認モーダル -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h2 id="resetModalTitle" class="modal-title">学習履歴をリセットしますか？</h2>
+      <p class="modal-body">
+        第3章の解答数・正答率・未解決の苦手・★ブックマークの記録がすべて消去されます。他章の記録や問題データ自体は消えません。
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelResetBtn" class="modal-btn cancel">キャンセル</button>
+        <button type="button" id="confirmResetBtn" class="modal-btn confirm-danger">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 演習中断確認モーダル（トップへ戻る際の誤タップ防止） -->
+  <div id="leaveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="leaveModalTitle">
+    <div class="modal-card">
+      <h2 id="leaveModalTitle" class="modal-title">演習を中断してトップページへ戻りますか？</h2>
+      <p class="modal-body">
+        解答済みの問題履歴は保存されていますが、現在の演習セッションは終了します。
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelLeaveBtn" class="modal-btn cancel">キャンセル</button>
+        <a href="index.html" id="confirmLeaveBtn" class="modal-btn confirm-danger">トップへ戻る</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       メインロジック（問題データと分離・防御的DOM更新付き）
+       ========================================================================= -->
+  <script>
+    const TARGET_TOTAL = 200;
+    const QUESTIONS = [];
+    const STORAGE_KEY = "toeic_p5_ch3_prep_progress_v1";
+    const THEME_KEY = "toeic_p5_ch3_theme_v1";
+    const CATEGORIES = [
+      "前置詞 vs 接続詞",
+      "接続副詞・等位接続詞",
+      "時・期限・場所の前置詞",
+      "理由・譲歩・条件・目的",
+      "複合前置詞・熟語表現"
+    ];
+    const LEVELS = [
+      { value: 1, label: "★1 基礎", short: "基礎" },
+      { value: 2, label: "★2 標準", short: "標準" },
+      { value: 3, label: "★3 応用", short: "応用" }
+    ];
+    const LETTERS = ["A", "B", "C", "D"];
+
+    const state = {
+      progress: {}, // { [id]: { attempts, correct, lastCorrect, bookmarked, lastAnsweredAt } }
+      settings: {
+        count: "10",
+        mode: "all",
+        order: "random",
+        category: "all",
+        level: "all",
+        timer: 20
+      },
+      session: {
+        questions: [],
+        currentIndex: 0,
+        answered: false,
+        isTransitioning: false,
+        results: [],
+        questionStartTime: 0,
+        timerInterval: null,
+        remainingMs: 0
+      }
+    };
+
+    const el = {};
+
+    function parseIdNumber(id) {
+      const m = String(id || "").match(/\d+/);
+      return m ? Number(m[0]) : 0;
+    }
+
+    function getLevelMeta(level) {
+      const lv = Number(level);
+      return LEVELS.find(item => item.value === lv) || LEVELS[1];
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          state.progress = {};
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          state.progress = {};
+          return;
+        }
+        const sanitized = {};
+        Object.keys(parsed).forEach(key => {
+          const item = parsed[key];
+          if (item && typeof item === "object" && !Array.isArray(item)) {
+            sanitized[key] = {
+              attempts: Number(item.attempts) || 0,
+              correct: Number(item.correct) || 0,
+              lastCorrect: typeof item.lastCorrect === "boolean" ? item.lastCorrect : null,
+              bookmarked: Boolean(item.bookmarked),
+              lastAnsweredAt: item.lastAnsweredAt || null
+            };
+          }
+        });
+        state.progress = sanitized;
+      } catch (e) {
+        state.progress = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {
+        // ストレージ利用不可環境では無視
+      }
+    }
+
+    function getRecord(id) {
+      const key = String(id);
+      if (!state.progress[key] || typeof state.progress[key] !== "object") {
+        state.progress[key] = {
+          attempts: 0,
+          correct: 0,
+          lastCorrect: null,
+          bookmarked: false,
+          lastAnsweredAt: null
+        };
+      }
+      return state.progress[key];
+    }
+
+    // テーマ管理
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      if (el.themeToggleBtn) {
+        el.themeToggleBtn.textContent = theme === "dark" ? "☀️ ライト" : "🌙 ダーク";
+      }
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+
+    // 画面切替
+    function showView(viewName) {
+      stopTimer();
+      if (el.homeView) el.homeView.classList.toggle("hidden", viewName !== "home");
+      if (el.quizView) el.quizView.classList.toggle("hidden", viewName !== "quiz");
+      if (el.summaryView) el.summaryView.classList.toggle("hidden", viewName !== "summary");
+      if (viewName === "home") {
+        renderDashboard();
+        updateMatchHint();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ダッシュボード描画
+    function renderDashboard() {
+      const totalLoaded = QUESTIONS.length;
+      const latestItem = totalLoaded > 0
+        ? QUESTIONS.reduce((maxQ, q) => (parseIdNumber(q.id) > parseIdNumber(maxQ.id) ? q : maxQ), QUESTIONS[0])
+        : null;
+      const pct = Math.min(100, Math.round((totalLoaded / TARGET_TOTAL) * 100));
+
+      if (el.collectionCountText) el.collectionCountText.textContent = `収録数: ${totalLoaded} / ${TARGET_TOTAL}問`;
+      if (el.latestIdBadge) el.latestIdBadge.textContent = latestItem ? `最新収録ID: ${latestItem.id}` : "最新収録ID: ---";
+      if (el.collectionProgressBar) el.collectionProgressBar.style.width = `${pct}%`;
+
+      let attemptedQuestions = 0;
+      let totalAttempts = 0;
+      let totalCorrect = 0;
+      let reviewCount = 0;
+      let bookmarkedCount = 0;
+
+      const catStats = {};
+      CATEGORIES.forEach(c => {
+        catStats[c] = { total: 0, attempted: 0, attempts: 0, correct: 0 };
+      });
+
+      const levelStats = {
+        1: { total: 0, attempted: 0, attempts: 0, correct: 0 },
+        2: { total: 0, attempted: 0, attempts: 0, correct: 0 },
+        3: { total: 0, attempted: 0, attempts: 0, correct: 0 }
+      };
+
+      QUESTIONS.forEach(q => {
+        if (!catStats[q.category]) {
+          catStats[q.category] = { total: 0, attempted: 0, attempts: 0, correct: 0 };
+        }
+        catStats[q.category].total += 1;
+
+        const lv = getLevelMeta(q.level).value;
+        levelStats[lv].total += 1;
+
+        const rec = state.progress[q.id];
+        if (rec) {
+          if (rec.attempts > 0) {
+            attemptedQuestions += 1;
+            totalAttempts += rec.attempts;
+            totalCorrect += rec.correct;
+            catStats[q.category].attempted += 1;
+            catStats[q.category].attempts += rec.attempts;
+            catStats[q.category].correct += rec.correct;
+            levelStats[lv].attempted += 1;
+            levelStats[lv].attempts += rec.attempts;
+            levelStats[lv].correct += rec.correct;
+          }
+          if (rec.lastCorrect === false) reviewCount += 1;
+          if (rec.bookmarked) bookmarkedCount += 1;
+        }
+      });
+
+      if (el.statAttempted) el.statAttempted.textContent = `${attemptedQuestions} / ${totalLoaded}`;
+      if (el.statAccuracy) {
+        el.statAccuracy.textContent = totalAttempts > 0
+          ? `${Math.round((totalCorrect / totalAttempts) * 100)}%`
+          : "--%";
+      }
+      if (el.statReview) el.statReview.textContent = String(reviewCount);
+      if (el.statBookmarked) el.statBookmarked.textContent = String(bookmarkedCount);
+
+      // カテゴリ別バー
+      if (el.categoryBars) {
+        el.categoryBars.innerHTML = CATEGORIES.map(cat => {
+          const s = catStats[cat];
+          const hasData = s.attempts > 0;
+          const rate = hasData ? Math.round((s.correct / s.attempts) * 100) : 0;
+          const colorClass = !hasData ? "" : rate >= 80 ? "high" : rate >= 60 ? "mid" : "low";
+          return `
+            <div class="cat-bar-item">
+              <div class="cat-bar-head">
+                <span>${escapeHtml(cat)}</span>
+                <span class="cat-bar-rate">${hasData ? rate + "%" : "--%"} (${s.attempted}/${s.total}問)</span>
+              </div>
+              <div class="mini-track">
+                <div class="mini-fill ${colorClass}" style="width: ${hasData ? rate : 0}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // 難易度別バー
+      if (el.levelBars) {
+        el.levelBars.innerHTML = LEVELS.map(lv => {
+          const s = levelStats[lv.value];
+          const hasData = s.attempts > 0;
+          const rate = hasData ? Math.round((s.correct / s.attempts) * 100) : 0;
+          const colorClass = !hasData ? "" : rate >= 80 ? "high" : rate >= 60 ? "mid" : "low";
+          return `
+            <div class="cat-bar-item">
+              <div class="cat-bar-head">
+                <span class="level-badge lv${lv.value}" style="padding: 2px 8px; font-size: 0.72rem;">${escapeHtml(lv.label)}</span>
+                <span class="cat-bar-rate">${hasData ? rate + "%" : "--%"} (${s.attempted}/${s.total}問)</span>
+              </div>
+              <div class="mini-track">
+                <div class="mini-fill ${colorClass}" style="width: ${hasData ? rate : 0}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // AND絞り込み
+    function getFilteredQuestions() {
+      const { mode, category, level } = state.settings;
+      let list = QUESTIONS.slice();
+
+      if (category !== "all") {
+        list = list.filter(q => q.category === category);
+      }
+
+      if (level !== "all") {
+        const targetLv = Number(level);
+        list = list.filter(q => getLevelMeta(q.level).value === targetLv);
+      }
+
+      if (mode === "unanswered") {
+        list = list.filter(q => !state.progress[q.id] || state.progress[q.id].attempts === 0);
+      } else if (mode === "wrong") {
+        list = list.filter(q => state.progress[q.id] && state.progress[q.id].lastCorrect === false);
+      } else if (mode === "bookmarked") {
+        list = list.filter(q => state.progress[q.id] && state.progress[q.id].bookmarked);
+      }
+
+      return list;
+    }
+
+    function updateMatchHint() {
+      const matched = getFilteredQuestions();
+      const count = matched.length;
+      if (!el.matchHint || !el.startQuizBtn) return;
+
+      if (count === 0) {
+        el.matchHint.textContent = "該当問題数：0問（条件を変更してください）";
+        el.matchHint.classList.add("error");
+        el.startQuizBtn.disabled = true;
+      } else {
+        const targetCount = state.settings.count === "all"
+          ? count
+          : Math.min(count, Number(state.settings.count));
+        el.matchHint.textContent = `該当問題数：${count}問（今回 ${targetCount}問を出題）`;
+        el.matchHint.classList.remove("error");
+        el.startQuizBtn.disabled = false;
+      }
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 演習開始
+    function startQuiz(customList) {
+      let pool = customList ? customList.slice() : getFilteredQuestions();
+      if (pool.length === 0) return;
+
+      if (!customList) {
+        if (state.settings.order === "id") {
+          pool.sort((a, b) => parseIdNumber(a.id) - parseIdNumber(b.id));
+        } else {
+          pool = shuffle(pool);
+        }
+
+        if (state.settings.count !== "all") {
+          pool = pool.slice(0, Number(state.settings.count));
+        }
+      }
+
+      state.session.questions = pool;
+      state.session.currentIndex = 0;
+      state.session.results = [];
+      state.session.answered = false;
+      state.session.isTransitioning = false;
+      showView("quiz");
+      renderQuestion();
+    }
+
+    // 問題描画（設問表示中は難易度を一切表示しない）
+    function renderQuestion() {
+      stopTimer();
+      const q = state.session.questions[state.session.currentIndex];
+      if (!q) return;
+
+      const total = state.session.questions.length;
+      state.session.answered = false;
+      state.session.isTransitioning = false;
+      state.session.questionStartTime = Date.now();
+
+      if (el.quizProgressBadge) el.quizProgressBadge.textContent = `${state.session.currentIndex + 1} / ${total}`;
+      if (el.quizIdBadge) el.quizIdBadge.textContent = q.id || "";
+
+      updateQuizBookmarkBtn(q.id);
+
+      if (el.questionText) {
+        const safeQ = escapeHtml(q.question || "").replace(/_{3,}/g, '<span class="blank-highlight">____</span>');
+        el.questionText.innerHTML = safeQ;
+      }
+
+      if (el.optionsContainer) {
+        const choices = Array.isArray(q.choices) ? q.choices : [];
+        el.optionsContainer.innerHTML = choices.map((opt, idx) => `
+          <button type="button" class="option-btn" data-index="${idx}">
+            <span class="option-key">${LETTERS[idx] || idx + 1}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `).join("");
+
+        el.optionsContainer.querySelectorAll(".option-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            handleAnswer(Number(btn.dataset.index), false);
+          });
+        });
+      }
+
+      if (el.explanationPanel) el.explanationPanel.classList.add("hidden");
+
+      if (state.settings.timer > 0) {
+        if (el.timerWrap) el.timerWrap.classList.remove("hidden");
+        startTimer(state.settings.timer);
+      } else {
+        if (el.timerWrap) el.timerWrap.classList.add("hidden");
+      }
+    }
+
+    function updateQuizBookmarkBtn(id) {
+      if (!el.quizBookmarkBtn) return;
+      const rec = getRecord(id);
+      el.quizBookmarkBtn.classList.toggle("active", !!rec.bookmarked);
+      el.quizBookmarkBtn.textContent = rec.bookmarked ? "★ ブックマーク済" : "☆ ブックマーク";
+    }
+
+    function startTimer(seconds) {
+      const totalMs = seconds * 1000;
+      state.session.remainingMs = totalMs;
+      updateTimerUI(totalMs, totalMs);
+
+      const startAt = Date.now();
+      state.session.timerInterval = setInterval(() => {
+        const elapsed = Date.now() - startAt;
+        const remain = Math.max(0, totalMs - elapsed);
+        state.session.remainingMs = remain;
+        updateTimerUI(remain, totalMs);
+
+        if (remain <= 0) {
+          stopTimer();
+          handleAnswer(-1, true);
+        }
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (state.session.timerInterval) {
+        clearInterval(state.session.timerInterval);
+        state.session.timerInterval = null;
+      }
+    }
+
+    function updateTimerUI(remainMs, totalMs) {
+      const sec = (remainMs / 1000).toFixed(1);
+      const pct = Math.max(0, (remainMs / totalMs) * 100);
+      const isUrgent = remainMs <= 5000;
+
+      if (el.timerValue) {
+        el.timerValue.textContent = `${sec}秒`;
+        el.timerValue.classList.toggle("urgent", isUrgent);
+      }
+      if (el.timerBar) {
+        el.timerBar.style.width = `${pct}%`;
+        el.timerBar.classList.toggle("urgent", isUrgent);
+      }
+    }
+
+    // 解答処理
+    function handleAnswer(selectedIndex, isTimeUp) {
+      if (state.session.answered) return;
+      state.session.answered = true;
+      stopTimer();
+
+      const q = state.session.questions[state.session.currentIndex];
+      if (!q) return;
+
+      const elapsedSec = Math.max(0.1, (Date.now() - state.session.questionStartTime) / 1000);
+      const isCorrect = !isTimeUp && selectedIndex === q.answer;
+
+      // 進捗保存
+      const rec = getRecord(q.id);
+      rec.attempts += 1;
+      if (isCorrect) rec.correct += 1;
+      rec.lastCorrect = isCorrect;
+      rec.lastAnsweredAt = new Date().toISOString();
+      saveProgress();
+
+      // セッション結果記録
+      state.session.results.push({
+        q,
+        selected: selectedIndex,
+        isCorrect,
+        timeUp: isTimeUp,
+        elapsed: elapsedSec
+      });
+
+      // 選択肢ハイライト
+      if (el.optionsContainer) {
+        const buttons = el.optionsContainer.querySelectorAll(".option-btn");
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          } else if (idx === selectedIndex && !isCorrect) {
+            btn.classList.add("wrong");
+          }
+        });
+      }
+
+      // 空欄を正解語で埋める
+      const correctText = (q.choices && q.choices[q.answer]) ? q.choices[q.answer] : "";
+      if (el.questionText) {
+        const filledQ = escapeHtml(q.question || "").replace(
+          /_{3,}/g,
+          `<span class="blank-highlight">${escapeHtml(correctText)}</span>`
+        );
+        el.questionText.innerHTML = filledQ;
+      }
+
+      // 解説パネル表示
+      if (el.resultBadge) {
+        if (isTimeUp) {
+          el.resultBadge.className = "result-badge wrong";
+          el.resultBadge.textContent = `⏱️ タイムアップ（正解: ${LETTERS[q.answer] || ""} ${correctText}）`;
+        } else if (isCorrect) {
+          el.resultBadge.className = "result-badge correct";
+          el.resultBadge.textContent = `⭕ 正解！（${elapsedSec.toFixed(1)}秒）`;
+        } else {
+          el.resultBadge.className = "result-badge wrong";
+          el.resultBadge.textContent = `❌ 不正解（正解: ${LETTERS[q.answer] || ""} ${correctText}）`;
+        }
+      }
+
+      // 回答直後にのみ難易度・カテゴリバッジを表示
+      if (el.expLevelBadge) {
+        const lvMeta = getLevelMeta(q.level);
+        el.expLevelBadge.className = `level-badge lv${lvMeta.value}`;
+        el.expLevelBadge.textContent = lvMeta.label;
+      }
+      if (el.expCategoryBadge) {
+        el.expCategoryBadge.textContent = q.category || "";
+      }
+
+      if (el.expPoint) el.expPoint.textContent = q.point || "";
+      if (el.expDetail) el.expDetail.textContent = q.explanation || "";
+      if (el.expTranslation) el.expTranslation.textContent = q.translation || "";
+
+      const isLast = state.session.currentIndex >= state.session.questions.length - 1;
+      if (el.nextQuestionBtn) {
+        el.nextQuestionBtn.textContent = isLast ? "結果サマリーを見る 🏁" : "次の問題へ →";
+      }
+      if (el.explanationPanel) {
+        el.explanationPanel.classList.remove("hidden");
+      }
+    }
+
+    // 次の問題へ遷移（未回答ガード・二重クリック防止・サマリー遷移・スクロールリセット）
+    function nextQuestion() {
+      if (!state.session.answered || state.session.isTransitioning) return;
+      state.session.isTransitioning = true;
+      state.session.answered = false;
+      stopTimer();
+
+      state.session.currentIndex += 1;
+      if (state.session.currentIndex >= state.session.questions.length) {
+        renderSummary();
+        showView("summary");
+      } else {
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // 結果サマリー描画
+    function renderSummary() {
+      const results = state.session.results;
+      const total = results.length;
+      const correctCount = results.filter(r => r.isCorrect).length;
+      const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const avgTime = total > 0
+        ? (results.reduce((sum, r) => sum + r.elapsed, 0) / total).toFixed(1)
+        : "0.0";
+
+      if (el.summaryScore) el.summaryScore.textContent = `${correctCount} / ${total} (${rate}%)`;
+      if (el.summaryAvgTime) el.summaryAvgTime.textContent = `平均解答時間: ${avgTime}秒`;
+
+      const wrongQuestions = results.filter(r => !r.isCorrect).map(r => r.q);
+      if (el.retryWrongBtn) {
+        el.retryWrongBtn.classList.toggle("hidden", wrongQuestions.length === 0);
+        el.retryWrongBtn.onclick = () => startQuiz(wrongQuestions);
+      }
+
+      if (el.reviewList) {
+        el.reviewList.innerHTML = results.map((r, idx) => {
+          const rec = getRecord(r.q.id);
+          const choices = Array.isArray(r.q.choices) ? r.q.choices : [];
+          const correctWord = choices[r.q.answer] || "";
+          const userWord = r.timeUp
+            ? "時間切れ"
+            : (r.selected >= 0 && choices[r.selected]) ? choices[r.selected] : "未選択";
+          const lvMeta = getLevelMeta(r.q.level);
+
+          return `
+            <div class="review-item">
+              <div class="review-row" data-toggle="${idx}">
+                <div class="review-left">
+                  <span class="review-mark ${r.isCorrect ? "ok" : "ng"}">${r.isCorrect ? "⭕" : "❌"}</span>
+                  <span class="badge id-badge">${escapeHtml(r.q.id || "")}</span>
+                  <span class="level-badge lv${lvMeta.value}">${escapeHtml(lvMeta.label)}</span>
+                  <span class="badge">${escapeHtml(r.q.category || "")}</span>
+                  <span class="review-answer-diff">
+                    ${r.isCorrect
+                      ? `正解: <strong>${escapeHtml(correctWord)}</strong>`
+                      : `あなた: ${escapeHtml(userWord)} → 正解: <strong>${escapeHtml(correctWord)}</strong>`}
+                  </span>
+                </div>
+                <button type="button" class="bookmark-btn ${rec.bookmarked ? "active" : ""}" data-bm="${escapeHtml(r.q.id || "")}">
+                  ${rec.bookmarked ? "★" : "☆"}
+                </button>
+              </div>
+              <div class="review-detail hidden" id="reviewDetail_${idx}">
+                <p style="margin-bottom:8px;font-weight:600;">${escapeHtml(r.q.question || "")}</p>
+                <p style="margin-bottom:6px;color:var(--primary);font-weight:700;">⚡ ${escapeHtml(r.q.point || "")}</p>
+                <p style="margin-bottom:6px;color:var(--text-sub);">📝 ${escapeHtml(r.q.explanation || "")}</p>
+                <p>🇯🇵 ${escapeHtml(r.q.translation || "")}</p>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        el.reviewList.querySelectorAll(".review-row").forEach(row => {
+          row.addEventListener("click", (e) => {
+            if (e.target.closest("[data-bm]")) return;
+            const idx = row.dataset.toggle;
+            const detail = document.getElementById(`reviewDetail_${idx}`);
+            if (detail) detail.classList.toggle("hidden");
+          });
+        });
+
+        el.reviewList.querySelectorAll("[data-bm]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.dataset.bm;
+            const rec = getRecord(id);
+            rec.bookmarked = !rec.bookmarked;
+            saveProgress();
+            btn.classList.toggle("active", rec.bookmarked);
+            btn.textContent = rec.bookmarked ? "★" : "☆";
+          });
+        });
+      }
+    }
+
+    function bindPillGroup(container, settingKey, isNumber) {
+      if (!container) return;
+      container.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          container.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.settings[settingKey] = isNumber ? Number(btn.dataset.value) : btn.dataset.value;
+          updateMatchHint();
+        });
+      });
+    }
+
+    function handleKeyDown(e) {
+      if (!el.quizView || el.quizView.classList.contains("hidden")) return;
+      if (el.resetModal && !el.resetModal.classList.contains("hidden")) return;
+      if (el.leaveModal && !el.leaveModal.classList.contains("hidden")) return;
+
+      const key = e.key.toLowerCase();
+      if (!state.session.answered) {
+        const map = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+        if (key in map) {
+          e.preventDefault();
+          handleAnswer(map[key], false);
+        }
+      } else if (key === "enter" || key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    }
+
+    function initApp() {
+      el.homeView = document.getElementById("homeView");
+      el.quizView = document.getElementById("quizView");
+      el.summaryView = document.getElementById("summaryView");
+
+      el.backToTopBtn = document.getElementById("backToTopBtn");
+      el.themeToggleBtn = document.getElementById("themeToggleBtn");
+      el.resetHistoryBtn = document.getElementById("resetHistoryBtn");
+
+      el.collectionCountText = document.getElementById("collectionCountText");
+      el.latestIdBadge = document.getElementById("latestIdBadge");
+      el.collectionProgressBar = document.getElementById("collectionProgressBar");
+      el.statAttempted = document.getElementById("statAttempted");
+      el.statAccuracy = document.getElementById("statAccuracy");
+      el.statReview = document.getElementById("statReview");
+      el.statBookmarked = document.getElementById("statBookmarked");
+      el.categoryBars = document.getElementById("categoryBars");
+      el.levelBars = document.getElementById("levelBars");
+
+      el.countOptions = document.getElementById("countOptions");
+      el.modeOptions = document.getElementById("modeOptions");
+      el.orderOptions = document.getElementById("orderOptions");
+      el.categoryOptions = document.getElementById("categoryOptions");
+      el.levelOptions = document.getElementById("levelOptions");
+      el.timerOptions = document.getElementById("timerOptions");
+      el.startQuizBtn = document.getElementById("startQuizBtn");
+      el.matchHint = document.getElementById("matchHint");
+
+      el.backHomeBtn = document.getElementById("backHomeBtn");
+      el.quizProgressBadge = document.getElementById("quizProgressBadge");
+      el.quizIdBadge = document.getElementById("quizIdBadge");
+      el.quizBookmarkBtn = document.getElementById("quizBookmarkBtn");
+      el.timerWrap = document.getElementById("timerWrap");
+      el.timerValue = document.getElementById("timerValue");
+      el.timerBar = document.getElementById("timerBar");
+      el.questionText = document.getElementById("questionText");
+      el.optionsContainer = document.getElementById("optionsContainer");
+      el.explanationPanel = document.getElementById("explanationPanel");
+      el.resultBadge = document.getElementById("resultBadge");
+      el.expLevelBadge = document.getElementById("expLevelBadge");
+      el.expCategoryBadge = document.getElementById("expCategoryBadge");
+      el.expPoint = document.getElementById("expPoint");
+      el.expDetail = document.getElementById("expDetail");
+      el.expTranslation = document.getElementById("expTranslation");
+      el.nextQuestionBtn = document.getElementById("nextQuestionBtn");
+
+      el.summaryScore = document.getElementById("summaryScore");
+      el.summaryAvgTime = document.getElementById("summaryAvgTime");
+      el.retryWrongBtn = document.getElementById("retryWrongBtn");
+      el.summaryHomeBtn = document.getElementById("summaryHomeBtn");
+      el.reviewList = document.getElementById("reviewList");
+
+      el.resetModal = document.getElementById("resetModal");
+      el.cancelResetBtn = document.getElementById("cancelResetBtn");
+      el.confirmResetBtn = document.getElementById("confirmResetBtn");
+
+      el.leaveModal = document.getElementById("leaveModal");
+      el.cancelLeaveBtn = document.getElementById("cancelLeaveBtn");
+
+      loadProgress();
+      initTheme();
+
+      // トップへ戻るボタン（演習中のみ確認モーダルで誤タップ防止）
+      if (el.backToTopBtn) {
+        el.backToTopBtn.addEventListener("click", (e) => {
+          if (el.quizView && !el.quizView.classList.contains("hidden")) {
+            e.preventDefault();
+            if (el.leaveModal) el.leaveModal.classList.remove("hidden");
+          }
+        });
+      }
+      if (el.cancelLeaveBtn && el.leaveModal) {
+        el.cancelLeaveBtn.addEventListener("click", () => {
+          el.leaveModal.classList.add("hidden");
+        });
+      }
+
+      if (el.themeToggleBtn) {
+        el.themeToggleBtn.addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+      }
+
+      if (el.resetHistoryBtn && el.resetModal) {
+        el.resetHistoryBtn.addEventListener("click", () => {
+          el.resetModal.classList.remove("hidden");
+        });
+      }
+      if (el.cancelResetBtn && el.resetModal) {
+        el.cancelResetBtn.addEventListener("click", () => {
+          el.resetModal.classList.add("hidden");
+        });
+      }
+      if (el.confirmResetBtn && el.resetModal) {
+        el.confirmResetBtn.addEventListener("click", () => {
+          state.progress = {};
+          saveProgress();
+          el.resetModal.classList.add("hidden");
+          renderDashboard();
+          updateMatchHint();
+        });
+      }
+
+      bindPillGroup(el.countOptions, "count", false);
+      bindPillGroup(el.modeOptions, "mode", false);
+      bindPillGroup(el.orderOptions, "order", false);
+      bindPillGroup(el.categoryOptions, "category", false);
+      bindPillGroup(el.levelOptions, "level", false);
+      bindPillGroup(el.timerOptions, "timer", true);
+
+      if (el.startQuizBtn) el.startQuizBtn.addEventListener("click", () => startQuiz());
+      if (el.backHomeBtn) el.backHomeBtn.addEventListener("click", () => showView("home"));
+      if (el.summaryHomeBtn) el.summaryHomeBtn.addEventListener("click", () => showView("home"));
+      if (el.nextQuestionBtn) el.nextQuestionBtn.addEventListener("click", nextQuestion);
+
+      if (el.quizBookmarkBtn) {
+        el.quizBookmarkBtn.addEventListener("click", () => {
+          const q = state.session.questions[state.session.currentIndex];
+          if (!q) return;
+          const rec = getRecord(q.id);
+          rec.bookmarked = !rec.bookmarked;
+          saveProgress();
+          updateQuizBookmarkBtn(q.id);
+        });
+      }
+
+      document.addEventListener("keydown", handleKeyDown);
+
+      renderDashboard();
+      updateMatchHint();
+    }
+  </script>
+
+  <!-- =========================================================================
+       問題データ専用スクリプト（第1弾 Q001〜Q030 ＋ 追加問題エリア）
+       ========================================================================= -->
+  <script>
+    // === 第1弾（Q001〜Q030） ===
+    QUESTIONS.push(
+      // --- 1. 前置詞 vs 接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q001",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "All mobile phones must be switched to silent mode ____ the quarterly shareholders' meeting.",
+        choices: ["during", "while", "when", "although"],
+        answer: 0,
+        point: "後ろが名詞句（the quarterly shareholders' meeting）のみ → 前置詞 during を即決",
+        explanation: "空欄の後ろに動詞がなく名詞句のみが続いているため、前置詞の (A) during「〜の間」が正解。(B) while、(C) when、(D) although はいずれも後ろに S+V の節をとる接続詞のため不可。",
+        translation: "四半期株主総会の間、すべての携帯電話はマナーモードに切り替えなければなりません。"
+      },
+      {
+        id: "Q002",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "The logistics team completed the warehouse relocation on time ____ the unexpected shortage of shipping containers.",
+        choices: ["although", "even though", "despite", "however"],
+        answer: 2,
+        point: "後ろが名詞句（the unexpected shortage ...）＋逆接 → 前置詞 despite",
+        explanation: "後ろが名詞句のみであるため前置詞が必要。「〜にもかかわらず」を表す前置詞 (C) despite が正解。(A) although と (B) even though は接続詞、(D) however は接続副詞のため名詞句を直接目的語にとれない。",
+        translation: "輸送用コンテナの予期せぬ不足にもかかわらず、物流チームは予定通りに倉庫移転を完了しました。"
+      },
+      {
+        id: "Q003",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "Several flights to Sapporo were delayed by two hours ____ heavy snow reduced visibility on the runway.",
+        choices: ["because of", "due to", "owing to", "because"],
+        answer: 3,
+        point: "後ろに S+V（heavy snow reduced ...）の節がある → 接続詞 because",
+        explanation: "空欄の後ろに主語 heavy snow と動詞 reduced が揃った節があるため、接続詞 (D) because が唯一解。(A) because of、(B) due to、(C) owing to はすべて後ろに名詞句をとる前置詞表現。",
+        translation: "大雪で滑走路の視界が悪化したため、札幌行きの複数の便が2時間遅延しました。"
+      },
+      {
+        id: "Q004",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "Please submit your revised expense report ____ the accounting deadline on Friday afternoon.",
+        choices: ["prior to", "beforehand", "previously", "while"],
+        answer: 0,
+        point: "後ろが名詞句（the accounting deadline ...）→ 前置詞句 prior to「〜より前に」",
+        explanation: "名詞句の前に置ける前置詞表現 (A) prior to「〜に先立って・〜より前に」が正解。(B) beforehand と (C) previously は副詞なので目的語をとれず、(D) while は接続詞で意味・品詞ともに不適合。",
+        translation: "金曜日の午後の経理締め切りより前に、修正した経費報告書を提出してください。"
+      },
+      {
+        id: "Q005",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "____ the prototype's impressive battery life, the product launch was postponed to refine the outer casing.",
+        choices: ["Notwithstanding", "Although", "Whereas", "Even if"],
+        answer: 0,
+        point: "後ろが名詞句（the prototype's impressive battery life）＋譲歩 → 上級前置詞 Notwithstanding",
+        explanation: "空欄の後ろは名詞句のみで動詞がないため、前置詞の (A) Notwithstanding「〜にもかかわらず（＝Despite）」が正解。(B) Although、(C) Whereas、(D) Even if はすべて接続詞のため後ろに S+V が必要。",
+        translation: "試作品の目覚ましいバッテリー持続時間にもかかわらず、外装を改良するために製品発売は延期されました。"
+      },
+      {
+        id: "Q006",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "All full-time employees are eligible for the tuition subsidy ____ their department or length of service.",
+        choices: ["even if", "regardless of", "no matter", "whether"],
+        answer: 1,
+        point: "後ろが名詞句（their department or length of service）→ 前置詞句 regardless of",
+        explanation: "後ろに名詞句のみが続くため、前置詞句 (B) regardless of「〜にかかわらず」が正解。(A) even if と (D) whether は接続詞。(C) no matter は後ろに what/how などの疑問詞＋S+V を伴うため不可。",
+        translation: "すべての正社員は、所属部署や勤続年数にかかわらず学費補助の対象となります。"
+      },
+
+      // --- 2. 接続副詞・等位接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q007",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "The new cloud platform streamlines both daily invoicing ____ quarterly tax reporting.",
+        choices: ["or", "and", "nor", "but"],
+        answer: 1,
+        point: "相関接続詞 both A and B（AとBの両方）の鉄板ペア",
+        explanation: "直前に both があるため、ペアとなる等位接続詞 (B) and を即決する。(A) or は either と、(C) nor は neither と、(D) but は not only ... but also とペアを組む。",
+        translation: "新しいクラウドプラットフォームは、日々の請求処理と四半期ごとの税務報告の両方を効率化します。"
+      },
+      {
+        id: "Q008",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "Sales in the Kansai region exceeded expectations; ____, the company plans to open a second branch in Osaka.",
+        choices: ["therefore", "however", "otherwise", "although"],
+        answer: 0,
+        point: "セミコロン＋カンマ（; ____,）＋因果関係 → 接続副詞 therefore",
+        explanation: "セミコロンとカンマの間には接続副詞が入る。「売上が予想を上回った → そのため2店舗目を開く」という順接・因果関係なので (A) therefore「したがって」が正解。(B) however は逆接、(C) otherwise は「さもないと」、(D) although は接続詞で不可。",
+        translation: "関西地域の売上は予想を上回りました。そのため、同社は大阪に2つ目の支店を開設する予定です。"
+      },
+      {
+        id: "Q009",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "All contractors must renew their security badges by Friday; ____, they will lose access to the research building.",
+        choices: ["moreover", "nevertheless", "otherwise", "likewise"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋「さもないと（違反時の結果）」→ 接続副詞 otherwise",
+        explanation: "「金曜日までに更新しなければならない。さもないとアクセス権を失う」という条件・警告の文脈に合う (C) otherwise「さもなければ」が正解。(A)「さらに」、(B)「それにもかかわらず」、(D)「同様に」は文脈に合わない。",
+        translation: "すべての外部委託者は金曜日までにセキュリティバッジを更新しなければなりません。さもなければ、研究棟へのアクセス権を失います。"
+      },
+      {
+        id: "Q010",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "Neither the operations director ____ the warehouse supervisors were notified of the sudden change in freight rates.",
+        choices: ["or", "and", "nor", "yet"],
+        answer: 2,
+        point: "相関接続詞 neither A nor B（AもBも〜ない）のペア",
+        explanation: "文頭に Neither があるため、相関接続詞のペアとなる (C) nor が正解。(A) or は either と、(B) and は both と組み合わせて使う。",
+        translation: "業務部長も倉庫管理者たちも、貨物運賃の突然の変更について通知を受けていませんでした。"
+      },
+      {
+        id: "Q011",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The proposed merger offers significant cost savings, ____ several board members remain concerned about regulatory hurdles.",
+        choices: ["however", "yet", "therefore", "moreover"],
+        answer: 1,
+        point: "カンマだけで2つの S+V 節を繋ぐ → 接続副詞は不可、等位接続詞 yet（＝but）を選ぶ",
+        explanation: "カンマのみで2つの完全な節（S+V, ____ S+V）を接続できるのは等位接続詞だけ。逆接の等位接続詞 (B) yet「しかし・それでも」が正解。(A)(C)(D)はいずれも接続副詞なのでカンマだけでは2節を繋げない。",
+        translation: "提案された合併は大幅なコスト削減をもたらしますが、それでも複数の取締役は規制上の障壁を懸念しています。"
+      },
+      {
+        id: "Q012",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The new electric delivery van reduces fuel expenses substantially; ____, it qualifies the company for municipal green-energy subsidies.",
+        choices: ["nonetheless", "instead", "furthermore", "otherwise"],
+        answer: 2,
+        point: "メリットの追加（燃料費削減＋さらに補助金対象）→ 添加の接続副詞 furthermore",
+        explanation: "前文のプラス要素（燃料費の大幅削減）に、さらに別のメリット（自治体の補助金対象になる）を付け加える文脈なので (C) furthermore「さらに・そのうえ」が正解。(A)逆接、(B)「代わりに」、(D)「さもないと」は不適合。",
+        translation: "新しい電動配送バンは燃料費を大幅に削減します。さらに、同社は自治体のグリーンエネルギー補助金の対象となります。"
+      },
+
+      // --- 3. 時・期限・場所の前置詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q013",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "All applicants must upload their updated resumes to the recruitment portal ____ 5:00 P.M. this Thursday.",
+        choices: ["until", "by", "during", "since"],
+        answer: 1,
+        point: "動作の完了期限（アップロードを済ませる期限）→ by「〜までに」",
+        explanation: "upload（提出・アップロードする）のような1回で完了する動作の期限には (B) by「〜までに」を使う。(A) until は「〜までずっと」という状態の継続を表すため不可。(C) during は期間、(D) since は起点。",
+        translation: "すべての応募者は、今週木曜日の午後5時までに最新の履歴書を採用ポータルへアップロードしなければなりません。"
+      },
+      {
+        id: "Q014",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "Our customer support hotline will remain open ____ 9:00 P.M. tonight to assist shoppers with holiday orders.",
+        choices: ["by", "until", "within", "ago"],
+        answer: 1,
+        point: "状態の継続（remain open＝開いたままである）→ until「〜までずっと」",
+        explanation: "remain open（営業し続ける）という状態の継続を表すため (B) until「〜までずっと」が正解。(A) by は完了期限、(C) within は「〜以内に」で後ろに期間（two hours等）が来る。",
+        translation: "ホリデーシーズンの注文について買い物客を支援するため、当社のカスタマーサポート専用回線は今夜午後9時まで営業を続けます。"
+      },
+      {
+        id: "Q015",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "Customers who request a refund online will receive the credit back to their card ____ five business days.",
+        choices: ["until", "within", "among", "along"],
+        answer: 1,
+        point: "後ろが期間（five business days）＋「〜以内に」→ within",
+        explanation: "「5営業日以内に」という期間の上限を表す前置詞 (B) within が正解。(A) until は時点の継続、(C) among は「〜の間で」、(D) along は「〜に沿って」。",
+        translation: "オンラインで返金を申請した顧客は、5営業日以内にカードへ返金されます。"
+      },
+      {
+        id: "Q016",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "The beverage manufacturer plans to expand its retail distribution network ____ all forty-seven prefectures next year.",
+        choices: ["between", "across", "among", "beneath"],
+        answer: 1,
+        point: "地域全体（all forty-seven prefectures）に広がる → across「〜全体にわたって」",
+        explanation: "「47都道府県全体にわたって」という地理的な広がりを表す (B) across が正解。(A) between は通常2者間、(C) among は3者以上の集団の中、(D) beneath は「〜の下に」。",
+        translation: "その飲料メーカーは来年、全47都道府県にわたって小売流通網を拡大する予定です。"
+      },
+      {
+        id: "Q017",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "Demand for the compact air purifier remained remarkably strong ____ the entire fiscal year, even during traditionally slow months.",
+        choices: ["throughout", "within", "beyond", "between"],
+        answer: 0,
+        point: "期間全体を通してずっと（the entire fiscal year）→ throughout",
+        explanation: "「会計年度全体を通してずっと」という継続・網羅を強調する (A) throughout が最適。(B) within は「〜以内に」、(C) beyond は「〜を超えて」、(D) between は「〜の間に」。",
+        translation: "その小型空気清浄機の需要は、例年低調な月でさえ、会計年度全体を通して驚くほど堅調に推移しました。"
+      },
+      {
+        id: "Q018",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "The rapid growth of our cloud division has expanded ____ initial market projections, prompting us to hire twenty additional engineers.",
+        choices: ["alongside", "beyond", "among", "beneath"],
+        answer: 1,
+        point: "範囲・予測を超える（expand beyond projections）→ beyond",
+        explanation: "「当初の市場予測を超えて拡大した」という抽象的な上限の突破を表す (B) beyond「〜を超えて」が正解。(A) alongside「〜と並んで」、(C) among「〜の中で」、(D) beneath「〜の下に」は不自然。",
+        translation: "当社のクラウド部門の急速な成長は当初の市場予測を超えて拡大しており、20名の追加エンジニアの採用を促しています。"
+      },
+
+      // --- 4. 理由・譲歩・条件・目的（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q019",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "The automated backup will not begin ____ all users have logged out of the shared accounting database.",
+        choices: ["unless", "since", "so that", "whereas"],
+        answer: 0,
+        point: "否定文＋「〜しない限り（条件）」→ unless",
+        explanation: "「すべてのユーザーがログアウトしない限り、自動バックアップは開始されない」という否定条件を表す (A) unless が正解。(B) since は理由・起点、(C) so that は目的、(D) whereas は対比。",
+        translation: "すべてのユーザーが共有会計データベースからログアウトしない限り、自動バックアップは開始されません。"
+      },
+      {
+        id: "Q020",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "The engineering team simplified the dashboard layout ____ new hires can master the software within a single afternoon.",
+        choices: ["so that", "in spite of", "unless", "although"],
+        answer: 0,
+        point: "後ろに can を含む S+V 節＋「〜できるように（目的）」→ so that",
+        explanation: "「新入社員が1日の午後でソフトを習得できるように」という目的を表す接続詞 (A) so that が正解。(B) in spite of は前置詞句、(C) unless は条件、(D) although は譲歩。",
+        translation: "新入社員が1日の午後でソフトウェアを習得できるように、エンジニアリングチームはダッシュボードのレイアウトを簡素化しました。"
+      },
+      {
+        id: "Q021",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "____ the renovation of the main lobby is finished, visitors will no longer need to use the temporary side entrance.",
+        choices: ["Once", "Unless", "Whereas", "Despite"],
+        answer: 0,
+        point: "「いったん〜すれば」＋完了後の結果 → 接続詞 Once",
+        explanation: "「メインロビーの改装がいったん終われば、仮設の通用口を使う必要はなくなる」という条件・時を表す (A) Once が正解。(B) unless は「〜しない限り」、(C) whereas は対比、(D) despite は前置詞。",
+        translation: "メインロビーの改装がいったん完了すれば、来訪者は仮設の通用口を使う必要がなくなります。"
+      },
+      {
+        id: "Q022",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "Please keep a printed copy of your boarding pass in your carry-on bag ____ the airport's mobile scanner malfunctions.",
+        choices: ["in case", "provided that", "whereas", "because of"],
+        answer: 0,
+        point: "備え・万一への対策（keep a printed copy ... ____ malfunctions）→ in case",
+        explanation: "「モバイルスキャナーが故障する場合に備えて」という予防・備えを表す接続詞 (A) in case が正解。(B) provided that は「〜という条件で」、(C) whereas は対比、(D) because of は前置詞句。",
+        translation: "空港のモバイルスキャナーが誤作動する場合に備えて、搭乗券の印刷コピーを機内持ち込み手荷物に入れておいてください。"
+      },
+      {
+        id: "Q023",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "Our Tokyo flagship store focuses primarily on enterprise clients, ____ the Fukuoka branch caters mainly to individual consumers.",
+        choices: ["provided that", "whereas", "unless", "so that"],
+        answer: 1,
+        point: "2つの店舗の明確な対比（enterprise clients vs individual consumers）→ whereas",
+        explanation: "「東京旗艦店は法人顧客中心であるのに対し、福岡支店は個人消費者向けだ」という対比を表す接続詞 (B) whereas「〜であるのに対して」が正解。(A)(C)は条件、(D)は目的。",
+        translation: "当社の東京旗艦店は主に法人顧客に注力しているのに対し、福岡支店は主に個人消費者を対象としています。"
+      },
+      {
+        id: "Q024",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "____ the supplier meets our strict quality benchmarks for three consecutive quarters, we will renew the contract for another two years.",
+        choices: ["Provided that", "Whereas", "Although", "Even though"],
+        answer: 0,
+        point: "契約更新の条件（「〜という条件ならば」）→ Provided that",
+        explanation: "「3四半期連続で厳格な品質基準を満たすことを条件に、契約をさらに2年更新する」という条件を表す (A) Provided that（＝If）が正解。(B)対比、(C)(D)譲歩は文脈が逆になる。",
+        translation: "サプライヤーが3四半期連続で当社の厳格な品質基準を満たすことを条件に、契約をさらに2年間更新いたします。"
+      },
+
+      // --- 5. 複合前置詞・熟語表現（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q025",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "____ overseeing the regional sales team, Ms. Takahashi manages key partnerships with overseas distributors.",
+        choices: ["In addition to", "Instead of", "Because of", "In case of"],
+        answer: 0,
+        point: "後ろに動名詞（overseeing）＋「〜に加えて」→ In addition to",
+        explanation: "「地域営業チームの統括に加えて、海外代理店との提携も管理している」という追加を表す (A) In addition to が正解。(B)「〜の代わりに」、(C)「〜のせいで」、(D)「〜の場合には」は文脈に合わない。",
+        translation: "地域営業チームの統括に加えて、高橋さんは海外販売代理店との主要パートナーシップも管理しています。"
+      },
+      {
+        id: "Q026",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "To reduce paper consumption, the office decided to distribute digital manuals ____ printed booklets.",
+        choices: ["in accordance with", "instead of", "on behalf of", "prior to"],
+        answer: 1,
+        point: "デジタル版 vs 印刷版（代替）→ instead of「〜の代わりに」",
+        explanation: "「紙の消費を減らすため、印刷された小冊子の代わりにデジタルマニュアルを配布する」という代替を表す (B) instead of が正解。(A)「〜に従って」、(C)「〜を代表して」、(D)「〜より前に」。",
+        translation: "紙の消費量を削減するため、そのオフィスは印刷された小冊子の代わりにデジタルマニュアルを配布することを決定しました。"
+      },
+      {
+        id: "Q027",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "All medical devices manufactured at this facility are tested ____ international safety standards.",
+        choices: ["on behalf of", "in accordance with", "apart from", "as opposed to"],
+        answer: 1,
+        point: "基準・規定（safety standards）とのセット表現 → in accordance with「〜に従って」",
+        explanation: "「国際安全基準に従って試験される」という法令・基準遵守の定番表現 (B) in accordance with が正解。(A)「〜を代表して」、(C)「〜を除いて」、(D)「〜とは対照的に」。",
+        translation: "この施設で製造されるすべての医療機器は、国際安全基準に従って試験されます。"
+      },
+      {
+        id: "Q028",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "Mr. Sato accepted the sustainability excellence award ____ the entire product development division.",
+        choices: ["in light of", "on behalf of", "subject to", "prior to"],
+        answer: 1,
+        point: "授賞式などで組織を代表する → on behalf of「〜を代表して」",
+        explanation: "「製品開発部門全体を代表して賞を受け取った」を表す超頻出表現 (B) on behalf of が正解。(A)「〜を考慮して」、(C)「〜を条件として」、(D)「〜より前に」。",
+        translation: "佐藤氏は製品開発部門全体を代表して、サステナビリティ優秀賞を受賞しました。"
+      },
+      {
+        id: "Q029",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "____ the recent rise in raw material costs, the finance committee has revised its annual profit forecast downward.",
+        choices: ["In light of", "As opposed to", "On behalf of", "Apart from"],
+        answer: 0,
+        point: "状況・事実を踏まえて判断する → In light of「〜を考慮して・〜に照らして」",
+        explanation: "「最近の原材料費上昇を考慮して、年間利益予測を下方修正した」を表す上級頻出表現 (A) In light of が正解。(B)「〜とは対照的に」、(C)「〜を代表して」、(D)「〜を除いて」。",
+        translation: "最近の原材料費の上昇を考慮して、財務委員会は年間利益予測を下方修正しました。"
+      },
+      {
+        id: "Q030",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "All promotional discounts listed in the winter catalog are ____ availability and may end without prior notice.",
+        choices: ["subject to", "in addition to", "apart from", "regardless of"],
+        answer: 0,
+        point: "be subject to + 名詞（availability / change / approval）→ 「〜次第である・〜の対象となる」",
+        explanation: "「在庫状況次第である（be subject to availability）」は規約・カタログ文脈の超頻出表現。(A) subject to が唯一解。(B)「〜に加えて」、(C)「〜を除いて」、(D)「〜にかかわらず」。",
+        translation: "冬号カタログに掲載されているすべての販促割引は在庫状況次第であり、事前の通知なく終了する場合があります。"
+      }
+    );
+
+    // === 第2弾（Q031〜Q060） ===
+    QUESTIONS.push(
+      // --- 1. 前置詞 vs 接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q031",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "The regional manager reviewed the quarterly budget ____ she was waiting for her connecting flight at Haneda Airport.",
+        choices: ["during", "until", "while", "despite"],
+        answer: 2,
+        point: "後ろに S+V（she was waiting ...）がある＋「〜している間に」→ 接続詞 while",
+        explanation: "空欄の後ろに主語 she と動詞 was waiting があるため接続詞が必要。「〜している間に」を表す (C) while が正解。(A) during と (D) despite は前置詞のため節をとれず、(B) until「〜までずっと」は文脈に合わない。",
+        translation: "地域マネージャーは、羽田空港で乗り継ぎ便を待っている間に四半期予算を確認しました。"
+      },
+      {
+        id: "Q032",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "The outdoor architecture tour was canceled ____ the severe thunderstorm warning issued this morning.",
+        choices: ["because", "because of", "since", "although"],
+        answer: 1,
+        point: "後ろが名詞句（the severe thunderstorm warning issued ...）のみ → 前置詞句 because of",
+        explanation: "issued は warning を後ろから修飾する過去分詞であり、空欄の後ろに本動詞がない（名詞句のみ）。したがって前置詞句 (B) because of「〜のために」が正解。(A) because、(C) since、(D) although は接続詞のため不可。",
+        translation: "今朝発令された激しい雷雨警報のため、屋外建築ツアーは中止されました。"
+      },
+      {
+        id: "Q033",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "____ the new accounting software requires an initial training period, it will save the finance team hours every week.",
+        choices: ["Although", "Despite", "In spite of", "Because of"],
+        answer: 0,
+        point: "後ろに S+V（the new accounting software requires ...）＋逆接 → 接続詞 Although",
+        explanation: "空欄の後ろに主語と動詞が揃った節があり、「初期研修が必要だが、毎週何時間も節約できる」という逆接関係なので接続詞 (A) Although が正解。(B) Despite、(C) In spite of、(D) Because of はいずれも前置詞（句）で不可。",
+        translation: "新しい会計ソフトウェアは初期の研修期間を必要としますが、財務チームの時間を毎週何時間も節約してくれます。"
+      },
+      {
+        id: "Q034",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "____ the annual safety audit is scheduled for next Tuesday, all plant supervisors must update their inspection logs today.",
+        choices: ["Due to", "Owing to", "During", "Since"],
+        answer: 3,
+        point: "後ろに S+V（the annual safety audit is scheduled ...）＋理由 → 接続詞 Since",
+        explanation: "後ろに S+V の節が続いており、「来週火曜日に年次安全監査が予定されているため」という理由を表す接続詞 (D) Since が正解。(A) Due to、(B) Owing to、(C) During はすべて前置詞表現のため不可。",
+        translation: "年次安全監査が来週の火曜日に予定されているため、すべての工場監督者は本日中に点検記録を更新しなければなりません。"
+      },
+      {
+        id: "Q035",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "____ inspecting the newly delivered microchips, the quality control engineer discovered a minor defect in the packaging.",
+        choices: ["During", "While", "Despite", "Because of"],
+        answer: 1,
+        point: "接続詞 + 現在分詞（While inspecting ...）：分詞構文を作れるのは接続詞 While",
+        explanation: "「〜している間に」を表す分詞構文（S+be の省略）を作れるのは接続詞 (B) While のみ。(A) During、(C) Despite、(D) Because of は前置詞であり、後ろに動名詞ではなく分詞構文の inspecting を置くことはできない。",
+        translation: "新しく納品されたマイクロチップを検査している間に、品質管理エンジニアは包装に軽微な欠陥を発見しました。"
+      },
+      {
+        id: "Q036",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "____ facing stiff competition from overseas rivals, the domestic automaker increased its market share by three percent.",
+        choices: ["Although", "Even though", "In spite of", "Whereas"],
+        answer: 2,
+        point: "後ろが動名詞句（facing stiff competition ...）＋逆接 → 前置詞句 In spite of",
+        explanation: "facing は「直面すること」という動名詞であり、名詞句として機能している。動名詞句を目的語にとれる前置詞句 (C) In spite of「〜にもかかわらず」が正解。(A)(B)(D)はいずれも接続詞のため、この位置では通常 S+V が必要。",
+        translation: "海外の競合他社との厳しい競争に直面しているにもかかわらず、その国内自動車メーカーは市場シェアを3パーセント伸ばしました。"
+      },
+
+      // --- 2. 接続副詞・等位接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q037",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "Conference attendees may submit their workshop evaluations either through the mobile app ____ at the registration desk.",
+        choices: ["or", "and", "nor", "but"],
+        answer: 0,
+        point: "相関接続詞 either A or B（AかBのいずれか）の鉄板ペア",
+        explanation: "直前に either があるため、ペアとなる等位接続詞 (A) or を即決する。(B) and は both と、(C) nor は neither と、(D) but は not only ... but also とペアを組む。",
+        translation: "会議参加者は、モバイルアプリ経由または受付デスクのいずれかでワークショップの評価を提出できます。"
+      },
+      {
+        id: "Q038",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "The proposed office tower offers breathtaking city views; ____, its monthly rent exceeds our current budget.",
+        choices: ["therefore", "moreover", "similarly", "however"],
+        answer: 3,
+        point: "セミコロン＋カンマ（; ____,）＋逆接（眺望は良いが家賃が予算超過）→ however",
+        explanation: "セミコロンとカンマの間には接続副詞が入る。前文のプラス評価と後文のマイナス評価（予算超過）を対比させる逆接の (D) however「しかしながら」が正解。(A)「したがって」、(B)「さらに」、(C)「同様に」は不適合。",
+        translation: "提案されたオフィスタワーは息をのむような街の眺望を備えています。しかしながら、月額賃料は当社の現在の予算を超えています。"
+      },
+      {
+        id: "Q039",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "The upgraded solar panels not only reduce electricity expenses ____ qualify the factory for national tax credits.",
+        choices: ["and also", "but also", "or else", "as well"],
+        answer: 1,
+        point: "相関接続詞 not only A but also B（AだけでなくBも）",
+        explanation: "直前に not only があるため、ペアとなる (B) but also が正解。(A) and also、(C) or else、(D) as well は not only と正しい相関表現を作れない。",
+        translation: "刷新された太陽光パネルは電気代を削減するだけでなく、工場を国の税額控除の対象にもします。"
+      },
+      {
+        id: "Q040",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "A major highway tunnel was closed for emergency repairs; ____, morning freight deliveries were delayed across the prefecture.",
+        choices: ["nevertheless", "otherwise", "consequently", "meanwhile"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋原因と結果（トンネル閉鎖 → その結果遅延）→ consequently",
+        explanation: "「緊急補修でトンネルが閉鎖された → その結果、朝の貨物配送が遅延した」という明確な因果関係を表す接続副詞 (C) consequently「その結果として」が正解。(A)逆接、(B)「さもないと」、(D)「その一方で」。",
+        translation: "主要高速道路のトンネルが緊急補修のため閉鎖されました。その結果、県内全域で朝の貨物配送が遅延しました。"
+      },
+      {
+        id: "Q041",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The keynote speaker's flight was delayed by three hours, ____ the organizers moved her presentation to the afternoon session.",
+        choices: ["so", "therefore", "consequently", "however"],
+        answer: 0,
+        point: "カンマだけで2つの S+V 節を繋ぐ → 接続副詞は不可、等位接続詞 so を選ぶ",
+        explanation: "カンマのみで2つの完全な節（S+V, ____ S+V）を接続できるのは等位接続詞だけ。因果関係を表す等位接続詞 (A) so「そのため・だから」が正解。(B)(C)(D)はいずれも接続副詞なのでカンマだけでは2節を繋げない。",
+        translation: "基調講演者のフライトが3時間遅れたため、主催者は彼女の講演を午後のセッションへ移動しました。"
+      },
+      {
+        id: "Q042",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The initial development costs for the robotics line were substantial; ____, the board approved the project for its long-term value.",
+        choices: ["therefore", "furthermore", "otherwise", "nevertheless"],
+        answer: 3,
+        point: "セミコロン＋カンマ＋譲歩的逆接（初期費用は莫大だが、それでも承認した）→ nevertheless",
+        explanation: "「初期開発費は莫大だった。それにもかかわらず、長期的な価値を評価して承認した」という逆接を表す接続副詞 (D) nevertheless「それにもかかわらず」が正解。(A)因果、(B)追加、(C)警告は文脈に合わない。",
+        translation: "ロボット工学ラインの初期開発費は莫大でした。それにもかかわらず、取締役会はその長期的な価値を評価してプロジェクトを承認しました。"
+      },
+
+      // --- 3. 時・期限・場所の前置詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q043",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "The shuttle bus runs every twenty minutes ____ the central train station and our suburban research campus.",
+        choices: ["among", "between", "within", "across"],
+        answer: 1,
+        point: "between A and B（2つの地点の間）の定番パターン",
+        explanation: "「中央駅と郊外の研究キャンパスの間」という2地点間を表す (B) between が正解。(A) among は3者以上、(C) within は「〜以内に」、(D) across は「〜を横切って・〜全体で」。",
+        translation: "シャトルバスは中央駅と当社の郊外研究キャンパスの間を20分おきに運行しています。"
+      },
+      {
+        id: "Q044",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "Ms. Suzuki has overseen all international procurement contracts ____ her promotion to senior director in 2022.",
+        choices: ["for", "until", "since", "during"],
+        answer: 2,
+        point: "現在完了形（has overseen）＋過去の起点（in 2022）→ since「〜以来」",
+        explanation: "主節が現在完了形であり、空欄の後ろに「2022年の昇進」という過去の起点が来ているため (C) since が正解。(A) for は後ろに期間（three years等）、(B) until は終点、(D) during は期間名詞。",
+        translation: "鈴木さんは、2022年にシニアディレクターへ昇進して以来、すべての国際調達契約を統括しています。"
+      },
+      {
+        id: "Q045",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "The newly launched ergonomics desk has quickly become a favorite ____ remote workers across Japan.",
+        choices: ["among", "between", "within", "until"],
+        answer: 0,
+        point: "3者以上の集団（remote workers）の間で人気 → among",
+        explanation: "「日本中のリモートワーカーたちの間で人気になっている」という3者以上の集団を表す (A) among が正解。(B) between は通常2者間、(C) within は範囲内、(D) until は時点。",
+        translation: "新たに発売された人間工学デスクは、日本中のリモートワーカーの間で急速に人気を集めています。"
+      },
+      {
+        id: "Q046",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "Online sales of our organic tea line have nearly tripled ____ the past three years.",
+        choices: ["until", "since", "between", "over"],
+        answer: 3,
+        point: "現在完了形＋ the past three years（過去3年間にわたって）→ over（＝for / during）",
+        explanation: "「過去3年間にわたって（over the past three years）」は現在完了形と組み合わせて使われる超頻出表現。(D) over が正解。(B) since の後ろには起点が来るため不可。(A)(C)も不適合。",
+        translation: "当社のオーガニックティー・ラインのオンライン売上は、過去3年間でほぼ3倍になりました。"
+      },
+      {
+        id: "Q047",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "The newly hired industrial designers will work ____ veteran engineers to develop the next-generation electric bicycle.",
+        choices: ["within", "alongside", "beyond", "pending"],
+        answer: 1,
+        point: "「〜と並んで・〜と協力して」働く（work alongside）→ alongside",
+        explanation: "「ベテランエンジニアたちと肩を並べて（協力して）働く」を表す前置詞 (B) alongside が正解。(A) within「〜以内に」、(C) beyond「〜を超えて」、(D) pending「〜を待って」は文脈に合わない。",
+        translation: "新しく採用された工業デザイナーたちは、次世代電動自転車を開発するためにベテランエンジニアたちと協力して働きます。"
+      },
+      {
+        id: "Q048",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "The proposed acquisition of the regional logistics carrier remains on hold ____ final approval from the fair trade commission.",
+        choices: ["throughout", "across", "pending", "among"],
+        answer: 2,
+        point: "「〜を待っている間・〜の決定まで（保留中）」→ 上級前置詞 pending",
+        explanation: "on hold（保留中）と相性抜群の前置詞 (C) pending「〜を待って・〜の決定まで」が正解。pending approval（承認待ちで）はTOEIC Part 5の上級定番表現。",
+        translation: "提案されている地域物流会社の買収は、公正取引委員会の最終承認を待って保留されたままになっています。"
+      },
+
+      // --- 4. 理由・譲歩・条件・目的（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q049",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "____ the renovation took two weeks longer than planned, the grand reopening attracted a record number of visitors.",
+        choices: ["Even though", "Unless", "So that", "Because of"],
+        answer: 0,
+        point: "後ろに S+V（the renovation took ...）＋譲歩（予定より遅れたが過去最多の来場者）→ Even though",
+        explanation: "「改装は予定より2週間長くかかったにもかかわらず、グランドオープンには過去最多の来場者が集まった」という譲歩を表す接続詞 (A) Even though が正解。(B)条件、(C)目的、(D)前置詞句。",
+        translation: "改装は予定より2週間長くかかりましたが、グランドリニューアルオープンには過去最多の来場者が訪れました。"
+      },
+      {
+        id: "Q050",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "____ the main conference room is being repainted this week, all departmental briefings will be held on the third floor.",
+        choices: ["Unless", "Whereas", "Despite", "Since"],
+        answer: 3,
+        point: "原因と結果（塗装中なので → 3階で開催）＋後ろが S+V → 理由の接続詞 Since",
+        explanation: "「メイン会議室が今週塗装中なので、すべての部門説明会は3階で行われる」という理由を表す接続詞 (D) Since が正解。(A)条件、(B)対比、(C)前置詞。",
+        translation: "メイン会議室は今週塗装作業中であるため、すべての部門説明会は3階で開催されます。"
+      },
+      {
+        id: "Q051",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "Employees may work remotely up to three days a week ____ they remain reachable during core business hours.",
+        choices: ["unless", "whereas", "as long as", "in spite of"],
+        answer: 2,
+        point: "「〜という条件を満たす限り（条件）」→ as long as",
+        explanation: "「コアタイム中に連絡が取れる状態を保つ限り、週3日までリモートワークができる」という条件を表す接続詞 (C) as long as が正解。(A)「〜しない限り」、(B)対比、(D)前置詞句。",
+        translation: "従業員は、コアタイム中に連絡が取れる状態を維持する限り、週に最大3日までリモートワークを行うことができます。"
+      },
+      {
+        id: "Q052",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "____ the automated sorting line is fully operational, the depot can process twice as many parcels per hour.",
+        choices: ["Unless", "Now that", "Whereas", "Even if"],
+        answer: 1,
+        point: "新しい状況が生じたことによる理由（「今や〜なので」）→ Now that",
+        explanation: "「今や自動仕分けラインが完全に稼働しているので、配送拠点は1時間あたり2倍の荷物を処理できる」という理由を表す接続詞 (B) Now that が正解。(A)否定条件、(C)対比、(D)仮定の譲歩。",
+        translation: "今や自動仕分けラインが完全に稼働しているため、その配送拠点は1時間あたり2倍の荷物を処理できます。"
+      },
+      {
+        id: "Q053",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "____ raw material prices rise slightly next quarter, our long-term supplier contracts will protect our profit margins.",
+        choices: ["Even if", "Now that", "So that", "Because"],
+        answer: 0,
+        point: "仮定の譲歩（「たとえ〜だとしても」）→ Even if",
+        explanation: "「たとえ来四半期に原材料価格が少し上昇したとしても、長期契約が利益率を守ってくれる」という仮定的な譲歩を表す (A) Even if が正解。(B)(D)は理由、(C)は目的で文脈に合わない。",
+        translation: "たとえ来四半期に原材料価格がわずかに上昇したとしても、当社の長期サプライヤー契約が利益率を守ってくれます。"
+      },
+      {
+        id: "Q054",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "____ the Tokyo branch has already exceeded its annual sales target, management decided to award a special bonus to the team.",
+        choices: ["Unless", "Whereas", "So that", "Given that"],
+        answer: 3,
+        point: "後ろに S+V の節＋「〜という事実を考慮すると」→ 接続詞 Given that",
+        explanation: "「東京支店がすでに年間売上目標を達成したという事実を考慮して、経営陣は特別賞与の支給を決めた」を表す上級接続詞 (D) Given that が正解。(A)条件、(B)対比、(C)目的。",
+        translation: "東京支店がすでに年間売上目標を上回ったことを考慮し、経営陣はチームに特別賞与を支給することを決定しました。"
+      },
+
+      // --- 5. 複合前置詞・熟語表現（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q055",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "____ a sudden power outage, the hospital's backup generators will activate automatically within ten seconds.",
+        choices: ["Instead of", "On behalf of", "In case of", "In addition to"],
+        answer: 2,
+        point: "緊急事態の名詞（a sudden power outage）＋「〜の場合には」→ In case of",
+        explanation: "「突然の停電の場合には、予備発電機が10秒以内に自動起動する」を表す定番の前置詞句 (C) In case of が正解。(A)「〜の代わりに」、(B)「〜を代表して」、(D)「〜に加えて」。",
+        translation: "突然の停電の際には、病院の予備発電機が10秒以内に自動的に作動します。"
+      },
+      {
+        id: "Q056",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "____ the dedicated efforts of the software engineering team, the mobile app launched two weeks ahead of schedule.",
+        choices: ["Thanks to", "Instead of", "Regardless of", "Apart from"],
+        answer: 0,
+        point: "良い結果の原因（「〜のおかげで」）→ Thanks to",
+        explanation: "「ソフトウェア開発チームの献身的な努力のおかげで、予定より2週間早くリリースされた」というプラスの原因を表す (A) Thanks to が正解。(B)代替、(C)無関係、(D)除外は不適合。",
+        translation: "ソフトウェア開発チームの献身的な努力のおかげで、そのモバイルアプリは予定より2週間早くリリースされました。"
+      },
+      {
+        id: "Q057",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "____ a few minor typographical errors on page four, the draft of the annual sustainability report is ready for printing.",
+        choices: ["In accordance with", "On behalf of", "By means of", "Apart from"],
+        answer: 3,
+        point: "例外の除外（「〜を除いて」）→ Apart from",
+        explanation: "「4ページのわずかな誤植を除けば、年次サステナビリティ報告書の草稿は印刷の準備が整っている」という除外を表す (D) Apart from が正解。(A)「〜に従って」、(B)「〜を代表して」、(C)「〜によって」。",
+        translation: "4ページのわずかな誤植を除けば、年次サステナビリティ報告書の草稿は印刷の準備が整っています。"
+      },
+      {
+        id: "Q058",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "The new subscription plan bills customers annually ____ monthly, offering a fifteen-percent discount on the total fee.",
+        choices: ["in light of", "as opposed to", "subject to", "prior to"],
+        answer: 1,
+        point: "対比（annually vs monthly＝月払いではなく年払い）→ as opposed to",
+        explanation: "「月払いとは対照的に（月払いではなく）年払いで請求する」という明確な対比を表す (B) as opposed to が正解。(A)「〜を考慮して」、(C)「〜次第で」、(D)「〜より前に」。",
+        translation: "新しいサブスクリプションプランは、月払いではなく年払いで顧客に請求され、合計料金から15パーセントの割引が適用されます。"
+      },
+      {
+        id: "Q059",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "____ inclement weather, the outdoor charity concert will be relocated to the municipal civic auditorium.",
+        choices: ["As opposed to", "On behalf of", "In the event of", "In accordance with"],
+        answer: 2,
+        point: "フォーマルな「万一〜の場合には」（＝In case of）→ In the event of",
+        explanation: "「悪天候の場合には、屋外チャリティーコンサートは市民講堂へ会場変更される」という案内文の超頻出表現 (C) In the event of が正解。(A)対比、(B)代表、(D)準拠。",
+        translation: "悪天候の場合、屋外チャリティーコンサートは市民講堂へ会場を移して開催されます。"
+      },
+      {
+        id: "Q060",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "The architectural firm reduced building energy consumption by thirty percent ____ an innovative geothermal cooling system.",
+        choices: ["by means of", "in light of", "apart from", "regardless of"],
+        answer: 0,
+        point: "手段・方法（「〜という手段によって」）→ by means of",
+        explanation: "「革新的な地熱冷却システムという手段によって、建物のエネルギー消費を30パーセント削減した」を表すフォーマルな手段の前置詞句 (A) by means of が正解。(B)考慮、(C)除外、(D)無関係。",
+        translation: "その建築事務所は、革新的な地熱冷却システムを用いることによって、建物のエネルギー消費量を30パーセント削減しました。"
+      }
+    );
+
+    // === 第3弾（Q061〜Q090） ===
+    QUESTIONS.push(
+      // --- 1. 前置詞 vs 接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q061",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "All regional branch managers must attend the compliance briefing ____ the annual leadership retreat in Kyoto.",
+        choices: ["while", "during", "when", "although"],
+        answer: 1,
+        point: "後ろが名詞句（the annual leadership retreat in Kyoto）のみ → 前置詞 during",
+        explanation: "空欄の後ろに動詞がなく名詞句のみが続いているため、前置詞 (B) during「〜の間」が正解。(A) while、(C) when、(D) although はいずれも後ろに S+V の節をとる接続詞のため不可。",
+        translation: "すべての地域支店長は、京都での年次リーダーシップ研修の期間中、コンプライアンス説明会に出席しなければなりません。"
+      },
+      {
+        id: "Q062",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "The pharmaceutical firm expanded its clinical research budget ____ quarterly revenues declined slightly.",
+        choices: ["despite", "in spite of", "although", "because of"],
+        answer: 2,
+        point: "後ろに S+V（quarterly revenues declined slightly）＋逆接 → 接続詞 although",
+        explanation: "後ろに主語と動詞が揃った節があり、「四半期収益がわずかに減少したにもかかわらず研究予算を拡大した」という逆接関係なので接続詞 (C) although が正解。(A) despite、(B) in spite of、(D) because of は前置詞（句）で不可。",
+        translation: "四半期収益がわずかに減少したにもかかわらず、その製薬会社は臨床研究予算を拡大しました。"
+      },
+      {
+        id: "Q063",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "____ a sudden customs inspection at the port, the shipment of seasonal apparel arrived at our central depot on schedule.",
+        choices: ["Even though", "Despite", "Whereas", "Because"],
+        answer: 1,
+        point: "後ろが名詞句（a sudden customs inspection at the port）＋逆接 → 前置詞 Despite",
+        explanation: "空欄の後ろは名詞句のみで動詞がないため前置詞が必要。「港での突然の税関検査にもかかわらず、予定通りに届いた」を表す (B) Despite が正解。(A) Even though、(C) Whereas、(D) Because はすべて接続詞のため不可。",
+        translation: "港での突然の税関検査にもかかわらず、季節アパレルの貨物は予定通りに中央配送拠点へ到着しました。"
+      },
+      {
+        id: "Q064",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "The IT help desk will remain closed this Sunday ____ technicians are upgrading the main authentication servers.",
+        choices: ["because of", "due to", "since", "during"],
+        answer: 2,
+        point: "後ろに S+V（technicians are upgrading ...）＋理由 → 接続詞 since",
+        explanation: "後ろに S+V の節が続いており、「技術者がメイン認証サーバーをアップグレードしているため」という理由を表す接続詞 (C) since が正解。(A) because of、(B) due to、(D) during は前置詞表現のため節をとれない。",
+        translation: "技術者がメイン認証サーバーのアップグレード作業を行っているため、今週日曜日はITヘルプデスクを休業いたします。"
+      },
+      {
+        id: "Q065",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "____ reviewing the vendor's revised pricing sheet, the procurement officer noticed a calculation error in the shipping column.",
+        choices: ["During", "Despite", "Upon", "Because of"],
+        answer: 2,
+        point: "前置詞 Upon + 動名詞（〜するとすぐに）：During は動名詞をとらない",
+        explanation: "「改訂された価格表を確認するとすぐに、計算ミスに気づいた」を表す (C) Upon（＝On + -ing「〜するとすぐに」）が正解。(A) During は特定の期間名詞をとり動名詞には続かない。(B) Despite「〜にもかかわらず」と (D) Because of「〜のせいで」は文脈に合わない。",
+        translation: "納入業者の改訂価格表を確認するとすぐに、調達担当者は送料欄の計算ミスに気づきました。"
+      },
+      {
+        id: "Q066",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "The new acoustic insulation performs reliably ____ the extreme temperature fluctuations inside the testing chamber.",
+        choices: ["although", "notwithstanding", "even if", "whereas"],
+        answer: 1,
+        point: "後ろが名詞句（the extreme temperature fluctuations ...）＋譲歩 → 上級前置詞 notwithstanding",
+        explanation: "空欄の後ろは名詞句のみであるため前置詞の (B) notwithstanding「〜にもかかわらず」が正解。(A) although、(C) even if、(D) whereas はすべて接続詞のため後ろに S+V が必要。",
+        translation: "新しい防音断熱材は、試験室内の極端な温度変動にもかかわらず確実に機能します。"
+      },
+
+      // --- 2. 接続副詞・等位接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q067",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "The updated project management tool tracks both individual task deadlines ____ overall departmental budgets.",
+        choices: ["and", "or", "nor", "but"],
+        answer: 0,
+        point: "相関接続詞 both A and B（AとBの両方）のペア",
+        explanation: "直前に both があるため、ペアとなる等位接続詞 (A) and を即決する。(B) or は either と、(C) nor は neither と、(D) but は not only ... but also とペアを組む。",
+        translation: "更新されたプロジェクト管理ツールは、個々のタスクの締め切りと部門全体の予算の両方を追跡します。"
+      },
+      {
+        id: "Q068",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "The downtown convention hall is fully booked for October; ____, we will host the autumn trade expo in Yokohama.",
+        choices: ["however", "otherwise", "therefore", "nevertheless"],
+        answer: 2,
+        point: "セミコロン＋カンマ（; ____,）＋因果関係（満室なので → 横浜で開催）→ therefore",
+        explanation: "「都心のコンベンションホールは10月が満室だ。したがって横浜で開催する」という因果関係を表す接続副詞 (C) therefore が正解。(A) however と (D) nevertheless は逆接、(B) otherwise は「さもないと」で不適合。",
+        translation: "都心のコンベンションホールは10月がすべて予約済みです。したがって、秋季見本市は横浜で開催します。"
+      },
+      {
+        id: "Q069",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "All laboratory personnel must wear protective gloves when handling solvents; ____, they risk violating workplace safety rules.",
+        choices: ["moreover", "similarly", "otherwise", "consequently"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋違反時の警告（「さもないと」）→ otherwise",
+        explanation: "「保護手袋を着用しなければならない。さもなければ安全規定違反のリスクがある」という条件・警告を表す接続副詞 (C) otherwise が正解。(A)「さらに」、(B)「同様に」、(D)「その結果」は文脈に合わない。",
+        translation: "溶剤を取り扱う際、すべての研究所職員は保護手袋を着用しなければなりません。さもなければ、職場の安全規定に違反する恐れがあります。"
+      },
+      {
+        id: "Q070",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "The regional sales director is fluent in neither Mandarin ____ Korean, so an interpreter will accompany her on the business trip.",
+        choices: ["or", "and", "but", "nor"],
+        answer: 3,
+        point: "相関接続詞 neither A nor B（AもBも〜ない）",
+        explanation: "直前に neither があるため、ペアとなる (D) nor が正解。(A) or は either と、(B) and は both と組み合わせて使う。",
+        translation: "地域営業部長は中国語も韓国語も流暢ではないため、出張には通訳が同行します。"
+      },
+      {
+        id: "Q071",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The engineering team resolved the software glitch overnight, ____ normal online banking operations resumed before dawn.",
+        choices: ["therefore", "so", "moreover", "however"],
+        answer: 1,
+        point: "カンマだけで2つの S+V 節を繋ぐ → 接続副詞は不可、等位接続詞 so を選ぶ",
+        explanation: "カンマのみで2つの完全な節（S+V, ____ S+V）を接続できるのは等位接続詞だけ。因果関係を表す等位接続詞 (B) so「そのため」が正解。(A) therefore、(C) moreover、(D) however は接続副詞のためカンマだけでは2節を繋げない。",
+        translation: "エンジニアリングチームが一晩でソフトウェアの不具合を解決したため、夜明け前に通常のオンラインバンキング業務が再開されました。"
+      },
+      {
+        id: "Q072",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The packaging plant in Sapporo reduced water usage by twenty percent; ____, the Nagoya facility achieved an even steeper decline.",
+        choices: ["otherwise", "instead", "likewise", "nonetheless"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋同様の成果の並列（「同様に」）→ likewise",
+        explanation: "「札幌の包装工場は水使用量を20％削減した。同様に、名古屋工場もさらに大幅な削減を達成した」という類似・並列を表す接続副詞 (C) likewise「同様に」が正解。(A)「さもないと」、(B)「代わりに」、(D)逆接は不適合。",
+        translation: "札幌の包装工場は水使用量を20パーセント削減しました。同様に、名古屋工場もさらに大幅な削減を達成しました。"
+      },
+
+      // --- 3. 時・期限・場所の前置詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q073",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "Please return the signed lease renewal agreement to the property management office ____ the end of this month.",
+        choices: ["until", "by", "during", "since"],
+        answer: 1,
+        point: "動作の完了期限（返送を済ませる期限）→ by「〜までに」",
+        explanation: "return（返送する）のような1回で完了する動作の期限には (B) by「〜までに」を使う。(A) until は状態の継続、(C) during は期間、(D) since は起点。",
+        translation: "署名済みの賃貸借契約更新書を、今月末までに物件管理事務所へご返送ください。"
+      },
+      {
+        id: "Q074",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "The temporary exhibition of minimalist furniture will stay open ____ Sunday evening at the Design Museum.",
+        choices: ["by", "until", "within", "since"],
+        answer: 1,
+        point: "状態の継続（stay open＝開いたままである）→ until「〜までずっと」",
+        explanation: "stay open（開催され続ける）という状態の継続を表すため (B) until「〜までずっと」が正解。(A) by は完了期限、(C) within は「〜以内に」、(D) since は起点。",
+        translation: "ミニマリスト家具の特別展は、デザイン美術館で日曜日の夕方まで開催されます。"
+      },
+      {
+        id: "Q075",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "All newly hired engineers must complete the online cybersecurity module ____ fourteen days of their start date.",
+        choices: ["until", "within", "among", "between"],
+        answer: 1,
+        point: "後ろが期間（fourteen days）＋「〜以内に」→ within",
+        explanation: "「入社日から14日以内に」という期間の上限を表す前置詞 (B) within が正解。(A) until は時点の継続、(C) among は3者以上の間、(D) between は2者間。",
+        translation: "新しく採用されたすべてのエンジニアは、入社日から14日以内にオンラインのサイバーセキュリティ研修を修了しなければなりません。"
+      },
+      {
+        id: "Q076",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "The logistics director divided the year-end bonus pool evenly ____ the twelve members of the warehouse dispatch team.",
+        choices: ["between", "among", "within", "across"],
+        answer: 1,
+        point: "3者以上の集団（twelve members）の間で分配する → among",
+        explanation: "「倉庫配車チームの12人のメンバーの間で均等に分配した」という3者以上の集団を表す (B) among が正解。(A) between は通常2者間、(C) within は範囲内、(D) across は空間的広がり。",
+        translation: "物流部長は年末賞与の原資を、倉庫配車チームの12名のメンバー間で均等に分配しました。"
+      },
+      {
+        id: "Q077",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "Our field technicians provided uninterrupted maintenance support ____ the three-week peak harvest season.",
+        choices: ["throughout", "within", "beyond", "pending"],
+        answer: 0,
+        point: "期間全体を通してずっと（uninterrupted ... the three-week season）→ throughout",
+        explanation: "「3週間の収穫最盛期全体を通して途切れなく保守サポートを提供した」という期間全体の網羅を強調する (A) throughout が最適。(B) within「〜以内に」、(C) beyond「〜を超えて」、(D) pending「〜を待って」。",
+        translation: "当社のフィールド技術者たちは、3週間の収穫最盛期全体を通して途切れなく保守サポートを提供しました。"
+      },
+      {
+        id: "Q078",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "The final cost of renovating the historic theater remained well ____ the municipal council's approved budget.",
+        choices: ["beyond", "among", "within", "alongside"],
+        answer: 2,
+        point: "予算の範囲内に収まる（within the approved budget）→ within",
+        explanation: "「歴史的劇場の改装最終費用は、市議会が承認した予算の範囲内に十分収まった」を表す抽象的な範囲の (C) within が正解。(A) beyond は「〜を超えて（超過して）」となり well と合わせて逆の意味、(B)(D)は不自然。",
+        translation: "歴史的劇場の改装にかかる最終費用は、市議会が承認した予算の範囲内に十分収まりました。"
+      },
+
+      // --- 4. 理由・譲歩・条件・目的（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q079",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "The conference room booking will be automatically released ____ the organizer checks in within fifteen minutes of the start time.",
+        choices: ["unless", "so that", "since", "whereas"],
+        answer: 0,
+        point: "「〜しない限り（否定条件）」→ unless",
+        explanation: "「開始時刻から15分以内に主催者がチェックインしない限り、会議室の予約は自動解除される」という否定条件を表す (A) unless が正解。(B)目的、(C)理由、(D)対比は文脈に合わない。",
+        translation: "開始時刻から15分以内に主催者がチェックインしない限り、会議室の予約は自動的に解除されます。"
+      },
+      {
+        id: "Q080",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "The HR department translated the employee handbook into four languages ____ every factory worker can review the safety rules easily.",
+        choices: ["unless", "so that", "although", "despite"],
+        answer: 1,
+        point: "後ろに can を含む S+V 節＋「〜できるように（目的）」→ so that",
+        explanation: "「すべての工場作業員が安全規定を簡単に確認できるように、ハンドブックを4言語に翻訳した」という目的を表す接続詞 (B) so that が正解。(A)条件、(C)譲歩、(D)前置詞。",
+        translation: "すべての工場作業員が安全規定を容易に確認できるように、人事部は従業員ハンドブックを4言語に翻訳しました。"
+      },
+      {
+        id: "Q081",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "____ the accounting audit is officially closed, the finance office will distribute the final quarterly dividend statements.",
+        choices: ["Unless", "Once", "Whereas", "Despite"],
+        answer: 1,
+        point: "「いったん〜すれば」＋完了後のアクション → 接続詞 Once",
+        explanation: "「会計監査がいったん正式に終了すれば、財務課は最終的な四半期配当明細書を配布する」という時・条件を表す (B) Once が正解。(A)否定条件、(C)対比、(D)前置詞。",
+        translation: "会計監査がいったん正式に終了すれば、財務課は最終的な四半期配当明細書を配布します。"
+      },
+      {
+        id: "Q082",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "Please save your draft presentation onto an external USB drive ____ the conference room's wireless network experiences interruptions.",
+        choices: ["in case", "provided that", "whereas", "now that"],
+        answer: 0,
+        point: "万一のトラブルへの備え（save onto USB ____ network experiences interruptions）→ in case",
+        explanation: "「会議室の無線ネットワークが途切れる場合に備えて、外付けUSBメモリに下書きを保存してください」という予防・備えを表す接続詞 (A) in case が正解。(B)条件、(C)対比、(D)理由。",
+        translation: "会議室の無線ネットワークが途切れる場合に備えて、プレゼン資料の下書きを外付けUSBメモリに保存しておいてください。"
+      },
+      {
+        id: "Q083",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "Our industrial division experienced a ten-percent rise in export orders, ____ domestic retail sales remained largely flat.",
+        choices: ["provided that", "so that", "whereas", "unless"],
+        answer: 2,
+        point: "2つの部門の明確な対比（export orders rose vs domestic sales remained flat）→ whereas",
+        explanation: "「産業部門の輸出受注が10％増加したのに対し、国内小売売上はほぼ横ばいだった」という対比を表す接続詞 (C) whereas「〜であるのに対して」が正解。(A)(D)条件、(B)目的。",
+        translation: "当社の産業部門では輸出受注が10パーセント増加したのに対し、国内の小売売上はほぼ横ばいにとどまりました。"
+      },
+      {
+        id: "Q084",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "____ all safety modifications are completed by Friday, the municipal inspector will issue the occupancy permit next Monday.",
+        choices: ["Whereas", "Provided that", "Although", "Even though"],
+        answer: 1,
+        point: "許可発行の条件（「〜という条件ならば」）→ Provided that",
+        explanation: "「金曜日までにすべての安全改修が完了することを条件に、来週月曜日に使用許可証を発行する」という条件を表す接続詞 (B) Provided that（＝If）が正解。(A)対比、(C)(D)譲歩は文脈が逆になる。",
+        translation: "金曜日までにすべての安全改修が完了することを条件に、市の検査官は来週月曜日に使用許可証を発行します。"
+      },
+
+      // --- 5. 複合前置詞・熟語表現（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q085",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "____ a competitive base salary, the biotechnology firm offers comprehensive health insurance and a generous commuter allowance.",
+        choices: ["Instead of", "In addition to", "Because of", "In case of"],
+        answer: 1,
+        point: "基本給＋手厚い福利厚生（追加）→ In addition to「〜に加えて」",
+        explanation: "「競争力のある基本給に加えて、充実した健康保険と手厚い通勤手当を提供している」という追加を表す (B) In addition to が正解。(A)代替、(C)原因、(D)「〜の場合には」は不適合。",
+        translation: "競争力のある基本給に加えて、そのバイオテクノロジー企業は充実した健康保険と手厚い通勤手当を提供しています。"
+      },
+      {
+        id: "Q086",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "To save travel expenses, the regional directors decided to hold a virtual summit ____ flying to Tokyo.",
+        choices: ["in accordance with", "on behalf of", "instead of", "prior to"],
+        answer: 2,
+        point: "オンライン会議 vs 東京への出張（代替）→ instead of「〜の代わりに」",
+        explanation: "「出張費を節約するため、東京へ飛行機で行く代わりにオンラインサミットを開催することにした」という代替を表す (C) instead of が正解。(A)準拠、(B)代表、(D)「〜より前に」。",
+        translation: "出張費を節約するため、地域ディレクターたちは東京へ飛行機で向かう代わりにオンラインサミットを開催することを決定しました。"
+      },
+      {
+        id: "Q087",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "All imported food ingredients are inspected strictly ____ national agricultural labeling guidelines.",
+        choices: ["on behalf of", "apart from", "in accordance with", "as opposed to"],
+        answer: 2,
+        point: "ガイドライン・規定（labeling guidelines）とのセット → in accordance with「〜に従って」",
+        explanation: "「国の農産物表示ガイドラインに厳格に従って検査される」という法令・基準遵守の定番表現 (C) in accordance with が正解。(A)代表、(B)除外、(D)対比。",
+        translation: "輸入されるすべての食品原料は、国の農産物表示ガイドラインに厳格に従って検査されます。"
+      },
+      {
+        id: "Q088",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "The vice president delivered a brief thank-you speech ____ the board of directors at the retirement banquet.",
+        choices: ["on behalf of", "in light of", "subject to", "by means of"],
+        answer: 0,
+        point: "組織を代表してスピーチを行う → on behalf of「〜を代表して」",
+        explanation: "「退職祝賀会で取締役会を代表して短い感謝のスピーチを行った」を表す超頻出表現 (A) on behalf of が正解。(B)「〜を考慮して」、(C)「〜次第で」、(D)「〜という手段によって」。",
+        translation: "副社長は退職祝賀会において、取締役会を代表して短い感謝のスピーチを行いました。"
+      },
+      {
+        id: "Q089",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "____ the encouraging feedback from beta testers, the software team decided to move the public release date forward by two weeks.",
+        choices: ["As opposed to", "In light of", "Apart from", "Instead of"],
+        answer: 1,
+        point: "状況・事実を踏まえて決定する → In light of「〜を考慮して・〜に照らして」",
+        explanation: "「ベータテスターからの心強いフィードバックを考慮して、一般公開日を2週間前倒しすることにした」を表す上級表現 (B) In light of が正解。(A)対比、(C)除外、(D)代替。",
+        translation: "ベータテスターからの心強いフィードバックを考慮し、ソフトウェアチームは一般公開日を2週間前倒しすることを決定しました。"
+      },
+      {
+        id: "Q090",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "All international wire transfers exceeding ten million yen are ____ secondary verification by the compliance department.",
+        choices: ["subject to", "in addition to", "regardless of", "prior to"],
+        answer: 0,
+        point: "be subject to + 名詞（secondary verification）→ 「〜の対象となる・〜を受けなければならない」",
+        explanation: "「1,000万円を超えるすべての国際電信送金は、コンプライアンス部による二次確認の対象となる」を表す規約・金融文脈の定番 (A) subject to が唯一解。(B)追加、(C)無関係、(D)「〜より前に」。",
+        translation: "1,000万円を超えるすべての国際電信送金は、コンプライアンス部による二次確認の対象となります。"
+      }
+    );
+
+    // === 第4弾（Q091〜Q120） ===
+    QUESTIONS.push(
+      // --- 1. 前置詞 vs 接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q091",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "The regional sales team exceeded its quarterly quota ____ a brief disruption to the online ordering portal.",
+        choices: ["although", "despite", "even though", "while"],
+        answer: 1,
+        point: "後ろが名詞句（a brief disruption ...）のみ＋逆接 → 前置詞 despite",
+        explanation: "空欄の後ろに動詞がなく名詞句のみが続いているため、前置詞の (B) despite「〜にもかかわらず」が正解。(A) although、(C) even though、(D) while はすべて後ろに S+V の節をとる接続詞のため不可。",
+        translation: "オンライン注文ポータルの一時的な障害にもかかわらず、地域営業チームは四半期ノルマを上回りました。"
+      },
+      {
+        id: "Q092",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "Please keep your seat belt fastened ____ the corporate charter flight is taxiing to the terminal gate.",
+        choices: ["during", "while", "because of", "prior to"],
+        answer: 1,
+        point: "後ろに S+V（the corporate charter flight is taxiing ...）がある → 接続詞 while",
+        explanation: "空欄の後ろに主語と動詞（is taxiing）が揃った節があるため、接続詞 (B) while「〜している間に」が正解。(A) during、(C) because of、(D) prior to はすべて前置詞（句）のため節をとれない。",
+        translation: "法人チャーター便がターミナルゲートへ地上走行している間、シートベルトを締めたままにしておいてください。"
+      },
+      {
+        id: "Q093",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "____ the successful completion of the beta trial, the software company announced a nationwide rollout for October.",
+        choices: ["Following", "Once", "Afterward", "Because"],
+        answer: 0,
+        point: "後ろが名詞句（the successful completion ...）のみ → 前置詞 Following「〜に続いて・〜の後で」",
+        explanation: "空欄の後ろに動詞がなく名詞句のみが続いているため、前置詞 (A) Following「〜に続いて」が正解。(B) Once と (D) Because は接続詞、(C) Afterward は副詞のため名詞句を目的語にとれない。",
+        translation: "ベータ試験の成功裡の完了に続いて、そのソフトウェア会社は10月の全国展開を発表しました。"
+      },
+      {
+        id: "Q094",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "Several commuter trains were rerouted this morning ____ a signal failure occurred near the central junction.",
+        choices: ["owing to", "due to", "because of", "because"],
+        answer: 3,
+        point: "後ろに S+V（a signal failure occurred ...）の節がある → 接続詞 because",
+        explanation: "空欄の後ろに主語 a signal failure と動詞 occurred があるため、接続詞 (D) because が唯一解。(A) owing to、(B) due to、(C) because of はいずれも後ろに名詞句をとる前置詞表現。",
+        translation: "中央分岐点付近で信号故障が発生したため、今朝複数の通勤列車が迂回運転されました。"
+      },
+      {
+        id: "Q095",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "All warehouse doors remain locked after 8:00 P.M. ____ the night-shift loading bay on the east side.",
+        choices: ["unless", "except for", "whereas", "even if"],
+        answer: 1,
+        point: "後ろが名詞句（the night-shift loading bay ...）のみ＋除外 → 前置詞句 except for",
+        explanation: "空欄の後ろに動詞がなく名詞句のみが続いており、「東側の夜勤用荷積み場を除いて」という除外を表す前置詞句 (B) except for が正解。(A) unless、(C) whereas、(D) even if はすべて接続詞のため不可。",
+        translation: "東側の夜勤用荷積み場を除き、すべての倉庫の扉は午後8時以降施錠されたままになります。"
+      },
+      {
+        id: "Q096",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "____ notified of the supplier's bankruptcy, the procurement director immediately activated our backup sourcing plan.",
+        choices: ["During", "Once", "Despite", "Prior to"],
+        answer: 1,
+        point: "接続詞 + 過去分詞（Once notified ...）：受動の省略節を作れるのは接続詞 Once",
+        explanation: "Once (she was) notified ... のように主語＋be動詞を省略した分詞構文を作れるのは接続詞 (B) Once「いったん〜されると」のみ。(A) During、(C) Despite、(D) Prior to は前置詞のため過去分詞を直接続けられない。",
+        translation: "サプライヤーの破産を通知されるとすぐに、調達部長は直ちに予備の調達計画を発動しました。"
+      },
+
+      // --- 2. 接続副詞・等位接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q097",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "The newly hired graphic designer is skilled at not only digital illustration ____ video editing.",
+        choices: ["but also", "and also", "or else", "as well"],
+        answer: 0,
+        point: "相関接続詞 not only A but also B（AだけでなくBも）の鉄板ペア",
+        explanation: "直前に not only があるため、ペアとなる (A) but also を即決する。(B) and also、(C) or else、(D) as well は not only と正しい相関表現を作れない。",
+        translation: "新しく採用されたグラフィックデザイナーは、デジタルイラストだけでなく動画編集にも長けています。"
+      },
+      {
+        id: "Q098",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "The downtown branch experienced lower foot traffic in August; ____, online orders surged by twenty-five percent.",
+        choices: ["therefore", "however", "moreover", "otherwise"],
+        answer: 1,
+        point: "セミコロン＋カンマ（; ____,）＋逆接（来店客は減少 ↔ オンライン注文は急増）→ however",
+        explanation: "セミコロンとカンマの間には接続副詞が入る。実店舗の来店減とオンライン注文の急増を対比させる逆接の (B) however「しかしながら」が正解。(A)因果、(C)追加、(D)警告は不適合。",
+        translation: "都心支店では8月の来店客数が減少しました。しかしながら、オンライン注文は25パーセント急増しました。"
+      },
+      {
+        id: "Q099",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "Employees can redeem their annual wellness credits either for gym memberships ____ for ergonomic office equipment.",
+        choices: ["and", "nor", "or", "but"],
+        answer: 2,
+        point: "相関接続詞 either A or B（AかBのいずれか）",
+        explanation: "直前に either があるため、ペアとなる等位接続詞 (C) or が正解。(A) and は both と、(B) nor は neither と、(D) but は not only ... but also とペアを組む。",
+        translation: "従業員は年次ウェルネスポイントを、ジムの会員費または人間工学オフィス機器のいずれかに利用できます。"
+      },
+      {
+        id: "Q100",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "The accounting team is finalizing the year-end tax filings; ____, the legal department is reviewing next year's vendor contracts.",
+        choices: ["meanwhile", "therefore", "otherwise", "nevertheless"],
+        answer: 0,
+        point: "セミコロン＋カンマ＋同時進行の別作業（経理が税務申告中、その一方で法務が契約確認中）→ meanwhile",
+        explanation: "2つの部署が同時並行で別の業務を進めている状況を表す接続副詞 (A) meanwhile「その一方で・その間に」が正解。(B)因果、(C)「さもないと」、(D)逆接は文脈に合わない。",
+        translation: "経理チームは年末の税務申告書を最終化しています。その一方で、法務部は来年の納入業者との契約書を確認しています。"
+      },
+      {
+        id: "Q101",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "We must decide by Friday whether to lease an additional warehouse ____ to outsource regional fulfillment to a third-party carrier.",
+        choices: ["and", "nor", "or", "yet"],
+        answer: 2,
+        point: "相関表現 whether A or B（AかBかのどちらか）",
+        explanation: "直前に whether があるため、2つの選択肢（to lease ... / to outsource ...）を対等に結ぶ (C) or が正解。(A) and、(B) nor、(D) yet は whether とペアを組めない。",
+        translation: "追加の倉庫を賃借するか、それとも地域の配送業務を外部業者に委託するかを金曜日までに決定しなければなりません。"
+      },
+      {
+        id: "Q102",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The new automated ticketing system lowered support response times dramatically; ____, it reduced overtime expenses by thirty percent.",
+        choices: ["instead", "otherwise", "moreover", "nonetheless"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋プラス効果の積み上げ（応答時間短縮＋さらに残業代削減）→ moreover",
+        explanation: "前文のメリット（サポート応答時間の大幅短縮）に、さらなるメリット（残業代の30％削減）を付け加える添加の接続副詞 (C) moreover「さらに・そのうえ」が正解。(A)代替、(B)警告、(D)逆接は不適合。",
+        translation: "新しい自動チケット管理システムはサポート応答時間を劇的に短縮しました。さらに、残業代を30パーセント削減しました。"
+      },
+
+      // --- 3. 時・期限・場所の前置詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q103",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "The newly renovated cafeteria will be open daily ____ 7:30 A.M. through 6:00 P.M. starting next Monday.",
+        choices: ["from", "since", "between", "during"],
+        answer: 0,
+        point: "from A through B（AからBまで通しで）の鉄板ペア",
+        explanation: "後ろに through 6:00 P.M. があるため、開始時刻を示す (A) from とペアで「午前7時30分から午後6時まで」を表す。(C) between は and とペアを組むため不可。",
+        translation: "新しく改装されたカフェテリアは、来週月曜日から毎日午前7時30分から午後6時まで営業します。"
+      },
+      {
+        id: "Q104",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "All reimbursement forms for the Tokyo trade show must be submitted ____ 4:00 P.M. on Wednesday.",
+        choices: ["until", "no later than", "throughout", "since"],
+        answer: 1,
+        point: "動作の完了期限（提出期限）→ no later than「遅くとも〜までに（＝by）」",
+        explanation: "submitted（提出される）という1回で完了する動作の締め切りには (B) no later than「遅くとも〜までに」が最適。(A) until と (C) throughout は継続、(D) since は起点を表す。",
+        translation: "東京見本市に関するすべての経費精算書は、遅くとも水曜日の午後4時までに提出しなければなりません。"
+      },
+      {
+        id: "Q105",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "____ April 1, all domestic parcel shipments will include real-time GPS tracking at no extra cost.",
+        choices: ["As of", "Until", "Within", "Between"],
+        answer: 0,
+        point: "新制度の施行日（April 1）＋「〜付で・〜以降」→ As of",
+        explanation: "「4月1日付で（4月1日以降）、すべての国内小包配送にリアルタイムGPS追跡が含まれる」を表すビジネス定番表現 (A) As of が正解。(B) until は終点、(C) within は期間内、(D) between は2者間。",
+        translation: "4月1日付で、すべての国内小包配送に追加料金なしでリアルタイムGPS追跡が含まれるようになります。"
+      },
+      {
+        id: "Q106",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "Clients may submit inquiries ____ the revised warranty policy directly through our dedicated online form.",
+        choices: ["regarding", "between", "until", "beneath"],
+        answer: 0,
+        point: "「〜に関する」問い合わせ（inquiries regarding 〜）→ regarding",
+        explanation: "「改訂された保証規定に関するお問い合わせ」を表す前置詞 (A) regarding（＝concerning / about）が正解。(B)「〜の間に」、(C)「〜まで」、(D)「〜の下に」は文脈に合わない。",
+        translation: "改訂された保証規定に関するお問い合わせは、専用のオンラインフォームから直接お送りいただけます。"
+      },
+      {
+        id: "Q107",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "All updated employment contracts must be sent ____ the encrypted corporate portal rather than standard email.",
+        choices: ["via", "among", "pending", "beyond"],
+        answer: 0,
+        point: "経由・手段（「〜経由で・〜を通じて」）→ via",
+        explanation: "「通常のメールではなく、暗号化された社内ポータル経由で送信しなければならない」という伝達経路・手段を表す前置詞 (A) via が正解。(B) among「〜の中で」、(C) pending「〜を待って」、(D) beyond「〜を超えて」。",
+        translation: "更新されたすべての雇用契約書は、通常のメールではなく暗号化された社内ポータル経由で送信しなければなりません。"
+      },
+      {
+        id: "Q108",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "The engineering team discovered hairline fractures ____ the outer protective coating of the turbine blades.",
+        choices: ["beneath", "during", "pending", "since"],
+        answer: 0,
+        point: "物理的な位置関係（「外装保護コーティングの下に」）→ beneath",
+        explanation: "「タービンブレードの外装保護コーティングの下に微細な亀裂を発見した」という位置関係を表す前置詞 (A) beneath「〜の真下に」が正解。(B)(C)(D)はいずれも時・状態の前置詞で不適合。",
+        translation: "エンジニアリングチームは、タービンブレードの外装保護コーティングの下に微細な亀裂を発見しました。"
+      },
+
+      // --- 4. 理由・譲歩・条件・目的（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q109",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "The new warehouse supervisor double-checks every manifest ____ no fragile items are loaded onto the wrong truck.",
+        choices: ["so that", "unless", "whereas", "despite"],
+        answer: 0,
+        point: "目的（「壊れ物が誤ったトラックに積まれないように」）＋後ろが S+V → so that",
+        explanation: "「壊れ物が誤ったトラックに積み込まれないように、すべての積荷目録を二重確認する」という目的を表す接続詞 (A) so that が正解。(B)条件、(C)対比、(D)前置詞。",
+        translation: "壊れ物が誤ったトラックに積み込まれないように、新しい倉庫監督者はすべての積荷目録を二重確認します。"
+      },
+      {
+        id: "Q110",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "No refunds will be issued for custom-printed stationery ____ the order arrives with a manufacturing defect.",
+        choices: ["unless", "so that", "since", "now that"],
+        answer: 0,
+        point: "否定文＋「〜しない限り（例外条件）」→ unless",
+        explanation: "「製造上の欠陥がある状態で届かない限り、特注印刷の文房具の返金は行われない」という否定条件を表す接続詞 (A) unless が正解。(B)目的、(C)(D)理由。",
+        translation: "製造上の欠陥がある状態で届かない限り、特注印刷の文房具に対する返金は行われません。"
+      },
+      {
+        id: "Q111",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "____ the municipal transit strike has ended, commuter train schedules have returned to normal across the metropolitan area.",
+        choices: ["Unless", "Now that", "Whereas", "Even if"],
+        answer: 1,
+        point: "新しい状況が生じたことによる理由（「今や〜なので」）→ Now that",
+        explanation: "「今や市営交通のストライキが終わったので、首都圏全体で通勤列車のダイヤが通常に戻った」という理由を表す接続詞 (B) Now that が正解。(A)否定条件、(C)対比、(D)仮定の譲歩。",
+        translation: "今や市営交通のストライキが終了したため、首都圏全体で通勤列車の運行ダイヤが通常に戻りました。"
+      },
+      {
+        id: "Q112",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "The hotel guarantees a full refund of your deposit ____ you cancel your reservation at least forty-eight hours in advance.",
+        choices: ["as long as", "whereas", "although", "in spite of"],
+        answer: 0,
+        point: "返金保証の条件（「〜する限り」）→ as long as",
+        explanation: "「少なくとも48時間前までに予約をキャンセルする限り、デポジットの全額返金を保証する」という条件を表す接続詞 (A) as long as が正解。(B)対比、(C)譲歩、(D)前置詞句。",
+        translation: "少なくとも48時間前までに予約をキャンセルする限り、ホテルはデポジットの全額返金を保証します。"
+      },
+      {
+        id: "Q113",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "____ the customs clearance proceeds smoothly tomorrow morning, the exhibition booths will be fully assembled by noon.",
+        choices: ["Assuming that", "Whereas", "Although", "Even though"],
+        answer: 0,
+        point: "前提・条件（「〜と仮定すれば・〜ならば」）→ Assuming that",
+        explanation: "「明日の朝に通関手続きが順調に進むと仮定すれば、正午までに展示ブースの設営が完了する」という条件を表す接続詞 (A) Assuming that が正解。(B)対比、(C)(D)譲歩は文脈が逆になる。",
+        translation: "明日の朝に通関手続きが順調に進むと仮定すれば、正午までに展示ブースの設営が完全に終わる予定です。"
+      },
+      {
+        id: "Q114",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "The new enterprise plan includes unlimited cloud storage, ____ the standard tier caps storage capacity at two terabytes.",
+        choices: ["provided that", "so that", "whereas", "in case"],
+        answer: 2,
+        point: "2つのプランの明確な対比（unlimited vs caps at two terabytes）→ whereas",
+        explanation: "「新しいエンタープライズプランは無制限のクラウド容量を含むのに対し、標準プランは2テラバイトに制限している」という対比を表す接続詞 (C) whereas が正解。(A)条件、(B)目的、(D)備え。",
+        translation: "新しいエンタープライズプランには無制限のクラウド容量が含まれているのに対し、標準プランでは容量が2テラバイトに制限されています。"
+      },
+
+      // --- 5. 複合前置詞・熟語表現（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q115",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "____ heavy rainfall across the Kyushu region, several regional expressway exits were closed for safety.",
+        choices: ["Due to", "Instead of", "On behalf of", "In addition to"],
+        answer: 0,
+        point: "原因・理由（大雨のため → 高速出口が閉鎖）→ Due to",
+        explanation: "「九州地方の大雨のため、安全上の理由から複数の地域高速道路出口が閉鎖された」という原因を表す前置詞句 (A) Due to が正解。(B)代替、(C)代表、(D)追加。",
+        translation: "九州地方の大雨のため、安全確保の観点から複数の地域高速道路出口が閉鎖されました。"
+      },
+      {
+        id: "Q116",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "The production line achieved a fifteen-percent reduction in waste ____ the new automated cutting software.",
+        choices: ["as a result of", "instead of", "apart from", "in case of"],
+        answer: 0,
+        point: "結果の原因（「〜の結果として」）→ as a result of",
+        explanation: "「新しい自動裁断ソフトウェアの結果として、廃棄物の15％削減を達成した」を表す定番の前置詞句 (A) as a result of が正解。(B)代替、(C)除外、(D)「〜の場合には」。",
+        translation: "新しい自動裁断ソフトウェアの導入の結果として、生産ラインは廃棄物の15パーセント削減を達成しました。"
+      },
+      {
+        id: "Q117",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "____ initial analyst predictions, the retail chain reported a ten-percent rise in fourth-quarter operating profit.",
+        choices: ["Contrary to", "In accordance with", "On behalf of", "By means of"],
+        answer: 0,
+        point: "予想と逆の結果（「アナリストの当初予測に反して」）→ Contrary to",
+        explanation: "「アナリストの当初の予測に反して、第4四半期の営業利益が10％増加したと報告した」を表す超頻出表現 (A) Contrary to が正解。(B)準拠、(C)代表、(D)手段。",
+        translation: "アナリストの当初の予測に反して、その小売チェーンは第4四半期の営業利益が10パーセント増加したと報告しました。"
+      },
+      {
+        id: "Q118",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "Customers who return used ink cartridges receive a ten-percent store voucher ____ each recyclable unit.",
+        choices: ["in exchange for", "in light of", "apart from", "subject to"],
+        answer: 0,
+        point: "交換・引き換え（使用済みカートリッジと引き換えに割引券）→ in exchange for",
+        explanation: "「リサイクル可能な使用済みインクカートリッジ1個と引き換えに、10％の店舗割引券を受け取れる」を表す (A) in exchange for が正解。(B)考慮、(C)除外、(D)「〜次第で」。",
+        translation: "使用済みインクカートリッジを返却した顧客は、リサイクル可能な製品1点と引き換えに10パーセントの店舗割引券を受け取れます。"
+      },
+      {
+        id: "Q119",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "____ maintaining strict data confidentiality, all external auditors must work exclusively on company-issued laptops.",
+        choices: ["For the sake of", "As opposed to", "Apart from", "On behalf of"],
+        answer: 0,
+        point: "目的（「厳格なデータ機密性を維持するために」）→ For the sake of",
+        explanation: "「厳格なデータ機密性を維持するために、すべての外部監査人は会社支給のノートパソコンのみで作業しなければならない」を表す (A) For the sake of「〜のために」が正解。(B)対比、(C)除外、(D)代表。",
+        translation: "厳格なデータ機密性を維持するため、すべての外部監査人は会社支給のノートパソコンのみで作業しなければなりません。"
+      },
+      {
+        id: "Q120",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "All revised architectural plans for the waterfront hotel are ____ final review by the city's historic preservation board.",
+        choices: ["subject to", "in addition to", "instead of", "contrary to"],
+        answer: 0,
+        point: "be subject to + 名詞（final review）→ 「〜の対象となる・〜を受けなければならない」",
+        explanation: "「ウォーターフロントホテルの改訂建築計画はすべて、市の歴史保存委員会による最終審査の対象となる」を表すフォーマルな表現 (A) subject to が唯一解。(B)追加、(C)代替、(D)「〜に反して」。",
+        translation: "ウォーターフロントホテルの改訂された建築計画はすべて、市の歴史保存委員会による最終審査の対象となります。"
+      }
+    );
+
+    // === 第5弾（Q121〜Q150） ===
+    QUESTIONS.push(
+      // --- 1. 前置詞 vs 接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q121",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "Visitors are asked to wear name badges at all times ____ their guided tour of the semiconductor plant.",
+        choices: ["while", "during", "when", "since"],
+        answer: 1,
+        point: "後ろが名詞句（their guided tour ...）のみ → 前置詞 during を即決",
+        explanation: "空欄の後ろに動詞がなく名詞句のみが続いているため、前置詞の (B) during「〜の間」が正解。(A) while、(C) when、(D) since はいずれも後ろに S+V の節をとる接続詞のため不可。",
+        translation: "半導体工場のガイド付き見学ツアーの間、来訪者は常にネームバッジを着用するよう求められます。"
+      },
+      {
+        id: "Q122",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "The marketing team postponed the outdoor promotional event ____ strong winds were forecast for Saturday afternoon.",
+        choices: ["because of", "due to", "because", "despite"],
+        answer: 2,
+        point: "後ろに S+V（strong winds were forecast ...）の節がある → 接続詞 because",
+        explanation: "空欄の後ろに主語 strong winds と動詞 were forecast が揃った節があるため、理由を表す接続詞 (C) because が唯一解。(A) because of、(B) due to、(D) despite は前置詞（句）で節をとれない。",
+        translation: "土曜日の午後に強風が予報されていたため、マーケティングチームは屋外販促イベントを延期しました。"
+      },
+      {
+        id: "Q123",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "____ its compact dimensions, the newly released portable projector delivers cinema-grade brightness.",
+        choices: ["Although", "Even though", "Whereas", "Despite"],
+        answer: 3,
+        point: "後ろが名詞句（its compact dimensions）のみ＋逆接 → 前置詞 Despite",
+        explanation: "空欄の後ろは名詞句のみで動詞がないため、前置詞の (D) Despite「〜にもかかわらず」が正解。(A) Although、(B) Even though、(C) Whereas はすべて接続詞のため後ろに S+V が必要。",
+        translation: "コンパクトなサイズにもかかわらず、新たに発売された携帯用プロジェクターは映画館並みの明るさを実現しています。"
+      },
+      {
+        id: "Q124",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "All regional sales offices will close at 3:00 P.M. this Friday ____ the company-wide network upgrade is taking place.",
+        choices: ["since", "due to", "owing to", "during"],
+        answer: 0,
+        point: "後ろに S+V（the company-wide network upgrade is taking place）＋理由 → 接続詞 since",
+        explanation: "後ろに S+V の節が続いており、「全社的なネットワーク更新が行われるため」という理由を表す接続詞 (A) since が正解。(B) due to、(C) owing to、(D) during は前置詞表現のため不可。",
+        translation: "全社的なネットワークのアップグレードが行われるため、今週金曜日はすべての地域営業所が午後3時に閉鎖されます。"
+      },
+      {
+        id: "Q125",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "____ growing concerns over supply chain bottlenecks, the electronics manufacturer decided to diversify its component suppliers.",
+        choices: ["Although", "Amid", "While", "Unless"],
+        answer: 1,
+        point: "後ろが名詞句（growing concerns ...）＋「〜のさなかで・〜の中で」→ 上級前置詞 Amid",
+        explanation: "空欄の後ろは名詞句のみで動詞がないため、前置詞 (B) Amid「〜のさなかで・〜に囲まれて」が正解。ビジネスニュースやTOEIC Part 5で頻出。(A) Although、(C) While、(D) Unless はすべて接続詞のため不可。",
+        translation: "サプライチェーンの停滞に対する懸念が高まる中、その電子機器メーカーは部品サプライヤーを多様化することを決定しました。"
+      },
+      {
+        id: "Q126",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "Please review the attached safety checklist carefully ____ operating the high-pressure cleaning machine.",
+        choices: ["during", "despite", "before", "because of"],
+        answer: 2,
+        point: "後ろに動名詞（operating ...）＋「〜する前に」→ 前置詞/接続詞 before",
+        explanation: "「高圧洗浄機を操作する前に、添付の安全チェックリストを注意深く確認してください」を表す (C) before が正解。(A) during は特定の期間名詞をとり動名詞には続かず、(B) despite と (D) because of は意味が通らない。",
+        translation: "高圧洗浄機を操作する前に、添付の安全チェックリストを注意深く確認してください。"
+      },
+
+      // --- 2. 接続副詞・等位接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q127",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "Our downtown fitness center offers both personal training sessions ____ group yoga classes.",
+        choices: ["or", "nor", "and", "but"],
+        answer: 2,
+        point: "相関接続詞 both A and B（AとBの両方）のペア",
+        explanation: "直前に both があるため、ペアとなる等位接続詞 (C) and を即決する。(A) or は either と、(B) nor は neither と、(D) but は not only ... but also とペアを組む。",
+        translation: "当社の都心フィットネスセンターでは、パーソナルトレーニングとグループヨガ教室の両方を提供しています。"
+      },
+      {
+        id: "Q128",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "The Kyoto plant exceeded its quarterly energy-saving target; ____, every facility employee will receive a sustainability bonus.",
+        choices: ["however", "otherwise", "therefore", "instead"],
+        answer: 2,
+        point: "セミコロン＋カンマ（; ____,）＋因果関係（目標達成 → そのため賞与支給）→ therefore",
+        explanation: "「京都工場は四半期の省エネ目標を上回った。したがって、全従業員に賞与が支給される」という因果関係を表す接続副詞 (C) therefore が正解。(A)逆接、(B)警告、(D)代替は不適合。",
+        translation: "京都工場は四半期の省エネ目標を上回りました。したがって、施設の全従業員にサステナビリティ賞与が支給されます。"
+      },
+      {
+        id: "Q129",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "The revised user manual is concise; ____, it covers every troubleshooting step needed for daily maintenance.",
+        choices: ["nevertheless", "therefore", "otherwise", "consequently"],
+        answer: 0,
+        point: "セミコロン＋カンマ＋逆接（簡潔だが、それにもかかわらず全手順を網羅）→ nevertheless",
+        explanation: "「改訂版マニュアルは簡潔だ。それにもかかわらず、日常保守に必要なすべてのトラブルシューティング手順を網羅している」という逆接を表す接続副詞 (A) nevertheless が正解。(B)(D)因果、(C)警告は不適合。",
+        translation: "改訂された取扱説明書は簡潔です。それにもかかわらず、日常保守に必要なすべてのトラブルシューティング手順を網羅しています。"
+      },
+      {
+        id: "Q130",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "Please confirm your hotel reservation by 6:00 P.M. today; ____, the room will be released to guests on the waiting list.",
+        choices: ["moreover", "similarly", "otherwise", "meanwhile"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋期限未達時の結果（「さもないと」）→ otherwise",
+        explanation: "「本日午後6時までに予約を確定してください。さもなければキャンセル待ちの客に部屋が開放されます」という条件・警告を表す (C) otherwise が正解。(A)追加、(B)類似、(D)同時進行は不適合。",
+        translation: "本日午後6時までにホテルの予約を確定してください。さもなければ、お部屋はキャンセル待ちのお客様へ開放されます。"
+      },
+      {
+        id: "Q131",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The software vendor offered a twenty-percent discount on annual renewals, ____ our IT committee still decided to evaluate rival platforms.",
+        choices: ["however", "yet", "therefore", "furthermore"],
+        answer: 1,
+        point: "カンマだけで2つの S+V 節を繋ぐ → 接続副詞は不可、等位接続詞 yet（＝but）を選ぶ",
+        explanation: "カンマのみで2つの完全な節（S+V, ____ S+V）を接続できるのは等位接続詞だけ。逆接の等位接続詞 (B) yet「しかし・それでも」が正解。(A) however、(C) therefore、(D) furthermore は接続副詞のためカンマだけでは2節を繋げない。",
+        translation: "ソフトウェア業者は年間更新で20パーセントの割引を提示しましたが、それでも当社のIT委員会は競合プラットフォームを評価することに決めました。"
+      },
+      {
+        id: "Q132",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The catering company did not serve a plated dinner at the gala; ____, it arranged several interactive tasting stations.",
+        choices: ["therefore", "otherwise", "instead", "likewise"],
+        answer: 2,
+        point: "否定文（did not serve ...）の後ろ＋「その代わりに」→ instead",
+        explanation: "「コース料理は提供せず、代わりに複数の試食ステーションを設けた」という代替を表す接続副詞 (C) instead「その代わりに」が正解。(A)因果、(B)「さもないと」、(D)「同様に」は文脈に合わない。",
+        translation: "そのケータリング会社は祝賀会でコース料理を提供しませんでした。代わりに、複数の体験型試食ステーションを設けました。"
+      },
+
+      // --- 3. 時・期限・場所の前置詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q133",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "All expense receipts for the Osaka business trip must be uploaded to the accounting system ____ Friday at noon.",
+        choices: ["until", "by", "during", "for"],
+        answer: 1,
+        point: "動作の完了期限（アップロードを済ませる期限）→ by「〜までに」",
+        explanation: "uploaded（アップロードされる）のような1回で完了する動作の期限には (B) by「〜までに」を使う。(A) until は状態の継続、(C) during と (D) for は期間を表す。",
+        translation: "大阪出張に関するすべての経費領収書は、金曜日の正午までに会計システムへアップロードしなければなりません。"
+      },
+      {
+        id: "Q134",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "The main exhibition hall will remain closed for electrical maintenance ____ 1:00 P.M. tomorrow.",
+        choices: ["by", "within", "until", "since"],
+        answer: 2,
+        point: "状態の継続（remain closed＝閉鎖されたままである）→ until「〜までずっと」",
+        explanation: "remain closed（閉鎖し続ける）という状態の継続を表すため (C) until「〜までずっと」が正解。(A) by は完了期限、(B) within は期間内、(D) since は起点。",
+        translation: "電気設備の保守点検のため、メイン展示ホールは明日の午後1時まで閉鎖されたままになります。"
+      },
+      {
+        id: "Q135",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "Subscribers who cancel their membership ____ thirty days of signing up are eligible for a full refund.",
+        choices: ["until", "within", "among", "between"],
+        answer: 1,
+        point: "後ろが期間（thirty days）＋「〜以内に」→ within",
+        explanation: "「登録から30日以内に解約した購読者」という期間の上限を表す前置詞 (B) within が正解。(A) until は時点の継続、(C) among は3者以上の間、(D) between は2者間。",
+        translation: "登録から30日以内に会員を解約した購読者は、全額返金の対象となります。"
+      },
+      {
+        id: "Q136",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "Our customer service team maintained a ninety-eight percent satisfaction rating ____ the busy holiday shopping season.",
+        choices: ["throughout", "between", "beyond", "pending"],
+        answer: 0,
+        point: "期間全体を通してずっと（maintained ... the busy holiday shopping season）→ throughout",
+        explanation: "「繁忙期のホリデーショッピングシーズン全体を通して98％の満足度を維持した」という期間全体の網羅を表す (A) throughout が最適。(B)2者間、(C)「〜を超えて」、(D)「〜を待って」。",
+        translation: "当社のカスタマーサービスチームは、繁忙期のホリデーショッピングシーズン全体を通して98パーセントの満足度を維持しました。"
+      },
+      {
+        id: "Q137",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "The newly enacted labor guidelines apply to all branch offices located ____ Japan's domestic borders.",
+        choices: ["within", "pending", "since", "until"],
+        answer: 0,
+        point: "地理的・物理的な範囲内（「日本国内の境界内にある」）→ within",
+        explanation: "「日本国内（within Japan's domestic borders）に位置するすべての支店に適用される」という空間的範囲を表す (A) within が正解。(B)(C)(D)はいずれも時・状態の前置詞で不適合。",
+        translation: "新たに制定された労働ガイドラインは、日本国内に位置するすべての支店に適用されます。"
+      },
+      {
+        id: "Q138",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "The regional bank has operated a dedicated corporate lending desk in Nagoya ____ more than four decades.",
+        choices: ["since", "during", "for", "until"],
+        answer: 2,
+        point: "現在完了形（has operated）＋期間の数値（more than four decades）→ for",
+        explanation: "現在完了形と組み合わせて「40年以上にわたって」という期間の長さを表す前置詞 (C) for が正解。(A) since は後ろに起点が来る。(B) during は特定の期間名詞、(D) until は終点。",
+        translation: "その地方銀行は、40年以上にわたり名古屋で専任の法人融資デスクを運営しています。"
+      },
+
+      // --- 4. 理由・譲歩・条件・目的（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q139",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "The shipping warehouse will not release the pallet ____ the recipient presents a valid delivery authorization code.",
+        choices: ["unless", "so that", "whereas", "since"],
+        answer: 0,
+        point: "否定文＋「〜しない限り（条件）」→ unless",
+        explanation: "「受取人が有効な配送認証コードを提示しない限り、倉庫はパレットを引き渡さない」という否定条件を表す接続詞 (A) unless が正解。(B)目的、(C)対比、(D)理由。",
+        translation: "受取人が有効な配送認証コードを提示しない限り、配送倉庫はパレットを引き渡しません。"
+      },
+      {
+        id: "Q140",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "____ the downtown parking garage was nearly full, most conference attendees found spaces on the roof level.",
+        choices: ["Even though", "Unless", "So that", "Because of"],
+        answer: 0,
+        point: "後ろに S+V（the downtown parking garage was nearly full）＋譲歩 → Even though",
+        explanation: "「立体駐車場はほぼ満車だったにもかかわらず、ほとんどの参加者は屋上階に駐車スペースを見つけた」という譲歩を表す接続詞 (A) Even though が正解。(B)条件、(C)目的、(D)前置詞句。",
+        translation: "都心の立体駐車場はほぼ満車だったにもかかわらず、ほとんどの会議参加者は屋上階に駐車スペースを見つけました。"
+      },
+      {
+        id: "Q141",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "____ the quality assurance team signs off on the final prototype, mass production will begin at our Chiba factory.",
+        choices: ["Unless", "Whereas", "Once", "Despite"],
+        answer: 2,
+        point: "「いったん〜すれば」＋承認後の開始 → 接続詞 Once",
+        explanation: "「品質保証チームがいったん最終試作品を承認すれば、千葉工場で量産が始まる」という時・条件を表す (C) Once が正解。(A)否定条件、(B)対比、(D)前置詞。",
+        translation: "品質保証チームがいったん最終試作品を承認すれば、千葉工場で量産が開始されます。"
+      },
+      {
+        id: "Q142",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "Part-time staff members are welcome to use the corporate gym ____ they complete the initial safety orientation.",
+        choices: ["as long as", "whereas", "although", "in spite of"],
+        answer: 0,
+        point: "利用許可の条件（「〜する限り」）→ as long as",
+        explanation: "「初回の安全オリエンテーションを修了する限り、パートタイムスタッフも社内ジムを利用できる」という条件を表す接続詞 (A) as long as が正解。(B)対比、(C)譲歩、(D)前置詞句。",
+        translation: "初回の安全オリエンテーションを修了する限り、パートタイムスタッフも社内ジムを利用できます。"
+      },
+      {
+        id: "Q143",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "The travel coordinator booked refundable airline tickets for all executives ____ the overseas summit dates change unexpectedly.",
+        choices: ["provided that", "whereas", "in case", "now that"],
+        answer: 2,
+        point: "万一の変更への備え（booked refundable tickets ____ dates change）→ in case",
+        explanation: "「海外サミットの日程が予期せず変更される場合に備えて、払い戻し可能な航空券を予約した」という予防・備えを表す接続詞 (C) in case が正解。(A)条件、(B)対比、(D)理由。",
+        translation: "海外サミットの日程が予期せず変更される場合に備えて、出張手配担当者は全役員の払い戻し可能な航空券を予約しました。"
+      },
+      {
+        id: "Q144",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "____ the lease expires in November, our operations team has already begun inspecting larger office spaces nearby.",
+        choices: ["Given that", "Unless", "Whereas", "So that"],
+        answer: 0,
+        point: "後ろに S+V の節＋「〜という事実を考慮すると」→ 接続詞 Given that",
+        explanation: "「11月に賃貸借契約が満了することを考慮して、業務チームはすでに近隣のより広いオフィス物件の内見を始めている」を表す上級接続詞 (A) Given that が正解。(B)否定条件、(C)対比、(D)目的。",
+        translation: "11月に賃貸借契約が満了することを考慮し、当社の業務チームはすでに近隣のより広いオフィス物件の内見を始めています。"
+      },
+
+      // --- 5. 複合前置詞・熟語表現（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q145",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "Please direct all questions ____ the updated remote-work stipend to the payroll office.",
+        choices: ["concerning", "instead of", "on behalf of", "prior to"],
+        answer: 0,
+        point: "「〜に関する」質問（questions concerning 〜）→ concerning",
+        explanation: "「改訂されたリモートワーク手当に関するすべての質問は給与課へ」を表す前置詞 (A) concerning（＝regarding / about）が正解。(B)代替、(C)代表、(D)「〜より前に」。",
+        translation: "改訂されたリモートワーク手当に関するご質問は、すべて給与課までお問い合わせください。"
+      },
+      {
+        id: "Q146",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "____ its standard two-year warranty, the appliance maker offers an optional five-year protection plan.",
+        choices: ["Instead of", "In addition to", "Because of", "In case of"],
+        answer: 1,
+        point: "標準保証＋オプション延長保証（追加）→ In addition to「〜に加えて」",
+        explanation: "「標準の2年保証に加えて、オプションの5年保護プランを提供している」という追加を表す (B) In addition to が正解。(A)代替、(C)原因、(D)「〜の場合には」。",
+        translation: "標準の2年保証に加えて、その家電メーカーはオプションの5年保護プランを提供しています。"
+      },
+      {
+        id: "Q147",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "All employee travel reimbursements are processed strictly ____ the company's published expense guidelines.",
+        choices: ["in accordance with", "on behalf of", "apart from", "as opposed to"],
+        answer: 0,
+        point: "ガイドライン・規定（expense guidelines）とのセット → in accordance with「〜に従って」",
+        explanation: "「公開されている経費ガイドラインに厳格に従って処理される」という基準遵守の定番表現 (A) in accordance with が正解。(B)代表、(C)除外、(D)対比。",
+        translation: "すべての従業員の出張経費精算は、社内で公開されている経費ガイドラインに厳格に従って処理されます。"
+      },
+      {
+        id: "Q148",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "Every department receives the same annual software training budget ____ the size of its staff.",
+        choices: ["regardless of", "on behalf of", "prior to", "by means of"],
+        answer: 0,
+        point: "「スタッフの規模にかかわらず」→ regardless of",
+        explanation: "「スタッフの人数にかかわらず、すべての部署が同額の年間ソフトウェア研修予算を受け取る」を表す前置詞句 (A) regardless of が正解。(B)代表、(C)「〜より前に」、(D)手段。",
+        translation: "すべての部署は、スタッフの規模にかかわらず同額の年間ソフトウェア研修予算を受け取ります。"
+      },
+      {
+        id: "Q149",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "____ a brief delay at customs in Rotterdam, the overseas shipment reached our European distributor right on time.",
+        choices: ["In accordance with", "Apart from", "On behalf of", "Subject to"],
+        answer: 1,
+        point: "例外の除外（「ロッテルダム税関でのわずかな遅れを除けば」）→ Apart from",
+        explanation: "「ロッテルダムの税関でのわずかな遅れを除けば、海外貨物は欧州の販売代理店に時間通りに到着した」という除外を表す (B) Apart from が正解。(A)準拠、(C)代表、(D)「〜次第で」。",
+        translation: "ロッテルダムの税関でのわずかな遅れを除けば、その海外貨物は時間通りに欧州の販売代理店へ到着しました。"
+      },
+      {
+        id: "Q150",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "The newly appointed general counsel signed the joint research agreement ____ the entire pharmaceutical group.",
+        choices: ["in light of", "as opposed to", "on behalf of", "prior to"],
+        answer: 2,
+        point: "組織を代表して契約書に署名する → on behalf of「〜を代表して」",
+        explanation: "「新任の法務部長が製薬グループ全体を代表して共同研究契約書に署名した」を表す超頻出表現 (C) on behalf of が正解。(A)考慮、(B)対比、(D)「〜より前に」。",
+        translation: "新任の法務部長は、製薬グループ全体を代表して共同研究契約書に署名しました。"
+      }
+    );
+
+    // === 第6弾（Q151〜Q180） ===
+    QUESTIONS.push(
+      // --- 1. 前置詞 vs 接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q151",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "All maintenance staff must wear high-visibility vests ____ the overnight resurfacing of the loading dock.",
+        choices: ["while", "during", "when", "although"],
+        answer: 1,
+        point: "後ろが名詞句（the overnight resurfacing ...）のみ → 前置詞 during を即決",
+        explanation: "空欄の後ろに動詞がなく名詞句のみが続いているため、前置詞の (B) during「〜の間」が正解。(A) while、(C) when、(D) although はいずれも後ろに S+V の節をとる接続詞のため不可。",
+        translation: "荷積み場の夜間舗装工事の間、すべての保守スタッフは高視認性ベストを着用しなければなりません。"
+      },
+      {
+        id: "Q152",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "The regional airline added two extra flights to Fukuoka ____ holiday ticket demand rose sharply.",
+        choices: ["because of", "due to", "because", "despite"],
+        answer: 2,
+        point: "後ろに S+V（holiday ticket demand rose sharply）の節がある → 接続詞 because",
+        explanation: "空欄の後ろに主語 holiday ticket demand と動詞 rose が揃った節があるため、理由を表す接続詞 (C) because が唯一解。(A) because of、(B) due to、(D) despite は前置詞（句）で節をとれない。",
+        translation: "休暇シーズンの航空券需要が急増したため、その地域航空会社は福岡行きの臨時便を2便追加しました。"
+      },
+      {
+        id: "Q153",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "____ the brief power fluctuation at the data center, no customer transaction records were lost.",
+        choices: ["Although", "Despite", "Even though", "Whereas"],
+        answer: 1,
+        point: "後ろが名詞句（the brief power fluctuation ...）のみ＋逆接 → 前置詞 Despite",
+        explanation: "空欄の後ろは名詞句のみで動詞がないため、前置詞 (B) Despite「〜にもかかわらず」が正解。(A) Although、(C) Even though、(D) Whereas はすべて接続詞のため後ろに S+V が必要。",
+        translation: "データセンターでの一時的な電力変動にもかかわらず、顧客の取引記録は一切失われませんでした。"
+      },
+      {
+        id: "Q154",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "____ the chief financial officer is attending an investor summit in London, the deputy director will chair Monday's budget review.",
+        choices: ["Due to", "Owing to", "During", "Since"],
+        answer: 3,
+        point: "後ろに S+V（the chief financial officer is attending ...）＋理由 → 接続詞 Since",
+        explanation: "後ろに S+V の節が続いており、「最高財務責任者がロンドンの投資家サミットに出席しているため」という理由を表す接続詞 (D) Since が正解。(A) Due to、(B) Owing to、(C) During は前置詞表現のため不可。",
+        translation: "最高財務責任者がロンドンでの投資家サミットに出席しているため、月曜日の予算審査は副部長が議長を務めます。"
+      },
+      {
+        id: "Q155",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "____ receiving the final engineering blueprints, the general contractor immediately ordered the structural steel beams.",
+        choices: ["During", "Upon", "Despite", "Because of"],
+        answer: 1,
+        point: "前置詞 Upon + 動名詞（〜するとすぐに）：During は動名詞をとらない",
+        explanation: "「最終的な技術設計図を受け取るとすぐに、ゼネコンは直ちに構造用鉄骨を発注した」を表す (B) Upon（＝On + -ing「〜するとすぐに」）が正解。(A) During は特定の期間名詞をとり動名詞には続かない。(C) Despite と (D) Because of は文脈に合わない。",
+        translation: "最終的な技術設計図を受領するとすぐに、ゼネコンは直ちに構造用鉄骨を発注しました。"
+      },
+      {
+        id: "Q156",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "____ the prolonged shortage of raw lithium, the battery manufacturer kept its factory output steady throughout the year.",
+        choices: ["Although", "Notwithstanding", "Whereas", "Even if"],
+        answer: 1,
+        point: "後ろが名詞句（the prolonged shortage ...）のみ＋譲歩 → 上級前置詞 Notwithstanding",
+        explanation: "空欄の後ろは名詞句のみであるため、前置詞の (B) Notwithstanding「〜にもかかわらず（＝Despite）」が正解。(A) Although、(C) Whereas、(D) Even if はすべて接続詞のため後ろに S+V が必要。",
+        translation: "リチウム原料の長期的な不足にもかかわらず、そのバッテリーメーカーは年間を通じて工場の生産量を安定させました。"
+      },
+
+      // --- 2. 接続副詞・等位接続詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q157",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "The new corporate intranet provides both real-time inventory alerts ____ automated supplier invoices.",
+        choices: ["or", "and", "nor", "but"],
+        answer: 1,
+        point: "相関接続詞 both A and B（AとBの両方）の鉄板ペア",
+        explanation: "直前に both があるため、ペアとなる等位接続詞 (B) and を即決する。(A) or は either と、(C) nor は neither と、(D) but は not only ... but also とペアを組む。",
+        translation: "新しい社内イントラネットは、リアルタイムの在庫アラートと自動化されたサプライヤー請求書の両方を提供します。"
+      },
+      {
+        id: "Q158",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "The downtown seminar venue is undergoing elevator repairs; ____, registration for Friday's workshop has been moved to the annex.",
+        choices: ["however", "otherwise", "therefore", "instead"],
+        answer: 2,
+        point: "セミコロン＋カンマ（; ____,）＋因果関係（修理中なので → 別館へ移動）→ therefore",
+        explanation: "「都心のセミナー会場はエレベーター修理中だ。したがって金曜日の受付は別館へ移された」という因果関係を表す接続副詞 (C) therefore が正解。(A)逆接、(B)警告、(D)代替は不適合。",
+        translation: "都心のセミナー会場はエレベーターの修理工事中です。したがって、金曜日のワークショップの受付は別館へ移されました。"
+      },
+      {
+        id: "Q159",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "Employees traveling overseas must submit their itinerary to the security desk before departure; ____, emergency assistance may be delayed.",
+        choices: ["moreover", "similarly", "otherwise", "consequently"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋未実施時の警告（「さもないと」）→ otherwise",
+        explanation: "「出発前に旅程を提出しなければならない。さもなければ緊急支援が遅れる恐れがある」という条件・警告を表す接続副詞 (C) otherwise が正解。(A)追加、(B)類似、(D)因果は文脈に合わない。",
+        translation: "海外出張する従業員は出発前にセキュリティデスクへ旅程を提出しなければなりません。さもなければ、緊急支援が遅れる場合があります。"
+      },
+      {
+        id: "Q160",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "The updated logistics software not only optimizes delivery routes ____ calculates estimated fuel savings automatically.",
+        choices: ["and also", "but also", "or else", "as well"],
+        answer: 1,
+        point: "相関接続詞 not only A but also B（AだけでなくBも）",
+        explanation: "直前に not only があるため、ペアとなる (B) but also が正解。(A) and also、(C) or else、(D) as well は not only と正しい相関表現を作れない。",
+        translation: "更新された物流ソフトウェアは、配送ルートを最適化するだけでなく、予想される燃料節約額も自動で算出します。"
+      },
+      {
+        id: "Q161",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The quality assurance team found a minor labeling error on the sample boxes, ____ the shipment was held back for two hours.",
+        choices: ["therefore", "so", "moreover", "however"],
+        answer: 1,
+        point: "カンマだけで2つの S+V 節を繋ぐ → 接続副詞は不可、等位接続詞 so を選ぶ",
+        explanation: "カンマのみで2つの完全な節（S+V, ____ S+V）を接続できるのは等位接続詞だけ。因果関係を表す等位接続詞 (B) so「そのため」が正解。(A) therefore、(C) moreover、(D) however は接続副詞のためカンマだけでは2節を繋げない。",
+        translation: "品質保証チームがサンプル箱に軽微なラベル表記ミスを発見したため、出荷は2時間保留されました。"
+      },
+      {
+        id: "Q162",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The Hokkaido distribution hub cut its packaging waste by eighteen percent; ____, the Kyushu center posted a twenty-two percent reduction.",
+        choices: ["otherwise", "instead", "similarly", "nonetheless"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋同様の成果の並列（「同様に」）→ similarly",
+        explanation: "「北海道の配送拠点は包装廃棄物を18％削減した。同様に、九州センターも22％の削減を記録した」という類似・並列を表す接続副詞 (C) similarly「同様に」が正解。(A)警告、(B)代替、(D)逆接は不適合。",
+        translation: "北海道の配送拠点は包装廃棄物を18パーセント削減しました。同様に、九州センターも22パーセントの削減を記録しました。"
+      },
+
+      // --- 3. 時・期限・場所の前置詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q163",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "All department budgets for the upcoming fiscal year must be approved by the executive committee ____ March 20.",
+        choices: ["until", "by", "during", "since"],
+        answer: 1,
+        point: "動作の完了期限（承認を済ませる期限）→ by「〜までに」",
+        explanation: "approved（承認される）のような1回で完了する動作の期限には (B) by「〜までに」を使う。(A) until は状態の継続、(C) during は期間、(D) since は起点。",
+        translation: "来会計年度のすべての部門予算は、3月20日までに経営委員会の承認を得なければなりません。"
+      },
+      {
+        id: "Q164",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "The airport lounge on the fourth floor will stay open ____ the final international departure at 11:30 P.M.",
+        choices: ["by", "until", "within", "since"],
+        answer: 1,
+        point: "状態の継続（stay open＝開いたままである）→ until「〜までずっと」",
+        explanation: "stay open（営業し続ける）という状態の継続を表すため (B) until「〜までずっと」が正解。(A) by は完了期限、(C) within は期間内、(D) since は起点。",
+        translation: "4階の空港ラウンジは、午後11時30分の国際線最終便の出発まで営業を続けます。"
+      },
+      {
+        id: "Q165",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "Online customers who report a damaged item ____ seven days of delivery will receive a free replacement.",
+        choices: ["until", "within", "among", "between"],
+        answer: 1,
+        point: "後ろが期間（seven days）＋「〜以内に」→ within",
+        explanation: "「配達から7日以内に破損を報告した顧客」という期間の上限を表す前置詞 (B) within が正解。(A) until は時点の継続、(C) among は3者以上の間、(D) between は2者間。",
+        translation: "配達から7日以内に商品の破損を報告したオンライン顧客は、無料の交換品を受け取れます。"
+      },
+      {
+        id: "Q166",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "The newly released accounting app has gained rapid popularity ____ small business owners across East Asia.",
+        choices: ["between", "among", "within", "until"],
+        answer: 1,
+        point: "3者以上の集団（small business owners）の間で人気 → among",
+        explanation: "「東アジア全域の中小企業経営者たちの間で急速に人気を集めている」という3者以上の集団を表す (B) among が正解。(A) between は通常2者間、(C) within は範囲内、(D) until は時点。",
+        translation: "新たにリリースされた会計アプリは、東アジア全域の中小企業経営者の間で急速に人気を集めています。"
+      },
+      {
+        id: "Q167",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "The municipal water authority is temporarily halting the pipeline expansion ____ an environmental impact assessment.",
+        choices: ["throughout", "across", "pending", "among"],
+        answer: 2,
+        point: "「〜を待っている間・〜の結果が出るまで（一時停止）」→ 上級前置詞 pending",
+        explanation: "halting（一時停止している）と相性抜群の前置詞 (C) pending「〜を待って・〜の完了まで」が正解。pending an assessment（評価待ちで）はTOEIC Part 5の上級定番表現。",
+        translation: "市の水道局は、環境影響評価の結果を待ってパイプライン拡張工事を一時停止しています。"
+      },
+      {
+        id: "Q168",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "Customer demand for our noise-canceling headphones has grown ____ all expectations since the product won a design award.",
+        choices: ["alongside", "beyond", "among", "beneath"],
+        answer: 1,
+        point: "予想・期待を超える（grow beyond all expectations）→ beyond",
+        explanation: "「あらゆる予想を超えて需要が伸びた」という抽象的な上限の突破を表す (B) beyond「〜を超えて」が正解。(A) alongside「〜と並んで」、(C) among「〜の中で」、(D) beneath「〜の下に」。",
+        translation: "デザイン賞を受賞して以来、当社のノイズキャンセリングヘッドホンに対する顧客需要はあらゆる予想を超えて拡大しています。"
+      },
+
+      // --- 4. 理由・譲歩・条件・目的（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q169",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "The automated invoicing script will not run ____ the accounting supervisor enters the monthly verification code.",
+        choices: ["unless", "so that", "whereas", "since"],
+        answer: 0,
+        point: "否定文＋「〜しない限り（条件）」→ unless",
+        explanation: "「経理監督者が月次確認コードを入力しない限り、自動請求スクリプトは実行されない」という否定条件を表す接続詞 (A) unless が正解。(B)目的、(C)対比、(D)理由。",
+        translation: "経理監督者が月次確認コードを入力しない限り、自動請求スクリプトは実行されません。"
+      },
+      {
+        id: "Q170",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "The facilities team installed motion-sensor lighting in every stairwell ____ the building can lower its overnight electricity usage.",
+        choices: ["unless", "so that", "although", "despite"],
+        answer: 1,
+        point: "後ろに can を含む S+V 節＋「〜できるように（目的）」→ so that",
+        explanation: "「ビルの夜間電力使用量を削減できるように、すべての階段に人感センサー照明を設置した」という目的を表す接続詞 (B) so that が正解。(A)条件、(C)譲歩、(D)前置詞。",
+        translation: "ビルの夜間電力使用量を削減できるように、施設管理チームはすべての階段に人感センサー照明を設置しました。"
+      },
+      {
+        id: "Q171",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "____ the new high-speed ferry terminal opens in July, freight transit times to the island will be cut in half.",
+        choices: ["Unless", "Once", "Whereas", "Despite"],
+        answer: 1,
+        point: "「いったん〜すれば」＋開業後の効果 → 接続詞 Once",
+        explanation: "「7月に新しい高速フェリーターミナルがいったん開業すれば、島への貨物輸送時間は半分に短縮される」という時・条件を表す (B) Once が正解。(A)否定条件、(C)対比、(D)前置詞。",
+        translation: "7月に新しい高速フェリーターミナルがいったん開業すれば、島への貨物輸送時間は半分に短縮されます。"
+      },
+      {
+        id: "Q172",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "All field engineers carry a spare battery pack in their toolkits ____ a remote site lacks reliable electrical outlets.",
+        choices: ["in case", "provided that", "whereas", "now that"],
+        answer: 0,
+        point: "万一の状況への備え（carry a spare battery pack ____ a site lacks outlets）→ in case",
+        explanation: "「遠隔地の現場に信頼できる電源コンセントがない場合に備えて、予備バッテリーを携帯している」という予防・備えを表す接続詞 (A) in case が正解。(B)条件、(C)対比、(D)理由。",
+        translation: "遠隔地の現場に信頼できる電源コンセントがない場合に備えて、すべてのフィールドエンジニアは工具箱に予備バッテリーを携帯しています。"
+      },
+      {
+        id: "Q173",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "The Nagoya assembly plant specializes in hybrid powertrains, ____ the Sendai facility focuses exclusively on compact electric motors.",
+        choices: ["provided that", "so that", "whereas", "unless"],
+        answer: 2,
+        point: "2つの工場の明確な対比（hybrid powertrains vs compact electric motors）→ whereas",
+        explanation: "「名古屋組立工場がハイブリッドパワートレインを専門としているのに対し、仙台工場は小型電気モーターに特化している」という対比を表す接続詞 (C) whereas が正解。(A)(D)条件、(B)目的。",
+        translation: "名古屋組立工場がハイブリッドパワートレインを専門としているのに対し、仙台工場は小型電気モーターに特化しています。"
+      },
+      {
+        id: "Q174",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "____ the vendor delivers the custom display panels by Thursday noon, our crew will finish setting up the trade booth on schedule.",
+        choices: ["Whereas", "Provided that", "Although", "Even though"],
+        answer: 1,
+        point: "予定通り完了するための条件（「〜という条件ならば」）→ Provided that",
+        explanation: "「木曜日の正午までに業者が特注ディスプレイパネルを納品することを条件に、スタッフは予定通り展示ブースの設営を終える」という条件を表す接続詞 (B) Provided that（＝If）が正解。(A)対比、(C)(D)譲歩は文脈が逆になる。",
+        translation: "業者が木曜日の正午までに特注ディスプレイパネルを納品することを条件に、当社のスタッフは予定通りに展示ブースの設営を完了します。"
+      },
+
+      // --- 5. 複合前置詞・熟語表現（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: "Q175",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "____ managing our domestic supply chain, Mr. Hayashi leads the company's quarterly sustainability committee.",
+        choices: ["Instead of", "In addition to", "Because of", "In case of"],
+        answer: 1,
+        point: "後ろに動名詞（managing）＋「〜に加えて」→ In addition to",
+        explanation: "「国内サプライチェーンの管理に加えて、林氏は四半期ごとのサステナビリティ委員会を率いている」という追加を表す (B) In addition to が正解。(A)代替、(C)原因、(D)「〜の場合には」。",
+        translation: "国内サプライチェーンの管理に加えて、林氏は同社の四半期サステナビリティ委員会を率いています。"
+      },
+      {
+        id: "Q176",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "____ the quick response from our cybersecurity specialists, the unauthorized login attempt was blocked within seconds.",
+        choices: ["Thanks to", "Instead of", "Apart from", "Regardless of"],
+        answer: 0,
+        point: "良い結果の原因（「〜のおかげで」）→ Thanks to",
+        explanation: "「サイバーセキュリティ専門家の迅速な対応のおかげで、不正ログインの試みは数秒以内に阻止された」というプラスの原因を表す (A) Thanks to が正解。(B)代替、(C)除外、(D)無関係。",
+        translation: "サイバーセキュリティ専門家の迅速な対応のおかげで、不正ログインの試みは数秒以内に阻止されました。"
+      },
+      {
+        id: "Q177",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "All clinical trial documentation is archived strictly ____ national health ministry regulations.",
+        choices: ["on behalf of", "in accordance with", "apart from", "as opposed to"],
+        answer: 1,
+        point: "規制・法令（ministry regulations）とのセット → in accordance with「〜に従って」",
+        explanation: "「国の保健省規制に厳格に従って保管される」という法令遵守の定番表現 (B) in accordance with が正解。(A)代表、(C)除外、(D)対比。",
+        translation: "すべての臨床試験文書は、国の保健省規制に厳格に従って保管されます。"
+      },
+      {
+        id: "Q178",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "The new logistics center ships bulk orders by rail ____ long-haul trucks to cut carbon emissions.",
+        choices: ["in light of", "as opposed to", "subject to", "prior to"],
+        answer: 1,
+        point: "対比（by rail vs long-haul trucks＝長距離トラックではなく鉄道で）→ as opposed to",
+        explanation: "「二酸化炭素排出量を削減するため、長距離トラックではなく鉄道で大口注文を輸送する」という対比を表す (B) as opposed to が正解。(A)考慮、(C)「〜次第で」、(D)「〜より前に」。",
+        translation: "二酸化炭素排出量を削減するため、新しい物流センターでは長距離トラックではなく鉄道で大口注文を輸送しています。"
+      },
+      {
+        id: "Q179",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "____ an emergency evacuation, all employees should proceed calmly to the designated assembly area in the south plaza.",
+        choices: ["As opposed to", "On behalf of", "In the event of", "In accordance with"],
+        answer: 2,
+        point: "フォーマルな「万一〜の場合には」（＝In case of）→ In the event of",
+        explanation: "「緊急避難の場合には、すべての従業員は落ち着いて南広場の指定集合場所へ移動すべきである」という案内・マニュアルの超頻出表現 (C) In the event of が正解。(A)対比、(B)代表、(D)準拠。",
+        translation: "緊急避難の際には、すべての従業員は落ち着いて南広場の指定集合場所へ移動してください。"
+      },
+      {
+        id: "Q180",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "____ recent changes in international tariff schedules, our export division is reviewing its European pricing tiers.",
+        choices: ["In light of", "Apart from", "On behalf of", "Instead of"],
+        answer: 0,
+        point: "状況・変化を踏まえて見直す → In light of「〜を考慮して・〜に照らして」",
+        explanation: "「最近の国際関税率表の変更を考慮して、輸出部門は欧州向け価格帯を見直している」を表す上級表現 (A) In light of が正解。(B)除外、(C)代表、(D)代替。",
+        translation: "最近の国際関税率表の変更を考慮し、当社の輸出部門は欧州向けの価格帯を見直しています。"
+      }
+    );
+
+    // === 第7弾（最終回：Q181〜Q200） ===
+    QUESTIONS.push(
+      // --- 1. 前置詞 vs 接続詞（4問：lv1×1, lv2×2, lv3×1） ---
+      {
+        id: "Q181",
+        category: "前置詞 vs 接続詞",
+        level: 1,
+        question: "No photography or video recording is permitted inside the prototype gallery ____ the product launch event.",
+        choices: ["while", "during", "when", "although"],
+        answer: 1,
+        point: "後ろが名詞句（the product launch event）のみ → 前置詞 during を即決",
+        explanation: "空欄の後ろに動詞がなく名詞句のみが続いているため、前置詞の (B) during「〜の間」が正解。(A) while、(C) when、(D) although はいずれも後ろに S+V の節をとる接続詞のため不可。",
+        translation: "新製品発表イベントの間、試作品ギャラリー内での写真撮影および動画撮影は禁止されています。"
+      },
+      {
+        id: "Q182",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "The municipal transit authority extended subway operating hours on Friday ____ a major international concert drew thousands of spectators downtown.",
+        choices: ["because of", "due to", "because", "despite"],
+        answer: 2,
+        point: "後ろに S+V（a major international concert drew ...）の節がある → 接続詞 because",
+        explanation: "空欄の後ろに主語 a major international concert と動詞 drew が揃った節があるため、理由を表す接続詞 (C) because が唯一解。(A) because of、(B) due to、(D) despite は前置詞（句）のため節をとれない。",
+        translation: "大規模な国際コンサートが都心に数千人の観客を集めたため、市交通局は金曜日の地下鉄運行時間を延長しました。"
+      },
+      {
+        id: "Q183",
+        category: "前置詞 vs 接続詞",
+        level: 2,
+        question: "____ its steep initial installation cost, the rooftop solar array is projected to pay for itself within four years.",
+        choices: ["Although", "Even though", "Despite", "Whereas"],
+        answer: 2,
+        point: "後ろが名詞句（its steep initial installation cost）のみ＋逆接 → 前置詞 Despite",
+        explanation: "空欄の後ろは名詞句のみで動詞がないため、前置詞 (C) Despite「〜にもかかわらず」が正解。(A) Although、(B) Even though、(D) Whereas はすべて接続詞のため後ろに S+V が必要。",
+        translation: "高額な初期設置費用にもかかわらず、屋上の太陽光発電設備は4年以内に投資を回収できる見込みです。"
+      },
+      {
+        id: "Q184",
+        category: "前置詞 vs 接続詞",
+        level: 3,
+        question: "____ mounting pressure from institutional investors, the conglomerate unveiled a comprehensive plan to divest its non-core subsidiaries.",
+        choices: ["Although", "Amid", "While", "Unless"],
+        answer: 1,
+        point: "後ろが名詞句（mounting pressure ...）＋「〜のさなかで・〜が高まる中」→ 上級前置詞 Amid",
+        explanation: "空欄の後ろは名詞句のみで動詞がないため、前置詞 (B) Amid「〜のさなかで・〜の中で」が正解。(A) Although、(C) While、(D) Unless はすべて接続詞のため後ろに S+V が必要。",
+        translation: "機関投資家からの圧力が高まる中、その複合企業は非中核子会社を売却する包括的な計画を発表しました。"
+      },
+
+      // --- 2. 接続副詞・等位接続詞（4問：lv1×1, lv2×2, lv3×1） ---
+      {
+        id: "Q185",
+        category: "接続副詞・等位接続詞",
+        level: 1,
+        question: "Guests staying at the executive floor receive both complimentary breakfast ____ late checkout until 2:00 P.M.",
+        choices: ["or", "and", "nor", "but"],
+        answer: 1,
+        point: "相関接続詞 both A and B（AとBの両方）の鉄板ペア",
+        explanation: "直前に both があるため、ペアとなる等位接続詞 (B) and を即決する。(A) or は either と、(C) nor は neither と、(D) but は not only ... but also とペアを組む。",
+        translation: "エグゼクティブフロアにご宿泊のお客様は、無料朝食と午後2時までのレイトチェックアウトの両方をご利用いただけます。"
+      },
+      {
+        id: "Q186",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "The regional freight rail line was temporarily suspended due to a landslide; ____, perishable goods were transferred to refrigerated trucks.",
+        choices: ["however", "otherwise", "consequently", "meanwhile"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋原因と結果（土砂崩れで運休 → その結果トラック輸送へ切替）→ consequently",
+        explanation: "「土砂崩れで貨物鉄道が一時運休した → その結果、生鮮品は冷蔵トラックへ移し替えられた」という因果関係を表す接続副詞 (C) consequently「その結果として」が正解。(A)逆接、(B)警告、(D)同時進行は不適合。",
+        translation: "土砂崩れにより地域の貨物鉄道が一時運休となりました。その結果、生鮮品は冷蔵トラックへ移し替えられました。"
+      },
+      {
+        id: "Q187",
+        category: "接続副詞・等位接続詞",
+        level: 2,
+        question: "All vendor invoices must include a valid purchase order number; ____, the accounts payable team cannot process the payment.",
+        choices: ["moreover", "similarly", "otherwise", "nevertheless"],
+        answer: 2,
+        point: "セミコロン＋カンマ＋不備がある場合の警告（「さもないと」）→ otherwise",
+        explanation: "「有効な発注番号を記載しなければならない。さもなければ買掛金チームは支払いを処理できない」という条件・警告を表す接続副詞 (C) otherwise が正解。(A)追加、(B)類似、(D)逆接は文脈に合わない。",
+        translation: "すべての納入業者からの請求書には有効な発注番号を記載しなければなりません。さもなければ、買掛金チームは支払いを処理できません。"
+      },
+      {
+        id: "Q188",
+        category: "接続副詞・等位接続詞",
+        level: 3,
+        question: "The newly launched loyalty app attracted over fifty thousand downloads in its first week, ____ daily active usage has remained lower than expected.",
+        choices: ["however", "yet", "therefore", "moreover"],
+        answer: 1,
+        point: "カンマだけで2つの S+V 節を繋ぐ → 接続副詞は不可、等位接続詞 yet（＝but）を選ぶ",
+        explanation: "カンマのみで2つの完全な節（S+V, ____ S+V）を接続できるのは等位接続詞だけ。逆接の等位接続詞 (B) yet「しかし・それでも」が正解。(A) however、(C) therefore、(D) moreover は接続副詞のためカンマだけでは2節を繋げない。",
+        translation: "新たに公開されたロイヤルティアプリは初週に5万ダウンロードを超えましたが、それでも1日あたりのアクティブ利用数は予想を下回ったままです。"
+      },
+
+      // --- 3. 時・期限・場所の前置詞（4問：lv1×1, lv2×2, lv3×1） ---
+      {
+        id: "Q189",
+        category: "時・期限・場所の前置詞",
+        level: 1,
+        question: "All nominated employees must submit their project impact summaries to the awards committee ____ 5:00 P.M. on Friday.",
+        choices: ["until", "by", "during", "since"],
+        answer: 1,
+        point: "動作の完了期限（提出を済ませる期限）→ by「〜までに」",
+        explanation: "submit（提出する）のような1回で完了する動作の期限には (B) by「〜までに」を使う。(A) until は状態の継続、(C) during は期間、(D) since は起点。",
+        translation: "ノミネートされたすべての従業員は、金曜日の午後5時までにプロジェクト成果概要を表彰委員会へ提出しなければなりません。"
+      },
+      {
+        id: "Q190",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "____ October 1, all corporate shuttle buses will depart from the newly constructed south terminal entrance.",
+        choices: ["As of", "Until", "Within", "Between"],
+        answer: 0,
+        point: "新運用開始日（October 1）＋「〜付で・〜以降」→ As of",
+        explanation: "「10月1日付で（10月1日以降）、すべての社内シャトルバスは新設の南ターミナル入口から出発する」を表すビジネス定番表現 (A) As of が正解。(B) until は終点、(C) within は期間内、(D) between は2者間。",
+        translation: "10月1日付で、すべての社内シャトルバスは新設された南ターミナル入口から出発します。"
+      },
+      {
+        id: "Q191",
+        category: "時・期限・場所の前置詞",
+        level: 2,
+        question: "The pharmaceutical manufacturer maintained strict cold-chain temperature control ____ the entire overseas air transit.",
+        choices: ["throughout", "between", "beyond", "pending"],
+        answer: 0,
+        point: "期間全体を通してずっと（the entire overseas air transit）→ throughout",
+        explanation: "「海外航空輸送全体を通して厳格な低温管理を維持した」という期間全体の網羅を強調する (A) throughout が最適。(B)2者間、(C)「〜を超えて」、(D)「〜を待って」。",
+        translation: "その製薬メーカーは、海外航空輸送の全行程を通して厳格なコールドチェーン温度管理を維持しました。"
+      },
+      {
+        id: "Q192",
+        category: "時・期限・場所の前置詞",
+        level: 3,
+        question: "Construction of the proposed offshore wind farm remains suspended ____ final clearance from the maritime safety agency.",
+        choices: ["throughout", "across", "pending", "among"],
+        answer: 2,
+        point: "「〜を待っている間・〜の認可が下りるまで（中断中）」→ 上級前置詞 pending",
+        explanation: "remains suspended（中断されたままである）と相性抜群の前置詞 (C) pending「〜を待って・〜の決定まで」が正解。pending final clearance（最終認可待ちで）はPart 5の上級定番表現。",
+        translation: "提案されている洋上風力発電所の建設は、海上保安当局からの最終認可を待って中断されたままになっています。"
+      },
+
+      // --- 4. 理由・譲歩・条件・目的（4問：lv1×1, lv2×2, lv3×1） ---
+      {
+        id: "Q193",
+        category: "理由・譲歩・条件・目的",
+        level: 1,
+        question: "The security turnstile will not open ____ you scan a valid employee ID card at the optical reader.",
+        choices: ["unless", "so that", "whereas", "since"],
+        answer: 0,
+        point: "否定文＋「〜しない限り（条件）」→ unless",
+        explanation: "「光学リーダーで有効な社員証をスキャンしない限り、セキュリティゲートは開かない」という否定条件を表す接続詞 (A) unless が正解。(B)目的、(C)対比、(D)理由。",
+        translation: "光学リーダーで有効な社員証をスキャンしない限り、セキュリティゲートは開きません。"
+      },
+      {
+        id: "Q194",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "____ the new cloud-based CRM system has been fully integrated, regional sales teams can access client histories instantaneously.",
+        choices: ["Unless", "Now that", "Whereas", "Even if"],
+        answer: 1,
+        point: "新しい状況が生じたことによる理由（「今や〜なので」）→ Now that",
+        explanation: "「今や新しいクラウドCRMシステムが完全に統合されたので、地域営業チームは顧客履歴に瞬時にアクセスできる」という理由を表す接続詞 (B) Now that が正解。(A)否定条件、(C)対比、(D)仮定の譲歩。",
+        translation: "今や新しいクラウド型CRMシステムが完全に統合されたため、地域営業チームは顧客履歴に瞬時にアクセスできます。"
+      },
+      {
+        id: "Q195",
+        category: "理由・譲歩・条件・目的",
+        level: 2,
+        question: "Our accounting department keeps digital backups of every quarterly ledger in a separate vault ____ a hardware failure damages the primary server.",
+        choices: ["in case", "provided that", "whereas", "now that"],
+        answer: 0,
+        point: "万一の障害への備え（keeps digital backups ____ a hardware failure damages ...）→ in case",
+        explanation: "「ハードウェア障害でメインサーバーが損傷する場合に備えて、デジタルバックアップを別の保管庫に保存している」という予防・備えを表す接続詞 (A) in case が正解。(B)条件、(C)対比、(D)理由。",
+        translation: "ハードウェア障害でメインサーバーが損傷する場合に備えて、当社の経理部はすべての四半期元帳のデジタルバックアップを別の保管庫に保存しています。"
+      },
+      {
+        id: "Q196",
+        category: "理由・譲歩・条件・目的",
+        level: 3,
+        question: "____ the new logistics contract is finalized before the end of the quarter, our annual distribution costs will drop by twelve percent.",
+        choices: ["Provided that", "Whereas", "Although", "Even though"],
+        answer: 0,
+        point: "コスト削減の成立条件（「〜という条件ならば」）→ Provided that",
+        explanation: "「四半期末までに新しい物流契約が確定することを条件に、年間配送コストは12％減少する」という条件を表す接続詞 (A) Provided that（＝If）が正解。(B)対比、(C)(D)譲歩は文脈が逆になる。",
+        translation: "四半期末までに新しい物流契約が確定することを条件に、当社の年間配送コストは12パーセント削減される見込みです。"
+      },
+
+      // --- 5. 複合前置詞・熟語表現（4問：lv1×1, lv2×2, lv3×1） ---
+      {
+        id: "Q197",
+        category: "複合前置詞・熟語表現",
+        level: 1,
+        question: "To reduce shipping weight, the electronics retailer switched to recycled cardboard sleeves ____ plastic blister packs.",
+        choices: ["in accordance with", "instead of", "on behalf of", "prior to"],
+        answer: 1,
+        point: "プラスチック包装 vs 再生段ボール（代替）→ instead of「〜の代わりに」",
+        explanation: "「発送重量を減らすため、プラスチック製ブリスターパックの代わりに再生段ボールスリーブへ切り替えた」という代替を表す (B) instead of が正解。(A)準拠、(C)代表、(D)「〜より前に」。",
+        translation: "発送重量を軽減するため、その家電小売業者はプラスチック製ブリスターパックの代わりに再生段ボールスリーブへ切り替えました。"
+      },
+      {
+        id: "Q198",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "All financial disclosures published by our Tokyo headquarters are prepared strictly ____ international accounting standards.",
+        choices: ["on behalf of", "in accordance with", "apart from", "as opposed to"],
+        answer: 1,
+        point: "国際会計基準（international accounting standards）とのセット → in accordance with「〜に従って」",
+        explanation: "「国際会計基準に厳格に従って作成される」という基準遵守の定番表現 (B) in accordance with が正解。(A)代表、(C)除外、(D)対比。",
+        translation: "東京本社が公表するすべての財務開示資料は、国際会計基準に厳格に従って作成されています。"
+      },
+      {
+        id: "Q199",
+        category: "複合前置詞・熟語表現",
+        level: 2,
+        question: "____ early skepticism from industry analysts, the compact electric delivery van became the top-selling commercial vehicle of the year.",
+        choices: ["Contrary to", "In accordance with", "On behalf of", "By means of"],
+        answer: 0,
+        point: "予想・懐疑と逆の結果（「業界アナリストの当初の懐疑に反して」）→ Contrary to",
+        explanation: "「業界アナリストからの当初の懐疑的な見方に反して、その小型電動配送バンは年間最優秀販売商用車となった」を表す超頻出表現 (A) Contrary to が正解。(B)準拠、(C)代表、(D)手段。",
+        translation: "業界アナリストからの当初の懐疑的な見方に反して、その小型電動配送バンは年間で最も売れた商用車となりました。"
+      },
+      {
+        id: "Q200",
+        category: "複合前置詞・熟語表現",
+        level: 3,
+        question: "All promotional vouchers distributed at the autumn trade expo are ____ the terms and conditions printed on the reverse side.",
+        choices: ["subject to", "in addition to", "apart from", "regardless of"],
+        answer: 0,
+        point: "be subject to + 名詞（terms and conditions）→ 「〜の対象となる・〜に従うものとする」",
+        explanation: "「裏面に印刷された利用規約の対象となる（be subject to the terms and conditions）」は規約・ビジネス文書の王道表現。(A) subject to が唯一解。(B)追加、(C)除外、(D)無関係。",
+        translation: "秋季見本市で配布されるすべての販促クーポンは、裏面に印刷された利用規約の対象となります。"
+      }
+    );
+
+    // =========================================================================
+    // ★ 第3章：前置詞・接続詞（全200問）コンプリート！ ★
+    // =========================================================================
+
+  </script>
+
+  <!-- 全データ読み込み後にアプリを起動 -->
+  <script>initApp();</script>
+</body>
+</html>
