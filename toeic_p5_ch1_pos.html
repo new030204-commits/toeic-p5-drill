@@ -1,0 +1,4002 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOEIC Part 5 集中ノック｜第1章：品詞問題</title>
+  <style>
+    /* =========================================================================
+       デザインシステム（ライト / ダークモード対応・完全オフラインCSS）
+       ========================================================================= */
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+
+      --star: #f59e0b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.18s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #162032;
+      --bg-hover: #293548;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-strong: #475569;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.4);
+
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.35);
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.35);
+
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.35);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ヘッダー */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all var(--transition);
+      min-height: 38px;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.danger:hover {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    /* カード共通 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 収録状況バー */
+    .collection-banner {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .collection-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .collection-id-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #818cf8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 学習ステータスグリッド */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .stat-value.accent { color: var(--primary); }
+    .stat-value.danger { color: var(--danger); }
+    .stat-value.star { color: var(--star); }
+
+    /* カテゴリ別ミニバー */
+    .cat-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .cat-bar-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .cat-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cat-bar-rate {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .mini-fill.high { background: var(--success); }
+    .mini-fill.mid { background: var(--warning); }
+    .mini-fill.low { background: var(--danger); }
+
+    /* 難易度バッジ（回答後・サマリー・統計用） */
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .level-badge.lv1 {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .level-badge.lv2 {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .level-badge.lv3 {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .exp-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .exp-header-row .result-badge {
+      margin-bottom: 0;
+    }
+
+    /* 設定パネル */
+    .setting-group {
+      margin-bottom: 16px;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      min-height: 38px;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+
+    .start-area {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: all var(--transition);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      min-height: 50px;
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      min-height: 46px;
+    }
+
+    .secondary-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .match-hint {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .match-hint.error {
+      color: var(--danger);
+    }
+
+    /* 折りたたみガイド */
+    details.guide-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.guide-box summary {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.guide-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .guide-content {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .guide-content ol {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+
+    .guide-content li {
+      margin-bottom: 6px;
+    }
+
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      color: var(--primary);
+    }
+
+    /* =========================================================================
+       演習画面
+       ========================================================================= */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .badge.id-badge {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      min-height: 36px;
+    }
+
+    .bookmark-btn.active {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--star);
+    }
+
+    /* タイマー */
+    .timer-wrap {
+      margin-bottom: 14px;
+    }
+
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-sub);
+    }
+
+    .timer-value.urgent {
+      color: var(--danger);
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.1s linear, background-color 0.2s ease;
+    }
+
+    .timer-fill.urgent {
+      background: var(--danger);
+    }
+
+    /* 問題文 */
+    .question-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      font-size: 1.12rem;
+      line-height: 1.75;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .blank-highlight {
+      display: inline-block;
+      min-width: 84px;
+      padding: 0 10px;
+      margin: 0 4px;
+      text-align: center;
+      border-bottom: 3px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      border-radius: 6px 6px 2px 2px;
+      line-height: 1.4;
+    }
+
+    /* 選択肢 */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      min-height: 54px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--text-main);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--text-main);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .shortcut-hint {
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* 解説パネル */
+    .explanation-panel {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 18px;
+      margin-top: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-badge.correct {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .result-badge.wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .exp-block {
+      margin-bottom: 12px;
+    }
+
+    .exp-block:last-of-type {
+      margin-bottom: 16px;
+    }
+
+    .exp-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    .exp-point {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .exp-text {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* =========================================================================
+       結果サマリー画面
+       ========================================================================= */
+    .summary-hero {
+      text-align: center;
+      padding: 18px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .summary-score {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .summary-sub {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .summary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background-color var(--transition);
+    }
+
+    .review-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .review-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .review-mark {
+      font-weight: 900;
+      font-size: 1rem;
+      width: 22px;
+      text-align: center;
+    }
+
+    .review-mark.ok { color: var(--success); }
+    .review-mark.ng { color: var(--danger); }
+
+    .review-word {
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .review-detail {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.88rem;
+    }
+
+    /* カスタムモーダル（alert / confirm の代替） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 40px;
+    }
+
+    .modal-btn.cancel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .modal-btn.confirm-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    /* レスポンシブ調整 */
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .summary-actions {
+        grid-template-columns: 1fr;
+      }
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .question-box {
+        font-size: 1.02rem;
+        padding: 16px;
+      }
+      .shortcut-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 共通ヘッダー -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-tag">TOEIC Part 5 集中ノック</span>
+        <h1 class="brand-title">第1章：品詞問題（全200問構成）</h1>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" id="backTopBtn" class="icon-btn" aria-label="トップページへ戻る">🏠 トップへ戻る</a>
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="テーマ切替">🌙 ダーク</button>
+        <button type="button" id="resetHistoryBtn" class="icon-btn danger" aria-label="学習履歴をリセット">🗑️ 履歴リセット</button>
+      </div>
+    </header>
+
+    <!-- ==================== ホーム画面 ==================== -->
+    <main id="homeView">
+      <!-- ダッシュボード -->
+      <section class="card">
+        <div class="section-title">
+          <span>📊 学習ダッシュボード</span>
+        </div>
+
+        <!-- 収録状況 -->
+        <div class="collection-banner">
+          <div class="collection-meta">
+            <span id="collectionCountText">収録数: 0 / 200問</span>
+            <span id="latestIdBadge" class="collection-id-badge">最新収録ID: ---</span>
+          </div>
+          <div class="progress-track">
+            <div id="collectionProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- 学習ステータスカード -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">解答済み</div>
+            <div id="statAttempted" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">累計正答率</div>
+            <div id="statAccuracy" class="stat-value accent">--%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">要復習</div>
+            <div id="statReview" class="stat-value danger">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">★ブックマーク</div>
+            <div id="statBookmarked" class="stat-value star">0</div>
+          </div>
+        </div>
+
+        <!-- サブカテゴリ別正答率 -->
+        <div class="setting-label">サブカテゴリ別 正答率</div>
+        <div id="categoryBars" class="cat-bars" style="margin-bottom: 16px;"></div>
+
+        <!-- 難易度別 正答率・進捗 -->
+        <div class="setting-label">難易度別 進捗・正答率</div>
+        <div id="levelBars" class="cat-bars"></div>
+      </section>
+
+      <!-- 出題設定パネル -->
+      <section class="card">
+        <div class="section-title">
+          <span>⚙️ 出題設定</span>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">1回の問題数</span>
+          <div class="pill-group" id="countOptions">
+            <button type="button" class="pill-btn" data-value="10">10問</button>
+            <button type="button" class="pill-btn active" data-value="15">15問</button>
+            <button type="button" class="pill-btn" data-value="20">20問</button>
+            <button type="button" class="pill-btn" data-value="30">30問</button>
+            <button type="button" class="pill-btn" data-value="all">すべて</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">出題モード</span>
+          <div class="pill-group" id="modeOptions">
+            <button type="button" class="pill-btn active" data-value="random">ランダム</button>
+            <button type="button" class="pill-btn" data-value="unanswered">未回答優先</button>
+            <button type="button" class="pill-btn" data-value="wrong">間違えた問題のみ</button>
+            <button type="button" class="pill-btn" data-value="bookmarked">★ブックマークのみ</button>
+            <button type="button" class="pill-btn" data-value="id">ID順</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">カテゴリ絞り込み</span>
+          <div class="pill-group" id="categoryOptions">
+            <button type="button" class="pill-btn active" data-value="all">すべて</button>
+            <button type="button" class="pill-btn" data-value="名詞">名詞</button>
+            <button type="button" class="pill-btn" data-value="形容詞">形容詞</button>
+            <button type="button" class="pill-btn" data-value="副詞">副詞</button>
+            <button type="button" class="pill-btn" data-value="動詞">動詞</button>
+            <button type="button" class="pill-btn" data-value="複合・罠">複合・罠</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">難易度絞り込み</span>
+          <div class="pill-group" id="levelOptions">
+            <button type="button" class="pill-btn active" data-value="all">すべて</button>
+            <button type="button" class="pill-btn" data-value="1">★1 基礎</button>
+            <button type="button" class="pill-btn" data-value="2">★2 標準</button>
+            <button type="button" class="pill-btn" data-value="3">★3 応用</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">1問タイマー</span>
+          <div class="pill-group" id="timerOptions">
+            <button type="button" class="pill-btn" data-value="0">OFF</button>
+            <button type="button" class="pill-btn" data-value="15">15秒</button>
+            <button type="button" class="pill-btn active" data-value="20">20秒（本番目安）</button>
+            <button type="button" class="pill-btn" data-value="30">30秒</button>
+          </div>
+        </div>
+
+        <div class="start-area">
+          <button type="button" id="startQuizBtn" class="primary-btn">演習をスタート</button>
+          <div id="matchHint" class="match-hint">条件に一致する問題: 30問</div>
+        </div>
+      </section>
+
+      <!-- 問題データの追加方法ガイド -->
+      <details class="guide-box">
+        <summary>
+          <span>＋ 問題データの追加方法（第2弾 Q031〜の追記手順）</span>
+          <span>▼</span>
+        </summary>
+        <div class="guide-content">
+          <p>このHTMLファイルは、末尾の専用エリアに問題データを貼り足すだけで200問まで安全に拡張できます。</p>
+          <ol>
+            <li>このHTMLファイルをテキストエディタ（メモ帳・VS Codeなど）で開きます。</li>
+            <li>ファイルの一番下付近にある <span class="code-inline">★ 第2弾（Q031〜）以降の追記エリア ★</span> を探します。</li>
+            <li>新しく生成した <span class="code-inline">QUESTIONS.push(...);</span> ブロックをそのコメントのすぐ下にそのまま貼り付けて上書き保存します。</li>
+            <li>ブラウザを再読み込みすると、収録数・最新収録IDが自動で更新されます。</li>
+          </ol>
+        </div>
+      </details>
+    </main>
+
+    <!-- ==================== 演習画面 ==================== -->
+    <section id="quizView" class="card hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-meta-left">
+          <button type="button" id="backHomeBtn" class="icon-btn">← ホーム</button>
+          <span id="quizProgressBadge" class="badge">1 / 15</span>
+          <span id="quizIdBadge" class="badge id-badge">Q001</span>
+          <span id="quizCatBadge" class="badge">名詞</span>
+        </div>
+        <button type="button" id="quizBookmarkBtn" class="bookmark-btn">☆ ブックマーク</button>
+      </div>
+
+      <!-- タイマー -->
+      <div id="timerWrap" class="timer-wrap hidden">
+        <div class="timer-header">
+          <span>⏱️ 残り時間</span>
+          <span id="timerValue" class="timer-value">20.0秒</span>
+        </div>
+        <div class="timer-track">
+          <div id="timerBar" class="timer-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- 問題文 -->
+      <div id="questionText" class="question-box"></div>
+
+      <!-- PC向けキーボードショートカット案内 -->
+      <div class="shortcut-hint">ショートカット: [1-4] または [A-D] で解答 / [Enter] で次へ</div>
+
+      <!-- 4択選択肢 -->
+      <div id="optionsContainer" class="options-list"></div>
+
+      <!-- 即時解説パネル -->
+      <div id="explanationPanel" class="explanation-panel hidden">
+        <div class="exp-header-row">
+          <div id="resultBadge" class="result-badge"></div>
+          <span id="expLevelBadge" class="level-badge"></span>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-label">⚡ 即決ポイント</div>
+          <div id="expPoint" class="exp-point"></div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-label">🇯🇵 全文和訳</div>
+          <div id="expTrans" class="exp-text"></div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-label">📘 詳細解説</div>
+          <div id="expDetail" class="exp-text"></div>
+        </div>
+
+        <button type="button" id="nextQuestionBtn" class="primary-btn">次の問題へ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 結果サマリー画面 ==================== -->
+    <section id="summaryView" class="card hidden">
+      <div class="section-title">
+        <span>🏁 演習結果サマリー</span>
+      </div>
+
+      <div class="summary-hero">
+        <div id="summaryScore" class="summary-score">0 / 0 (0%)</div>
+        <div id="summaryAvgTime" class="summary-sub">平均解答時間: 0.0秒</div>
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" id="retryWrongBtn" class="primary-btn">今回間違えた問題だけ再挑戦</button>
+        <button type="button" id="summaryHomeBtn" class="secondary-btn">ホームへ戻る</button>
+      </div>
+
+      <div class="setting-label">今回の問題一覧（クリックで解説を展開）</div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <!-- 履歴リセット確認モーダル -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h2 id="resetModalTitle" class="modal-title">学習履歴をリセットしますか？</h2>
+      <p class="modal-body">
+        これまでの解答数・正答率・要復習・★ブックマークの記録がすべて消去されます。問題データ自体は消えません。
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelResetBtn" class="modal-btn cancel">キャンセル</button>
+        <button type="button" id="confirmResetBtn" class="modal-btn confirm-danger">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 演習中断確認モーダル（トップへ戻る際の誤タップ防止） -->
+  <div id="leaveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="leaveModalTitle">
+    <div class="modal-card">
+      <h2 id="leaveModalTitle" class="modal-title">演習を中断してトップページへ戻りますか？</h2>
+      <p class="modal-body">
+        解答済みの問題履歴は保存されていますが、現在の演習セッションは終了します。
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelLeaveBtn" class="modal-btn cancel">キャンセル</button>
+        <a href="index.html" id="confirmLeaveBtn" class="modal-btn confirm-danger" style="text-decoration:none;display:inline-flex;align-items:center;">トップへ戻る</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       メインロジック（問題データと完全分離）
+       ========================================================================= -->
+  <script>
+    const TARGET_TOTAL = 200;
+    const QUESTIONS = [];
+    const STORAGE_KEY = "toeic_p5_ch1_pos_v1";
+    const THEME_KEY = "toeic_p5_ch1_theme_v1";
+    const CATEGORIES = ["名詞", "形容詞", "副詞", "動詞", "複合・罠"];
+    const LEVELS = [
+      { value: 1, label: "★1 基礎", short: "基礎" },
+      { value: 2, label: "★2 標準", short: "標準" },
+      { value: 3, label: "★3 応用", short: "応用" }
+    ];
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // アプリ状態
+    const state = {
+      progress: {}, // { [id]: { attempts, correct, lastCorrect, bookmarked } }
+      settings: {
+        count: "15",
+        mode: "random",
+        category: "all",
+        level: "all",
+        timer: 20
+      },
+      session: {
+        questions: [],
+        currentIndex: 0,
+        answered: false,
+        results: [], // { q, selected, isCorrect, timeUp, elapsed }
+        questionStartTime: 0,
+        timerInterval: null,
+        remainingMs: 0
+      }
+    };
+
+    // DOM参照キャッシュ
+    const el = {};
+
+    function formatId(id) {
+      return "Q" + String(id).padStart(3, "0");
+    }
+
+    function getLevelMeta(level) {
+      const lv = Number(level);
+      return LEVELS.find(item => item.value === lv) || LEVELS[1];
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        state.progress = (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+      } catch (e) {
+        state.progress = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {
+        // プライベートモード等で保存不可の場合は無視
+      }
+    }
+
+    function getRecord(id) {
+      if (!state.progress[id]) {
+        state.progress[id] = {
+          attempts: 0,
+          correct: 0,
+          lastCorrect: null,
+          bookmarked: false
+        };
+      }
+      return state.progress[id];
+    }
+
+    // テーマ管理
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      el.themeToggleBtn.textContent = theme === "dark" ? "☀️ ライト" : "🌙 ダーク";
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+
+    // 画面切替
+    function showView(viewName) {
+      stopTimer();
+      el.homeView.classList.toggle("hidden", viewName !== "home");
+      el.quizView.classList.toggle("hidden", viewName !== "quiz");
+      el.summaryView.classList.toggle("hidden", viewName !== "summary");
+      if (viewName === "home") {
+        renderDashboard();
+        updateMatchHint();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ダッシュボード描画
+    function renderDashboard() {
+      const totalLoaded = QUESTIONS.length;
+      const maxId = totalLoaded > 0 ? Math.max(...QUESTIONS.map(q => q.id)) : 0;
+      const pct = Math.min(100, Math.round((totalLoaded / TARGET_TOTAL) * 100));
+
+      el.collectionCountText.textContent = `収録数: ${totalLoaded} / ${TARGET_TOTAL}問`;
+      el.latestIdBadge.textContent = maxId > 0 ? `最新収録ID: ${formatId(maxId)}` : "最新収録ID: ---";
+      el.collectionProgressBar.style.width = pct + "%";
+
+      let attemptedQuestions = 0;
+      let totalAttempts = 0;
+      let totalCorrect = 0;
+      let reviewCount = 0;
+      let bookmarkedCount = 0;
+
+      const catStats = {};
+      CATEGORIES.forEach(c => {
+        catStats[c] = { attempts: 0, correct: 0, total: 0 };
+      });
+
+      const levelStats = {
+        1: { total: 0, attempted: 0, attempts: 0, correct: 0 },
+        2: { total: 0, attempted: 0, attempts: 0, correct: 0 },
+        3: { total: 0, attempted: 0, attempts: 0, correct: 0 }
+      };
+
+      QUESTIONS.forEach(q => {
+        if (!catStats[q.cat]) catStats[q.cat] = { attempts: 0, correct: 0, total: 0 };
+        catStats[q.cat].total += 1;
+
+        const lv = getLevelMeta(q.level).value;
+        levelStats[lv].total += 1;
+
+        const rec = state.progress[q.id];
+        if (rec) {
+          if (rec.attempts > 0) {
+            attemptedQuestions += 1;
+            totalAttempts += rec.attempts;
+            totalCorrect += rec.correct;
+            catStats[q.cat].attempts += rec.attempts;
+            catStats[q.cat].correct += rec.correct;
+            levelStats[lv].attempted += 1;
+            levelStats[lv].attempts += rec.attempts;
+            levelStats[lv].correct += rec.correct;
+          }
+          if (rec.lastCorrect === false) reviewCount += 1;
+          if (rec.bookmarked) bookmarkedCount += 1;
+        }
+      });
+
+      el.statAttempted.textContent = `${attemptedQuestions} / ${totalLoaded}`;
+      el.statAccuracy.textContent = totalAttempts > 0
+        ? `${Math.round((totalCorrect / totalAttempts) * 100)}%`
+        : "--%";
+      el.statReview.textContent = reviewCount;
+      el.statBookmarked.textContent = bookmarkedCount;
+
+      // サブカテゴリ別バー
+      el.categoryBars.innerHTML = CATEGORIES.map(cat => {
+        const s = catStats[cat];
+        const hasData = s.attempts > 0;
+        const rate = hasData ? Math.round((s.correct / s.attempts) * 100) : 0;
+        const colorClass = !hasData ? "" : rate >= 80 ? "high" : rate >= 60 ? "mid" : "low";
+        return `
+          <div class="cat-bar-item">
+            <div class="cat-bar-head">
+              <span>${escapeHtml(cat)}</span>
+              <span class="cat-bar-rate">${hasData ? rate + "%" : "--%"} (${s.total}問)</span>
+            </div>
+            <div class="mini-track">
+              <div class="mini-fill ${colorClass}" style="width: ${hasData ? rate : 0}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 難易度別バー
+      el.levelBars.innerHTML = LEVELS.map(lv => {
+        const s = levelStats[lv.value];
+        const hasData = s.attempts > 0;
+        const rate = hasData ? Math.round((s.correct / s.attempts) * 100) : 0;
+        const colorClass = !hasData ? "" : rate >= 80 ? "high" : rate >= 60 ? "mid" : "low";
+        return `
+          <div class="cat-bar-item">
+            <div class="cat-bar-head">
+              <span class="level-badge lv${lv.value}" style="padding: 2px 8px; font-size: 0.72rem;">${escapeHtml(lv.label)}</span>
+              <span class="cat-bar-rate">${hasData ? rate + "%" : "--%"} (${s.attempted}/${s.total}問)</span>
+            </div>
+            <div class="mini-track">
+              <div class="mini-fill ${colorClass}" style="width: ${hasData ? rate : 0}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 条件に合う問題リストを抽出
+    function getFilteredQuestions() {
+      const { mode, category, level } = state.settings;
+      let list = QUESTIONS.slice();
+
+      if (category !== "all") {
+        list = list.filter(q => q.cat === category);
+      }
+
+      if (level !== "all") {
+        const targetLv = Number(level);
+        list = list.filter(q => getLevelMeta(q.level).value === targetLv);
+      }
+
+      if (mode === "wrong") {
+        list = list.filter(q => state.progress[q.id] && state.progress[q.id].lastCorrect === false);
+      } else if (mode === "bookmarked") {
+        list = list.filter(q => state.progress[q.id] && state.progress[q.id].bookmarked);
+      }
+
+      return list;
+    }
+
+    function updateMatchHint() {
+      const matched = getFilteredQuestions();
+      const count = matched.length;
+      if (count === 0) {
+        el.matchHint.textContent = "条件に一致する問題がありません（モードやカテゴリを変更してください）";
+        el.matchHint.classList.add("error");
+        el.startQuizBtn.disabled = true;
+      } else {
+        const targetCount = state.settings.count === "all"
+          ? count
+          : Math.min(count, Number(state.settings.count));
+        el.matchHint.textContent = `条件に一致: ${count}問 → 今回 ${targetCount}問を出題`;
+        el.matchHint.classList.remove("error");
+        el.startQuizBtn.disabled = false;
+      }
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 演習開始
+    function startQuiz(customList) {
+      let pool = customList ? customList.slice() : getFilteredQuestions();
+      if (pool.length === 0) return;
+
+      if (!customList) {
+        const mode = state.settings.mode;
+        if (mode === "id") {
+          pool.sort((a, b) => a.id - b.id);
+        } else if (mode === "unanswered") {
+          const unanswered = shuffle(pool.filter(q => !state.progress[q.id] || state.progress[q.id].attempts === 0));
+          const answered = shuffle(pool.filter(q => state.progress[q.id] && state.progress[q.id].attempts > 0));
+          pool = unanswered.concat(answered);
+        } else {
+          pool = shuffle(pool);
+        }
+
+        if (state.settings.count !== "all") {
+          pool = pool.slice(0, Number(state.settings.count));
+        }
+      }
+
+      state.session.questions = pool;
+      state.session.currentIndex = 0;
+      state.session.results = [];
+      showView("quiz");
+      renderQuestion();
+    }
+
+    // 問題描画
+    function renderQuestion() {
+      stopTimer();
+      const q = state.session.questions[state.session.currentIndex];
+      const total = state.session.questions.length;
+      state.session.answered = false;
+      state.session.questionStartTime = Date.now();
+
+      el.quizProgressBadge.textContent = `${state.session.currentIndex + 1} / ${total}`;
+      el.quizIdBadge.textContent = formatId(q.id);
+      el.quizCatBadge.textContent = q.cat;
+
+      updateQuizBookmarkBtn(q.id);
+
+      // 空欄ハイライト
+      const safeQ = escapeHtml(q.q).replace(/_{3,}/g, '<span class="blank-highlight">_______</span>');
+      el.questionText.innerHTML = safeQ;
+
+      // 選択肢生成
+      el.optionsContainer.innerHTML = q.options.map((opt, idx) => `
+        <button type="button" class="option-btn" data-index="${idx}">
+          <span class="option-key">${LETTERS[idx]}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `).join("");
+
+      el.optionsContainer.querySelectorAll(".option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          handleAnswer(Number(btn.dataset.index), false);
+        });
+      });
+
+      el.explanationPanel.classList.add("hidden");
+
+      // タイマー開始
+      if (state.settings.timer > 0) {
+        el.timerWrap.classList.remove("hidden");
+        startTimer(state.settings.timer);
+      } else {
+        el.timerWrap.classList.add("hidden");
+      }
+    }
+
+    function updateQuizBookmarkBtn(id) {
+      const rec = getRecord(id);
+      el.quizBookmarkBtn.classList.toggle("active", !!rec.bookmarked);
+      el.quizBookmarkBtn.textContent = rec.bookmarked ? "★ ブックマーク済" : "☆ ブックマーク";
+    }
+
+    function startTimer(seconds) {
+      const totalMs = seconds * 1000;
+      state.session.remainingMs = totalMs;
+      updateTimerUI(totalMs, totalMs);
+
+      const startAt = Date.now();
+      state.session.timerInterval = setInterval(() => {
+        const elapsed = Date.now() - startAt;
+        const remain = Math.max(0, totalMs - elapsed);
+        state.session.remainingMs = remain;
+        updateTimerUI(remain, totalMs);
+
+        if (remain <= 0) {
+          stopTimer();
+          handleAnswer(-1, true);
+        }
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (state.session.timerInterval) {
+        clearInterval(state.session.timerInterval);
+        state.session.timerInterval = null;
+      }
+    }
+
+    function updateTimerUI(remainMs, totalMs) {
+      const sec = (remainMs / 1000).toFixed(1);
+      const pct = Math.max(0, (remainMs / totalMs) * 100);
+      const isUrgent = remainMs <= 5000;
+
+      el.timerValue.textContent = `${sec}秒`;
+      el.timerValue.classList.toggle("urgent", isUrgent);
+      el.timerBar.style.width = `${pct}%`;
+      el.timerBar.classList.toggle("urgent", isUrgent);
+    }
+
+    // 解答処理
+    function handleAnswer(selectedIndex, isTimeUp) {
+      if (state.session.answered) return;
+      state.session.answered = true;
+      stopTimer();
+
+      const q = state.session.questions[state.session.currentIndex];
+      const elapsedSec = Math.max(0.1, (Date.now() - state.session.questionStartTime) / 1000);
+      const isCorrect = !isTimeUp && selectedIndex === q.ans;
+
+      // 進捗保存
+      const rec = getRecord(q.id);
+      rec.attempts += 1;
+      if (isCorrect) rec.correct += 1;
+      rec.lastCorrect = isCorrect;
+      saveProgress();
+
+      // セッション結果記録
+      state.session.results.push({
+        q,
+        selected: selectedIndex,
+        isCorrect,
+        timeUp: isTimeUp,
+        elapsed: elapsedSec
+      });
+
+      // 選択肢のハイライト
+      const buttons = el.optionsContainer.querySelectorAll(".option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.ans) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      // 問題文の空欄を正解語で埋める
+      const filledQ = escapeHtml(q.q).replace(
+        /_{3,}/g,
+        `<span class="blank-highlight">${escapeHtml(q.options[q.ans])}</span>`
+      );
+      el.questionText.innerHTML = filledQ;
+
+      // 解説パネル表示
+      if (el.resultBadge) {
+        if (isTimeUp) {
+          el.resultBadge.className = "result-badge wrong";
+          el.resultBadge.textContent = `⏱️ タイムアップ（正解: ${LETTERS[q.ans]} ${q.options[q.ans]}）`;
+        } else if (isCorrect) {
+          el.resultBadge.className = "result-badge correct";
+          el.resultBadge.textContent = `⭕ 正解！（${elapsedSec.toFixed(1)}秒）`;
+        } else {
+          el.resultBadge.className = "result-badge wrong";
+          el.resultBadge.textContent = `❌ 不正解（正解: ${LETTERS[q.ans]} ${q.options[q.ans]}）`;
+        }
+      }
+
+      if (el.expPoint) el.expPoint.textContent = q.point || "";
+      if (el.expTrans) el.expTrans.textContent = q.trans || "";
+      if (el.expDetail) el.expDetail.textContent = q.exp || "";
+
+      // 回答直後にのみ難易度バッジを表示
+      if (el.expLevelBadge) {
+        const lvMeta = getLevelMeta(q.level);
+        el.expLevelBadge.className = `level-badge lv${lvMeta.value}`;
+        el.expLevelBadge.textContent = lvMeta.label;
+      }
+
+      const isLast = state.session.currentIndex >= state.session.questions.length - 1;
+      if (el.nextQuestionBtn) {
+        el.nextQuestionBtn.textContent = isLast ? "結果サマリーを見る 🏁" : "次の問題へ →";
+      }
+      if (el.explanationPanel) {
+        el.explanationPanel.classList.remove("hidden");
+      }
+    }
+
+    // 次の問題へ遷移（または最終問題なら結果サマリーへ）
+    function nextQuestion() {
+      if (!state.session.answered) return;
+      // 二重クリック・連打による2問スキップを防止
+      state.session.answered = false;
+      stopTimer();
+
+      state.session.currentIndex += 1;
+      if (state.session.currentIndex >= state.session.questions.length) {
+        renderSummary();
+        showView("summary");
+      } else {
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // 結果サマリー描画
+    function renderSummary() {
+      const results = state.session.results;
+      const total = results.length;
+      const correctCount = results.filter(r => r.isCorrect).length;
+      const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const avgTime = total > 0
+        ? (results.reduce((sum, r) => sum + r.elapsed, 0) / total).toFixed(1)
+        : "0.0";
+
+      el.summaryScore.textContent = `${correctCount} / ${total} (${rate}%)`;
+      el.summaryAvgTime.textContent = `平均解答時間: ${avgTime}秒`;
+
+      const wrongQuestions = results.filter(r => !r.isCorrect).map(r => r.q);
+      el.retryWrongBtn.classList.toggle("hidden", wrongQuestions.length === 0);
+      el.retryWrongBtn.onclick = () => startQuiz(wrongQuestions);
+
+      el.reviewList.innerHTML = results.map((r, idx) => {
+        const rec = getRecord(r.q.id);
+        const correctWord = r.q.options[r.q.ans];
+        const lvMeta = getLevelMeta(r.q.level);
+        return `
+          <div class="review-item">
+            <div class="review-row" data-toggle="${idx}">
+              <div class="review-left">
+                <span class="review-mark ${r.isCorrect ? "ok" : "ng"}">${r.isCorrect ? "⭕" : "❌"}</span>
+                <span class="badge id-badge">${formatId(r.q.id)}</span>
+                <span class="level-badge lv${lvMeta.value}">${escapeHtml(lvMeta.label)}</span>
+                <span class="badge">${escapeHtml(r.q.cat)}</span>
+                <span class="review-word">${escapeHtml(correctWord)}</span>
+              </div>
+              <button type="button" class="bookmark-btn ${rec.bookmarked ? "active" : ""}" data-bm="${r.q.id}">
+                ${rec.bookmarked ? "★" : "☆"}
+              </button>
+            </div>
+            <div class="review-detail hidden" id="reviewDetail_${idx}">
+              <p style="margin-bottom:8px;font-weight:600;">${escapeHtml(r.q.q || "")}</p>
+              <p style="margin-bottom:6px;color:var(--primary);font-weight:700;">⚡ ${escapeHtml(r.q.point || "")}</p>
+              <p style="margin-bottom:6px;">🇯🇵 ${escapeHtml(r.q.trans || "")}</p>
+              <p style="color:var(--text-sub);">📘 ${escapeHtml(r.q.exp || "")}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 展開トグル
+      el.reviewList.querySelectorAll(".review-row").forEach(row => {
+        row.addEventListener("click", (e) => {
+          if (e.target.closest("[data-bm]")) return;
+          const idx = row.dataset.toggle;
+          const detail = document.getElementById(`reviewDetail_${idx}`);
+          if (detail) detail.classList.toggle("hidden");
+        });
+      });
+
+      // サマリー内ブックマークトグル
+      el.reviewList.querySelectorAll("[data-bm]").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = Number(btn.dataset.bm);
+          const rec = getRecord(id);
+          rec.bookmarked = !rec.bookmarked;
+          saveProgress();
+          btn.classList.toggle("active", rec.bookmarked);
+          btn.textContent = rec.bookmarked ? "★" : "☆";
+        });
+      });
+    }
+
+    // 設定ピルボタンのバインド
+    function bindPillGroup(container, settingKey, isNumber) {
+      container.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          container.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.settings[settingKey] = isNumber ? Number(btn.dataset.value) : btn.dataset.value;
+          updateMatchHint();
+        });
+      });
+    }
+
+    // キーボードショートカット
+    function handleKeyDown(e) {
+      if (el.quizView.classList.contains("hidden")) return;
+      if (!el.resetModal.classList.contains("hidden")) return;
+      if (el.leaveModal && !el.leaveModal.classList.contains("hidden")) return;
+      const key = e.key.toLowerCase();
+      if (!state.session.answered) {
+        const map = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+        if (key in map) {
+          e.preventDefault();
+          handleAnswer(map[key], false);
+        }
+      } else if (key === "enter" || key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    }
+
+    // アプリ初期化（問題データ読み込み完了後に実行）
+    function initApp() {
+      el.homeView = document.getElementById("homeView");
+      el.quizView = document.getElementById("quizView");
+      el.summaryView = document.getElementById("summaryView");
+
+      el.themeToggleBtn = document.getElementById("themeToggleBtn");
+      el.resetHistoryBtn = document.getElementById("resetHistoryBtn");
+
+      el.collectionCountText = document.getElementById("collectionCountText");
+      el.latestIdBadge = document.getElementById("latestIdBadge");
+      el.collectionProgressBar = document.getElementById("collectionProgressBar");
+      el.statAttempted = document.getElementById("statAttempted");
+      el.statAccuracy = document.getElementById("statAccuracy");
+      el.statReview = document.getElementById("statReview");
+      el.statBookmarked = document.getElementById("statBookmarked");
+      el.categoryBars = document.getElementById("categoryBars");
+      el.levelBars = document.getElementById("levelBars");
+
+      el.countOptions = document.getElementById("countOptions");
+      el.modeOptions = document.getElementById("modeOptions");
+      el.categoryOptions = document.getElementById("categoryOptions");
+      el.levelOptions = document.getElementById("levelOptions");
+      el.timerOptions = document.getElementById("timerOptions");
+      el.startQuizBtn = document.getElementById("startQuizBtn");
+      el.matchHint = document.getElementById("matchHint");
+
+      el.backHomeBtn = document.getElementById("backHomeBtn");
+      el.quizProgressBadge = document.getElementById("quizProgressBadge");
+      el.quizIdBadge = document.getElementById("quizIdBadge");
+      el.quizCatBadge = document.getElementById("quizCatBadge");
+      el.quizBookmarkBtn = document.getElementById("quizBookmarkBtn");
+      el.timerWrap = document.getElementById("timerWrap");
+      el.timerValue = document.getElementById("timerValue");
+      el.timerBar = document.getElementById("timerBar");
+      el.questionText = document.getElementById("questionText");
+      el.optionsContainer = document.getElementById("optionsContainer");
+      el.explanationPanel = document.getElementById("explanationPanel");
+      el.resultBadge = document.getElementById("resultBadge");
+      el.expLevelBadge = document.getElementById("expLevelBadge");
+      el.expPoint = document.getElementById("expPoint");
+      el.expTrans = document.getElementById("expTrans");
+      el.expDetail = document.getElementById("expDetail");
+      el.nextQuestionBtn = document.getElementById("nextQuestionBtn");
+
+      el.summaryScore = document.getElementById("summaryScore");
+      el.summaryAvgTime = document.getElementById("summaryAvgTime");
+      el.retryWrongBtn = document.getElementById("retryWrongBtn");
+      el.summaryHomeBtn = document.getElementById("summaryHomeBtn");
+      el.reviewList = document.getElementById("reviewList");
+
+      el.resetModal = document.getElementById("resetModal");
+      el.cancelResetBtn = document.getElementById("cancelResetBtn");
+      el.confirmResetBtn = document.getElementById("confirmResetBtn");
+
+      el.backTopBtn = document.getElementById("backTopBtn");
+      el.leaveModal = document.getElementById("leaveModal");
+      el.cancelLeaveBtn = document.getElementById("cancelLeaveBtn");
+
+      loadProgress();
+      initTheme();
+
+      // イベント登録
+      if (el.backTopBtn) {
+        el.backTopBtn.addEventListener("click", (e) => {
+          // 演習画面が表示中の場合のみ確認モーダルで誤タップを防止
+          if (el.quizView && !el.quizView.classList.contains("hidden")) {
+            e.preventDefault();
+            if (el.leaveModal) el.leaveModal.classList.remove("hidden");
+          }
+        });
+      }
+      if (el.cancelLeaveBtn && el.leaveModal) {
+        el.cancelLeaveBtn.addEventListener("click", () => {
+          el.leaveModal.classList.add("hidden");
+        });
+      }
+
+      el.themeToggleBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      el.resetHistoryBtn.addEventListener("click", () => {
+        el.resetModal.classList.remove("hidden");
+      });
+      el.cancelResetBtn.addEventListener("click", () => {
+        el.resetModal.classList.add("hidden");
+      });
+      el.confirmResetBtn.addEventListener("click", () => {
+        state.progress = {};
+        saveProgress();
+        el.resetModal.classList.add("hidden");
+        renderDashboard();
+        updateMatchHint();
+      });
+
+      bindPillGroup(el.countOptions, "count", false);
+      bindPillGroup(el.modeOptions, "mode", false);
+      bindPillGroup(el.categoryOptions, "category", false);
+      bindPillGroup(el.levelOptions, "level", false);
+      bindPillGroup(el.timerOptions, "timer", true);
+
+      el.startQuizBtn.addEventListener("click", () => startQuiz());
+      el.backHomeBtn.addEventListener("click", () => showView("home"));
+      el.summaryHomeBtn.addEventListener("click", () => showView("home"));
+      el.nextQuestionBtn.addEventListener("click", nextQuestion);
+
+      el.quizBookmarkBtn.addEventListener("click", () => {
+        const q = state.session.questions[state.session.currentIndex];
+        if (!q) return;
+        const rec = getRecord(q.id);
+        rec.bookmarked = !rec.bookmarked;
+        saveProgress();
+        updateQuizBookmarkBtn(q.id);
+      });
+
+      document.addEventListener("keydown", handleKeyDown);
+
+      renderDashboard();
+      updateMatchHint();
+    }
+  </script>
+
+  <!-- =========================================================================
+       問題データ専用スクリプト（第1弾 Q001〜Q030 ＋ 第2弾以降の追記エリア）
+       ========================================================================= -->
+  <script>
+    // === 第1弾（Q001〜Q030） ===
+    QUESTIONS.push(
+      {
+        id: 1,
+        cat: "名詞",
+        q: "The regional manager requested a detailed _______ of last quarter's marketing expenses before the budget meeting.",
+        options: ["analyze", "analytical", "analysis", "analytically"],
+        ans: 2,
+        point: "a + 形容詞(detailed) + [空欄] + of → 名詞が入る",
+        trans: "地域マネージャーは、予算会議の前に前四半期のマーケティング費用の詳細な分析を要請した。",
+        exp: "冠詞aと前置詞ofに挟まれた位置には名詞が入ります。(A)動詞「分析する」、(B)形容詞「分析的な」、(C)名詞「分析」、(D)副詞「分析的に」。"
+      },
+      {
+        id: 2,
+        cat: "名詞",
+        q: "Customer _______ with the redesigned mobile banking application has improved significantly since the April update.",
+        options: ["satisfy", "satisfactory", "satisfactorily", "satisfaction"],
+        ans: 3,
+        point: "主語の位置（Customer + [空欄] + with ... has improved）→ 名詞が入る",
+        trans: "4月のアップデート以降、刷新されたモバイルバンキングアプリに対する顧客満足度は大幅に向上した。",
+        exp: "Customer satisfaction（顧客満足度）という定番の複合名詞を作る問題です。(A)動詞、(B)形容詞、(C)副詞、(D)名詞。"
+      },
+      {
+        id: 3,
+        cat: "名詞",
+        q: "All applicants must submit proof of _______ along with their completed registration forms.",
+        options: ["eligible", "eligibility", "eligibly", "ineligible"],
+        ans: 1,
+        point: "前置詞 of の直後（目的語）→ 名詞が入る",
+        trans: "すべての応募者は、記入済みの登録用紙とともに参加資格の証明を提出しなければならない。",
+        exp: "前置詞ofの後ろには名詞が必要です。語尾-ityは代表的な名詞語尾。(A)形容詞「資格がある」、(B)名詞「資格・適格性」、(C)副詞、(D)形容詞「資格がない」。"
+      },
+      {
+        id: 4,
+        cat: "名詞",
+        q: "The architecture firm received international _______ for its sustainable office complex in Osaka.",
+        options: ["recognize", "recognizable", "recognition", "recognizably"],
+        ans: 2,
+        point: "他動詞 received + 形容詞(international) + [空欄] → 目的語の名詞",
+        trans: "その建築事務所は、大阪の持続可能なオフィス複合施設によって国際的な評価を受けた。",
+        exp: "他動詞receivedの目的語となる名詞が必要です。語尾-tionは名詞。(A)動詞「認識する」、(B)形容詞「認識できる」、(C)名詞「評価・認知」、(D)副詞。"
+      },
+      {
+        id: 5,
+        cat: "名詞",
+        q: "Please direct any inquiries regarding warranty _______ to our customer support center.",
+        options: ["cover", "coverage", "covered", "covering"],
+        ans: 1,
+        point: "regarding + warranty + [空欄] → 複合名詞「保証の適用範囲」",
+        trans: "保証の適用範囲に関するお問い合わせは、カスタマーサポートセンターまでお願いいたします。",
+        exp: "warranty coverage（保証の適用範囲）はTOEIC頻出の複合名詞です。(A)coverは名詞だと「表紙・カバー」の意味になり不自然。(C)(D)は分詞。"
+      },
+      {
+        id: 6,
+        cat: "名詞",
+        q: "Ms. Sato was praised for her effective _______ of the cross-departmental logistics project.",
+        options: ["coordinate", "coordinated", "coordinator", "coordination"],
+        ans: 3,
+        point: "所有格(her) + 形容詞(effective) + [空欄] + of → 抽象名詞 vs 人名詞",
+        trans: "佐藤さんは、部門横断型の物流プロジェクトにおける効果的な調整手腕を称賛された。",
+        exp: "名詞は(C)coordinator「調整者（人）」と(D)coordination「調整（行為）」の2つ。佐藤さん自身の働きを指すため、抽象名詞の(D)が正解です。"
+      },
+      {
+        id: 7,
+        cat: "名詞",
+        q: "To ensure smooth operations, the warehouse requires regular _______ of all automated sorting machines.",
+        options: ["maintain", "maintained", "maintenance", "maintainable"],
+        ans: 2,
+        point: "他動詞 requires + 形容詞(regular) + [空欄] + of → 名詞",
+        trans: "円滑な稼働を確実にするため、その倉庫ではすべての自動仕分け機の定期的な保守点検が必要である。",
+        exp: "形容詞regularが修飾し、ofの前に入る名詞を選びます。語尾-anceは名詞語尾。(A)動詞、(B)過去形/過去分詞、(C)名詞「保守・点検」、(D)形容詞。"
+      },
+      {
+        id: 8,
+        cat: "形容詞",
+        q: "The new accounting software offers a _______ interface that reduces training time for new hires.",
+        options: ["simplicity", "simplify", "simply", "simple"],
+        ans: 3,
+        point: "冠詞 a + [空欄] + 名詞(interface) → 名詞を修飾する形容詞",
+        trans: "新しい会計ソフトは、新入社員の研修時間を短縮するシンプルなインターフェースを提供している。",
+        exp: "冠詞aと名詞interfaceの間にあり、名詞を修飾する形容詞(D)simpleが正解。(A)名詞、(B)動詞、(C)副詞。"
+      },
+      {
+        id: 9,
+        cat: "形容詞",
+        q: "Although the initial investment seems high, the solar heating system will prove _______ over the next five years.",
+        options: ["economize", "economy", "economical", "economically"],
+        ans: 2,
+        point: "prove + [空欄]（SVC第2文型）→ 補語になる形容詞",
+        trans: "初期投資は高く思えるが、その太陽光暖房システムは今後5年間で経済的であることが判明するだろう。",
+        exp: "「prove + 形容詞」で「〜であると判明する」の第2文型を作ります。(A)動詞「節約する」、(B)名詞「経済」、(C)形容詞「経済的な」、(D)副詞。"
+      },
+      {
+        id: 10,
+        cat: "形容詞",
+        q: "Employees who handle _______ client records must complete the annual data security seminar.",
+        options: ["confide", "confidence", "confidential", "confidentially"],
+        ans: 2,
+        point: "[空欄] + 名詞句(client records) → 名詞を修飾する形容詞",
+        trans: "機密の顧客記録を取り扱う従業員は、年次データセキュリティセミナーを修了しなければならない。",
+        exp: "名詞句client recordsを前から修飾する形容詞(C)confidential「機密の」を選びます。(A)動詞「打ち明ける」、(B)名詞「自信」、(D)副詞。"
+      },
+      {
+        id: 11,
+        cat: "形容詞",
+        q: "The board found the consultant's recommendations _______ and voted to implement them immediately.",
+        options: ["persuade", "persuasion", "persuasive", "persuasively"],
+        ans: 2,
+        point: "find + O + [空欄]（SVOC第5文型）→ 補語の形容詞",
+        trans: "取締役会はそのコンサルタントの提言に説得力があると判断し、直ちに実施することを決議した。",
+        exp: "「find + O + C（OがCだとわかる）」の構文。目的語recommendationsの状態を説明する形容詞(C)persuasive「説得力のある」が正解です。"
+      },
+      {
+        id: 12,
+        cat: "形容詞",
+        q: "Because of the severe snowstorm, several flights out of Sapporo remained _______ until late evening.",
+        options: ["disrupt", "disruption", "disruptive", "disrupted"],
+        ans: 3,
+        point: "remain + [空欄]（SVC）→ 主語 flights が「乱された」状態の過去分詞",
+        trans: "激しい吹雪のため、札幌発の複数の便は夜遅くまで運航が乱れたままだった。",
+        exp: "remainの後ろは補語となる形容詞/分詞。(C)disruptiveは「混乱を引き起こす（能動）」、一方(D)disruptedは「混乱させられた（受動）」。主語はflightsなので(D)が正解。"
+      },
+      {
+        id: 13,
+        cat: "形容詞",
+        q: "A _______ inspection of the electrical wiring revealed two minor defects on the third floor.",
+        options: ["thorough", "thoroughly", "thoroughness", "more thoroughly"],
+        ans: 0,
+        point: "冠詞 A + [空欄] + 名詞(inspection) → 形容詞",
+        trans: "電気配線の徹底的な点検により、3階に2か所の軽微な欠陥が見つかった。",
+        exp: "名詞inspectionを前から修飾する形容詞(A)thorough「徹底的な」が入ります。(B)(D)副詞、(C)名詞。"
+      },
+      {
+        id: 14,
+        cat: "形容詞",
+        q: "The newly opened hotel is _______ to both the central train station and the convention center.",
+        options: ["access", "accessible", "accessibility", "accessibly"],
+        ans: 1,
+        point: "be動詞(is) + [空欄] + to ~ → 補語の形容詞（be accessible to）",
+        trans: "新しくオープンしたそのホテルは、中央駅とコンベンションセンターの両方からアクセスしやすい。",
+        exp: "be動詞の後ろで主語の状態を表す形容詞(B)accessibleが入ります。be accessible to 〜（〜へ行きやすい・利用しやすい）は超頻出。"
+      },
+      {
+        id: 15,
+        cat: "副詞",
+        q: "Sales of the compact air purifier rose _______ after it was featured in a popular consumer magazine.",
+        options: ["sharp", "sharpen", "sharply", "sharpness"],
+        ans: 2,
+        point: "自動詞 rose + [空欄] → 動詞を修飾する副詞",
+        trans: "その小型空気清浄機の売上は、人気の消費者向け雑誌で紹介された後に急激に伸びた。",
+        exp: "Sales ... rose で文の骨格が完成しているため、動詞roseを修飾する副詞(C)sharply「急激に」を選びます。(A)形容詞、(B)動詞、(D)名詞。"
+      },
+      {
+        id: 16,
+        cat: "副詞",
+        q: "The research team _______ reviews industry regulations to ensure full legal compliance.",
+        options: ["period", "periodic", "periodical", "periodically"],
+        ans: 3,
+        point: "主語(S) + [空欄] + 動詞(V) → 動詞を修飾する副詞",
+        trans: "研究チームは完全な法令遵守を確実にするため、業界規制を定期的に見直している。",
+        exp: "主語と動詞の間に入り、動詞reviewsを修飾できるのは副詞の(D)periodically「定期的に」です。(A)名詞、(B)形容詞、(C)名詞/形容詞「定期刊行物（の）」。"
+      },
+      {
+        id: 17,
+        cat: "副詞",
+        q: "The auditorium was _______ renovated last summer to improve acoustics and seating capacity.",
+        options: ["extensive", "extensively", "extension", "extend"],
+        ans: 1,
+        point: "be動詞(was) + [空欄] + 過去分詞(renovated) → 副詞",
+        trans: "その講堂は、音響と収容人数を改善するために昨夏大規模に改装された。",
+        exp: "受動態（be + 過去分詞）の間に挟まって過去分詞を修飾するのは副詞の定位置です。(B)extensively「大規模に・広範囲に」が正解。"
+      },
+      {
+        id: 18,
+        cat: "副詞",
+        q: "Despite the tight deadline, the graphic designer completed the brochure layout _______.",
+        options: ["efficiency", "efficient", "efficiently", "efficiencies"],
+        ans: 2,
+        point: "S + V + O が完成した文末の [空欄] → 副詞",
+        trans: "厳しい締め切りにもかかわらず、グラフィックデザイナーはパンフレットのレイアウトを効率的に仕上げた。",
+        exp: "completed the brochure layoutまでで文の主要素がすべて揃っているため、文末には修飾語の副詞(C)efficiently「効率的に」が入ります。"
+      },
+      {
+        id: 19,
+        cat: "副詞",
+        q: "The proposed merger is _______ advantageous for both regional banks.",
+        options: ["mutual", "mutually", "mutuality", "mutualize"],
+        ans: 1,
+        point: "be動詞 + [空欄] + 形容詞(advantageous) → 形容詞を修飾する副詞",
+        trans: "提案された合併は、双方の地方銀行にとって相互に有利である。",
+        exp: "直後に形容詞advantageousがすでにあるため、形容詞を修飾する副詞(B)mutually「相互に」を選びます。be動詞の直後だけで即決しないのがコツ。"
+      },
+      {
+        id: 20,
+        cat: "副詞",
+        q: "Customers who preorder the laptop will receive their units _______ two weeks ahead of the retail launch.",
+        options: ["approximate", "approximation", "approximately", "approximated"],
+        ans: 2,
+        point: "[空欄] + 数字表現(two weeks) → 数字を修飾する副詞",
+        trans: "そのノートパソコンを予約注文した顧客は、店頭発売のおよそ2週間前に製品を受け取ることができる。",
+        exp: "数字（two weeks）を前から修飾できるのは副詞です。(C)approximately「およそ・約」はPart 5の超定番問題。"
+      },
+      {
+        id: 21,
+        cat: "副詞",
+        q: "Mr. Takahashi speaks _______ about the company's overseas expansion strategy during investor briefings.",
+        options: ["enthusiasm", "enthusiastic", "enthusiastically", "enthusiast"],
+        ans: 2,
+        point: "自動詞 speaks + [空欄] + 前置詞句 → 動詞を修飾する副詞",
+        trans: "高橋氏は投資家向け説明会で、同社の海外展開戦略について熱意をもって語る。",
+        exp: "自動詞speaksを後ろから修飾する副詞(C)enthusiastically「熱意をもって」が入ります。(A)名詞「熱意」、(B)形容詞、(D)名詞「熱狂者」。"
+      },
+      {
+        id: 22,
+        cat: "動詞",
+        q: "The new tracking system will _______ managers to monitor delivery routes in real time.",
+        options: ["ability", "able", "enable", "ably"],
+        ans: 2,
+        point: "助動詞 will + [空欄] + O + to do → 動詞の原形",
+        trans: "新しい追跡システムにより、管理者は配送ルートをリアルタイムで監視できるようになる。",
+        exp: "助動詞willの後ろは動詞の原形。「enable + 人 + to do（人が〜できるようにする）」の語法に合う(C)enableが正解です。"
+      },
+      {
+        id: 23,
+        cat: "動詞",
+        q: "Please _______ your attendance at the leadership workshop by Friday afternoon.",
+        options: ["confirmation", "confirm", "confirmed", "confirmatory"],
+        ans: 1,
+        point: "Please + [空欄]（命令文）→ 動詞の原形",
+        trans: "金曜日の午後までに、リーダーシップ・ワークショップへの出席を確定してください。",
+        exp: "Pleaseに続く命令文なので動詞の原形(B)confirm「確認・確定する」が入ります。(A)名詞、(C)過去形/過去分詞、(D)形容詞。"
+      },
+      {
+        id: 24,
+        cat: "動詞",
+        q: "The local chamber of commerce actively _______ small business owners through low-interest loans and mentoring.",
+        options: ["support", "supportive", "supports", "supporter"],
+        ans: 2,
+        point: "単数主語(The local chamber of commerce) + 副詞 + [空欄] → 三単現の動詞",
+        trans: "地域の商工会議所は、低金利融資やメンタリングを通じて中小企業経営者を積極的に支援している。",
+        exp: "文中に本動詞が見当たらないため、空欄が述語動詞になります。主語は単数のchamberなので、三単現の-sが付いた(C)supportsが正解。"
+      },
+      {
+        id: 25,
+        cat: "動詞",
+        q: "To stay competitive, the electronics firm must _______ its product lineup for emerging markets.",
+        options: ["diverse", "diversity", "diversify", "diversely"],
+        ans: 2,
+        point: "助動詞 must + [空欄] + 目的語(its product lineup) → 動詞の原形",
+        trans: "競争力を維持するため、その電子機器メーカーは新興市場向けに製品ラインナップを多様化しなければならない。",
+        exp: "助動詞mustの後ろは動詞の原形。語尾-ifyは「〜化する」を表す動詞語尾なので、(C)diversify「多様化する」が正解です。"
+      },
+      {
+        id: 26,
+        cat: "動詞",
+        q: "Strong demand for electric vehicles has _______ the automaker's decision to build a second battery plant.",
+        options: ["acceleration", "accelerated", "accelerative", "accelerating"],
+        ans: 1,
+        point: "has + [空欄] + 目的語（現在完了形）→ 過去分詞",
+        trans: "電気自動車に対する強い需要が、第2バッテリー工場を建設するというその自動車メーカーの決定を加速させた。",
+        exp: "「has + 過去分詞」で現在完了形を作る問題です。(B)accelerated「加速させた」が正解。(A)名詞、(C)形容詞、(D)現在分詞。"
+      },
+      {
+        id: 27,
+        cat: "複合・罠",
+        q: "The city council gave its final _______ to the downtown redevelopment plan yesterday.",
+        options: ["approve", "approving", "approval", "approved"],
+        ans: 2,
+        point: "所有格(its) + 形容詞(final) + [空欄] → -alで終わる名詞の罠",
+        trans: "市議会は昨日、市街地再開発計画に最終承認を与えた。",
+        exp: "所有格＋形容詞の後ろなので名詞が必要。-alは形容詞に多い語尾ですが、approval「承認」、proposal「提案」、renewal「更新」などはTOEIC頻出の名詞です。"
+      },
+      {
+        id: 28,
+        cat: "複合・罠",
+        q: "Because of the _______ delivery of the spare parts, the assembly line resumed operation without delay.",
+        options: ["time", "timely", "timing", "timed"],
+        ans: 1,
+        point: "the + [空欄] + 名詞(delivery) → -lyで終わる形容詞の罠",
+        trans: "予備部品が適時に配送されたため、組立ラインは遅滞なく稼働を再開した。",
+        exp: "名詞deliveryを修飾する形容詞が入ります。-lyで終わりますが、timely「適時の・タイムリーな」やcostly「高額な」は副詞ではなく形容詞です。"
+      },
+      {
+        id: 29,
+        cat: "複合・罠",
+        q: "All visitors must display a temporary _______ badge while inside the research facility.",
+        options: ["identify", "identifiable", "identification", "identifiably"],
+        ans: 2,
+        point: "a temporary [空欄] badge → 複合名詞（名詞＋名詞）の罠",
+        trans: "すべての訪問者は、研究施設内にいる間は仮の身分証バッジを着用しなければならない。",
+        exp: "名詞badgeの前だからと形容詞(B)identifiable「識別可能な」を選びがちですが、「身分証バッジ」を表す定番の複合名詞 identification badge を作る(C)が正解です。"
+      },
+      {
+        id: 30,
+        cat: "複合・罠",
+        q: "The newly launched subscription service proved to be _______ successful among young professionals.",
+        options: ["remark", "remarkable", "remarkably", "remarks"],
+        ans: 2,
+        point: "be + [空欄] + 形容詞(successful) → 形容詞を修飾する副詞",
+        trans: "新たに開始されたサブスクリプションサービスは、若手社会人の間で著しく成功していることが証明された。",
+        exp: "beの直後なので形容詞(B)remarkableを選びたくなる罠ですが、すぐ後ろにすでに形容詞successfulがあります。形容詞を修飾する副詞(C)remarkably「著しく」が正解です。"
+      }
+    );
+
+    // === 第2弾（Q031〜Q060） ===
+    QUESTIONS.push(
+      {
+        id: 31,
+        cat: "名詞",
+        q: "All employees must obtain written _______ from their department head before booking international flights.",
+        options: ["approval", "approve", "approving", "approved"],
+        ans: 0,
+        point: "obtain + 形容詞(written) + [空欄] → -alで終わる名詞",
+        trans: "すべての従業員は国際線を予約する前に、部門長から書面による承認を得なければなりません。",
+        exp: "形容詞 written の直後で動詞 obtain の目的語になるため「名詞」を選ぶ。-al で終わるが approval は名詞（頻出の罠）。"
+      },
+      {
+        id: 32,
+        cat: "副詞",
+        q: "The newly installed accounting software has _______ reduced the time needed to process monthly invoices.",
+        options: ["significance", "significant", "significantly", "signify"],
+        ans: 2,
+        point: "has + [空欄] + 過去分詞(reduced) → 副詞を即決",
+        trans: "新たに導入された会計ソフトウェアは、月次請求書の処理に必要な時間を大幅に短縮しました。",
+        exp: "has + ____ + 過去分詞 の語順は超頻出。動詞（過去分詞 reduced）を修飾する「副詞」を即決する。"
+      },
+      {
+        id: 33,
+        cat: "形容詞",
+        q: "The consultant's recommendations proved highly _______ to the retail chain during its expansion into Southeast Asia.",
+        options: ["benefit", "beneficial", "beneficially", "beneficiary"],
+        ans: 1,
+        point: "prove + 副詞(highly) + [空欄]（SVC構文）→ 形容詞",
+        trans: "そのコンサルタントの提言は、東南アジアへの進出においてその小売チェーンにとって非常に有益であることが判明しました。",
+        exp: "prove + 形容詞（〜であると判明する）のSVC構文。直前の副詞 highly が形容詞を修飾しているのも強力なヒント。"
+      },
+      {
+        id: 34,
+        cat: "動詞",
+        q: "To prevent unauthorized access, the IT team plans to _______ all employee passwords every ninety days.",
+        options: ["renewal", "renewable", "renewed", "renew"],
+        ans: 3,
+        point: "plans to + [空欄] + 目的語 → 動詞の原形",
+        trans: "不正アクセスを防ぐため、ITチームは90日ごとに全従業員のパスワードを更新する計画です。",
+        exp: "plans to + ____ + 名詞句（目的語）の形。to 不定詞の後ろなので「動詞の原形」を選ぶ。"
+      },
+      {
+        id: 35,
+        cat: "名詞",
+        q: "Any _______ wishing to be considered for the research fellowship must submit two letters of reference.",
+        options: ["applicant", "apply", "application", "applicable"],
+        ans: 0,
+        point: "Any + [空欄] + wishing → 人を表す単数可算名詞",
+        trans: "研究奨学金の選考対象となることを希望する応募者は、推薦状を2通提出しなければなりません。",
+        exp: "Any + 単数可算名詞 で、後ろの wishing（〜を望む）の意味上の主語になるため、書類（application）ではなく人を表す名詞 applicant（応募者）を選ぶ。"
+      },
+      {
+        id: 36,
+        cat: "副詞",
+        q: "Because the storage facility is undergoing renovation, all incoming shipments will be inspected _______ at the west dock.",
+        options: ["temporary", "temporariness", "temporarily", "temporal"],
+        ans: 2,
+        point: "will be inspected + [空欄] → 動詞を修飾する副詞",
+        trans: "保管施設が改装中のため、到着するすべての貨物は西側搬入口で一時的に検査されます。",
+        exp: "will be inspected で受動態の文がすでに完成しているため、動詞を修飾する「副詞」temporarily を入れる。"
+      },
+      {
+        id: 37,
+        cat: "形容詞",
+        q: "The new conference room is equipped with _______ lighting that adjusts automatically to natural daylight.",
+        options: ["innovate", "innovative", "innovation", "innovatively"],
+        ans: 1,
+        point: "前置詞 with + [空欄] + 名詞(lighting) → 形容詞",
+        trans: "新しい会議室には、自然光に合わせて自動調整される革新的な照明が備え付けられています。",
+        exp: "前置詞 with と名詞 lighting の間に入り、名詞を修飾する「形容詞」innovative を選ぶ。"
+      },
+      {
+        id: 38,
+        cat: "名詞",
+        q: "The board of directors expressed strong _______ with the steady increase in overseas subscriptions.",
+        options: ["satisfy", "satisfactory", "satisfactorily", "satisfaction"],
+        ans: 3,
+        point: "他動詞 expressed + 形容詞(strong) + [空欄] → 名詞",
+        trans: "取締役会は、海外の定期購読者数の着実な増加に強い満足感を示しました。",
+        exp: "形容詞 strong の後ろで他動詞 expressed の目的語になるため「名詞」satisfaction を選ぶ。"
+      },
+      {
+        id: 39,
+        cat: "動詞",
+        q: "The updated user manual clearly _______ how to calibrate the optical sensor before initial operation.",
+        options: ["explanation", "explanatory", "explainable", "explains"],
+        ans: 3,
+        point: "単数主語 + 副詞(clearly) + [空欄] → 本動詞（三単現）",
+        trans: "改訂版の取扱説明書には、初回稼働前に光学センサーを較正する方法が明確に説明されています。",
+        exp: "文全体に本動詞が欠けているパターン。副詞 clearly に惑わされず、単数主語 manual に呼応する動詞 explains を選ぶ。"
+      },
+      {
+        id: 40,
+        cat: "副詞",
+        q: "Customers who register online will receive a _______ discounted rate on their first annual maintenance contract.",
+        options: ["substance", "substantially", "substantial", "substantiate"],
+        ans: 1,
+        point: "a + [空欄] + 過去分詞形容詞(discounted) + 名詞 → 副詞",
+        trans: "オンラインで登録した顧客は、初回の年間保守契約で大幅に割引された料金の適用を受けます。",
+        exp: "冠詞 a + ____ + 形容詞（過去分詞 discounted）+ 名詞 rate の語順はPart 5の鉄板。形容詞を修飾する「副詞」を選ぶ。"
+      },
+      {
+        id: 41,
+        cat: "形容詞",
+        q: "Thank you for your _______ response to our inquiry regarding the updated shipping schedule.",
+        options: ["time", "timeliness", "timely", "timing"],
+        ans: 2,
+        point: "所有格(your) + [空欄] + 名詞(response) → -lyで終わる形容詞",
+        trans: "更新された配送スケジュールに関する当社のお問い合わせに迅速にご返信いただき、ありがとうございます。",
+        exp: "所有格 your と名詞 response の間なので「形容詞」が必要。timely は -ly で終わる形容詞（超頻出の罠）。"
+      },
+      {
+        id: 42,
+        cat: "名詞",
+        q: "A customer service _______ will contact you within two business days to confirm your warranty claim.",
+        options: ["representative", "represent", "representation", "representatively"],
+        ans: 0,
+        point: "A customer service + [空欄] + will contact → 人を表す名詞",
+        trans: "カスタマーサービス担当者が2営業日以内にご連絡し、保証請求を確認いたします。",
+        exp: "A customer service ____ で「連絡する主体（人）」になる名詞を選ぶ。-tive 語尾でも representative は「担当者」という名詞。"
+      },
+      {
+        id: 43,
+        cat: "動詞",
+        q: "Before signing the lease agreement, tenants should carefully _______ all clauses concerning early termination.",
+        options: ["review", "reviewer", "reviewable", "reviewing"],
+        ans: 0,
+        point: "助動詞 should + 副詞 + [空欄] + 目的語 → 動詞の原形",
+        trans: "賃貸借契約書に署名する前に、借主は中途解約に関するすべての条項を注意深く確認すべきです。",
+        exp: "助動詞 should + 副詞 carefully + ____ + 目的語 の形。助動詞の後ろなので「動詞の原形」review を即決する。"
+      },
+      {
+        id: 44,
+        cat: "副詞",
+        q: "_______, the pharmaceutical company will announce the results of its clinical trial at next week's conference.",
+        options: ["Report", "Reportedly", "Reported", "Reporter"],
+        ans: 1,
+        point: "文頭の [空欄], S + V → 文全体を修飾する副詞",
+        trans: "伝えられるところによると、その製薬会社は来週の会議で臨床試験の結果を発表する予定です。",
+        exp: "文頭のコンマの前に単独で置かれ、文全体を修飾できるのは「副詞」。Reportedly（伝えられるところによると）はPart 5頻出語。"
+      },
+      {
+        id: 45,
+        cat: "形容詞",
+        q: "Ms. Takahashi has remained _______ to improving workplace safety throughout her twelve years at the plant.",
+        options: ["dedicated", "dedicate", "dedication", "dedicatedly"],
+        ans: 0,
+        point: "remain + [空欄] + to -ing（SVC構文）→ 分詞由来の形容詞",
+        trans: "高橋さんは工場勤務の12年間を通じて、職場の安全向上に献身的に取り組み続けてきました。",
+        exp: "remain + 形容詞 のSVC構文。分詞由来の形容詞 dedicated（献身的な）を選ぶ。be/remain dedicated to + -ing も重要。"
+      },
+      {
+        id: 46,
+        cat: "名詞",
+        q: "Please attach a copy of your _______ confirmation when submitting your travel expense report.",
+        options: ["reserve", "reserved", "reservable", "reservation"],
+        ans: 3,
+        point: "your + [空欄] + confirmation → 定番の複合名詞",
+        trans: "出張経費精算書を提出する際は、予約確認書のコピーを添付してください。",
+        exp: "reservation confirmation（予約確認書）は「名詞＋名詞」の定番複合名詞。形容詞 reserved と取り違えないよう注意。"
+      },
+      {
+        id: 47,
+        cat: "副詞",
+        q: "All laboratory instruments must be calibrated _______ to ensure the accuracy of the experimental data.",
+        options: ["precision", "precise", "precisely", "imprecision"],
+        ans: 2,
+        point: "must be calibrated + [空欄] → 動詞を修飾する副詞",
+        trans: "実験データの正確性を保証するため、すべての実験機器は精密に較正されなければなりません。",
+        exp: "受動態 must be calibrated の直後で「どのように較正するか」を修飾する「副詞」precisely を選ぶ。"
+      },
+      {
+        id: 48,
+        cat: "形容詞",
+        q: "The accounting department requires _______ documentation for any business meal costing more than fifty dollars.",
+        options: ["itemize", "itemization", "itemizing", "itemized"],
+        ans: 3,
+        point: "[空欄] + 名詞(documentation) → 過去分詞形容詞",
+        trans: "経理部は、50ドルを超える業務上の飲食費について明細付きの書類を求めています。",
+        exp: "名詞 documentation を修飾する過去分詞形容詞 itemized（明細が記載された）を選ぶ。itemized receipt / documentation は頻出。"
+      },
+      {
+        id: 49,
+        cat: "動詞",
+        q: "The regional sales director will _______ the proposed marketing budget during Tuesday's executive meeting.",
+        options: ["final", "finally", "finalize", "finality"],
+        ans: 2,
+        point: "助動詞 will + [空欄] + 目的語 → -ize動詞の原形",
+        trans: "地域営業部長は、火曜日の役員会議で提案されたマーケティング予算を最終決定する予定です。",
+        exp: "will + ____ + 名詞句（目的語）の形。-ize は動詞を作る代表的な接尾辞で、finalize（最終決定する）が正解。"
+      },
+      {
+        id: 50,
+        cat: "名詞",
+        q: "Due to high demand for the winter catalog, the printing vendor requested a brief _______ of the delivery deadline.",
+        options: ["extend", "extension", "extensive", "extensively"],
+        ans: 1,
+        point: "a + 形容詞(brief) + [空欄] + of → 名詞",
+        trans: "冬号カタログの需要が高いため、印刷業者は納期のわずかな延長を要請しました。",
+        exp: "冠詞 a + 形容詞 brief + ____ + 前置詞 of のサンドイッチ構造。名詞 extension（延長）を即決する。"
+      },
+      {
+        id: 51,
+        cat: "副詞",
+        q: "Although the two software platforms appear similar, they operate _______ in terms of data encryption.",
+        options: ["differently", "difference", "different", "differentiate"],
+        ans: 0,
+        point: "自動詞 operate + [空欄] → 動詞を修飾する副詞",
+        trans: "その2つのソフトウェアプラットフォームは似ているように見えますが、データ暗号化の面では異なる動作をします。",
+        exp: "自動詞 operate の後ろに置いて「どのように動作するか」を説明する「副詞」differently を選ぶ。"
+      },
+      {
+        id: 52,
+        cat: "形容詞",
+        q: "The city council's transit plan aims to make public buses more _______ to residents in suburban neighborhoods.",
+        options: ["access", "accessible", "accessibility", "accessibly"],
+        ans: 1,
+        point: "make + O + more [空欄]（SVOC構文）→ 補語の形容詞",
+        trans: "市議会の交通計画は、郊外地域の住民にとって路線バスをより利用しやすくすることを目指しています。",
+        exp: "make + O + 形容詞（C）の超頻出SVOC構文。make O accessible（Oを利用しやすくする）。"
+      },
+      {
+        id: 53,
+        cat: "動詞",
+        q: "Installing high-efficiency heat pumps can significantly _______ a commercial building's annual energy consumption.",
+        options: ["reduce", "reduction", "reducible", "reduced"],
+        ans: 0,
+        point: "助動詞 can + 副詞 + [空欄] + 目的語 → 動詞の原形",
+        trans: "高効率ヒートポンプを設置することで、商業ビルの年間エネルギー消費量を大幅に削減できます。",
+        exp: "助動詞 can + 副詞 significantly + ____ + 目的語 の構造。副詞を飛ばして can + 動詞の原形 reduce を見抜く。"
+      },
+      {
+        id: 54,
+        cat: "名詞",
+        q: "Every vendor must strictly adhere to the hospital's _______ regarding the disposal of medical waste.",
+        options: ["regulate", "regulatory", "regulated", "regulations"],
+        ans: 3,
+        point: "所有格(the hospital's) + [空欄] → 名詞",
+        trans: "すべての納入業者は、医療廃棄物の処分に関する病院の規定を厳守しなければなりません。",
+        exp: "所有格 the hospital's の後ろには必ず「名詞」が来る。形容詞 regulatory（規制の）に引っかからないこと。"
+      },
+      {
+        id: 55,
+        cat: "副詞",
+        q: "Ms. Patel reviewed the quarterly audit report _______ before presenting her findings to the finance committee.",
+        options: ["thorough", "thoroughness", "thoroughly", "more thorough"],
+        ans: 2,
+        point: "S + V + O + [空欄] → 動詞を修飾する副詞",
+        trans: "パテルさんは財務委員会に調査結果を報告する前に、四半期監査報告書を徹底的に確認しました。",
+        exp: "S + V + O がすでに完結した位置に入り、動詞 reviewed を修飾する「副詞」thoroughly を選ぶ。"
+      },
+      {
+        id: 56,
+        cat: "形容詞",
+        q: "The keynote speaker gave a _______ overview of emerging trends in automated warehouse logistics.",
+        options: ["comprehend", "comprehension", "comprehensively", "comprehensive"],
+        ans: 3,
+        point: "冠詞 a + [空欄] + 名詞(overview) → 形容詞",
+        trans: "基調講演者は、自動倉庫物流における最新トレンドについて包括的な概要を述べました。",
+        exp: "冠詞 a + ____ + 名詞 overview の王道パターン。名詞を修飾する「形容詞」comprehensive（包括的な）を選ぶ。"
+      },
+      {
+        id: 57,
+        cat: "名詞",
+        q: "Upgrading the assembly line with robotic arms has led to a measurable rise in overall _______.",
+        options: ["productive", "productively", "productivity", "produce"],
+        ans: 2,
+        point: "前置詞 in + 形容詞(overall) + [空欄] → 名詞",
+        trans: "組立ラインをロボットアームでアップグレードしたことで、全体的な生産性が目に見えて向上しました。",
+        exp: "前置詞 in + 形容詞 overall + ____ の末尾なので「名詞」を選ぶ。-ity は名詞の定番語尾で productivity（生産性）が正解。"
+      },
+      {
+        id: 58,
+        cat: "動詞",
+        q: "The revised contract _______ that all intellectual property created during the project belongs to the client.",
+        options: ["specification", "specifies", "specific", "specifically"],
+        ans: 1,
+        point: "単数主語 + [空欄] + that節 → 本動詞（三単現）",
+        trans: "改訂された契約書には、プロジェクト中に作成されたすべての知的財産が顧客に帰属すると明記されています。",
+        exp: "that 節を目的語にとる本動詞が欠けている文。単数主語 The revised contract に呼応する動詞 specifies を選ぶ。"
+      },
+      {
+        id: 59,
+        cat: "副詞",
+        q: "Attendance at Friday's cybersecurity briefing is _______ encouraged for anyone who handles confidential client files.",
+        options: ["strong", "strongly", "strength", "strengthen"],
+        ans: 1,
+        point: "be動詞 + [空欄] + 過去分詞(encouraged) → 副詞",
+        trans: "顧客の機密ファイルを扱うすべての人にとって、金曜日のサイバーセキュリティ説明会への出席が強く推奨されます。",
+        exp: "be + ____ + 過去分詞 の超頻出語順。strongly encouraged（強く推奨される）はビジネス英語の定番コロケーション。"
+      },
+      {
+        id: 60,
+        cat: "形容詞",
+        q: "Despite the sudden power outage, the backup generators kept the data center fully _______ throughout the night.",
+        options: ["operate", "operation", "operational", "operationally"],
+        ans: 2,
+        point: "keep + O + 副詞(fully) + [空欄]（SVOC構文）→ 形容詞",
+        trans: "突然の停電にもかかわらず、予備発電機のおかげでデータセンターは一晩中完全に稼働状態を維持しました。",
+        exp: "keep + O + 形容詞（C）のSVOC構文。直前の副詞 fully に釣られて副詞を選ばないよう注意。"
+      }
+    );
+
+    // === 第3弾（Q061〜Q090） ===
+    QUESTIONS.push(
+      {
+        id: 61,
+        cat: "副詞",
+        q: "The newly installed filtration system operates _______ even during peak production hours.",
+        options: ["efficient", "efficiency", "efficiently", "efficiencies"],
+        ans: 2,
+        point: "自動詞 operates + [空欄] → 動詞を修飾する副詞",
+        trans: "新たに設置されたろ過システムは、生産のピーク時間帯でも効率的に稼働します。",
+        exp: "主語＋自動詞 operates で文の骨格が完成しているため、動詞を後ろから修飾する副詞 (C) efficiently を選びます。(A)形容詞、(B)(D)名詞。"
+      },
+      {
+        id: 62,
+        cat: "名詞",
+        q: "All department heads must submit their budget _______ to the finance office by Friday afternoon.",
+        options: ["propose", "proposals", "proposed", "proposing"],
+        ans: 1,
+        point: "their budget + [空欄] → 複合名詞（submit の目的語）",
+        trans: "すべての部門長は、金曜日の午後までに予算案を財務課へ提出しなければなりません。",
+        exp: "所有格 their と名詞 budget の後ろで他動詞 submit の目的語になる名詞が必要です。budget proposals（予算案）は頻出の複合名詞。-al で終わりますが proposal は名詞です。"
+      },
+      {
+        id: 63,
+        cat: "形容詞",
+        q: "Because the warehouse layout is highly _______, workers can locate and pack orders in half the usual time.",
+        options: ["organization", "organize", "organized", "organizes"],
+        ans: 2,
+        point: "be動詞(is) + 副詞(highly) + [空欄] → 補語の形容詞（過去分詞）",
+        trans: "倉庫のレイアウトは非常に整理されているため、作業員は通常の半分の時間で注文品を見つけて梱包できます。",
+        exp: "be動詞＋副詞 highly の後ろには補語となる形容詞が入ります。過去分詞由来の形容詞 (C) organized「整理された・体系的な」が正解。(A)名詞、(B)(D)動詞。"
+      },
+      {
+        id: 64,
+        cat: "動詞",
+        q: "Please _______ your attendance at the annual shareholders' meeting by replying to this email.",
+        options: ["confirm", "confirmation", "confirmed", "confirming"],
+        ans: 0,
+        point: "Please + [空欄] + 目的語 → 命令文の動詞の原形",
+        trans: "このメールに返信することで、年次株主総会への出席を確定してください。",
+        exp: "Please に続く命令文なので、目的語 your attendance をとる動詞の原形 (A) confirm を即決します。(B)名詞、(C)過去形/過去分詞、(D)現在分詞/動名詞。"
+      },
+      {
+        id: 65,
+        cat: "副詞",
+        q: "The construction of the regional distribution center is _______ scheduled to be completed in late November.",
+        options: ["current", "currency", "currently", "currents"],
+        ans: 2,
+        point: "be動詞(is) + [空欄] + 過去分詞(scheduled) → 副詞",
+        trans: "地域配送センターの建設は、現在11月下旬に完了する予定です。",
+        exp: "受動態（be + 過去分詞）の間に挟まって過去分詞を修飾するのは副詞の定位置です。(C) currently「現在」が正解。(A)形容詞、(B)名詞「通貨」、(D)名詞「潮流・電流」。"
+      },
+      {
+        id: 66,
+        cat: "名詞",
+        q: "Ms. Sato received widespread _______ for designing an intuitive onboarding guide for new engineers.",
+        options: ["recognize", "recognizable", "recognition", "recognizably"],
+        ans: 2,
+        point: "他動詞 received + 形容詞(widespread) + [空欄] → 名詞",
+        trans: "佐藤さんは、新任エンジニア向けの直感的な研修ガイドを設計したことで幅広い評価を受けました。",
+        exp: "他動詞 received の目的語となり、形容詞 widespread に修飾される名詞を選びます。語尾 -tion の (C) recognition「評価・認知」が正解。(A)動詞、(B)形容詞、(D)副詞。"
+      },
+      {
+        id: 67,
+        cat: "形容詞",
+        q: "The accounting software provides _______ reports that help executives monitor quarterly cash flow.",
+        options: ["comprehend", "comprehensive", "comprehensively", "comprehension"],
+        ans: 1,
+        point: "他動詞 provides + [空欄] + 名詞(reports) → 形容詞",
+        trans: "その会計ソフトウェアは、経営陣が四半期のキャッシュフローを監視するのに役立つ包括的なレポートを提供します。",
+        exp: "名詞 reports を前から修飾する形容詞 (B) comprehensive「包括的な」を選びます。(A)動詞「理解する」、(C)副詞、(D)名詞「理解」。"
+      },
+      {
+        id: 68,
+        cat: "名詞",
+        q: "A sudden _______ in raw material costs forced the manufacturer to revise its wholesale pricing.",
+        options: ["increase", "increasing", "increasingly", "increased"],
+        ans: 0,
+        point: "冠詞 A + 形容詞(sudden) + [空欄] + in → 主語となる名詞",
+        trans: "原材料費の急激な上昇により、そのメーカーは卸売価格の見直しを余儀なくされました。",
+        exp: "冠詞 A と形容詞 sudden の後ろで主語となる名詞が必要です。(A) increase は動詞だけでなく「増加・上昇」という名詞の用法もあります。(B)(D)分詞、(C)副詞。"
+      },
+      {
+        id: 69,
+        cat: "副詞",
+        q: "Customers who subscribe to the premium tier will _______ receive priority technical support.",
+        options: ["automatic", "automate", "automatically", "automation"],
+        ans: 2,
+        point: "助動詞 will + [空欄] + 動詞(receive) → 副詞",
+        trans: "プレミアムプランに加入している顧客は、自動的に優先技術サポートを受けられます。",
+        exp: "助動詞 will と本動詞 receive の間に入り、動詞を修飾するのは副詞 (C) automatically「自動的に」です。(A)形容詞、(B)動詞、(D)名詞。"
+      },
+      {
+        id: 70,
+        cat: "形容詞",
+        q: "Investors remained _______ about the merger despite temporary fluctuations in the stock market.",
+        options: ["optimism", "optimist", "optimistic", "optimistically"],
+        ans: 2,
+        point: "remain + [空欄]（SVC第2文型）→ 補語の形容詞",
+        trans: "株式市場の一時的な変動にもかかわらず、投資家たちはその合併に対して楽観的なままでした。",
+        exp: "remain は後ろに補語（形容詞）をとる代表的な第2文型動詞です。(C) optimistic「楽観的な」が正解。(A)名詞「楽観主義」、(B)名詞「楽観主義者」、(D)副詞。"
+      },
+      {
+        id: 71,
+        cat: "動詞",
+        q: "The quality assurance team will _______ every prototype thoroughly prior to mass production.",
+        options: ["evaluation", "evaluate", "evaluative", "evaluated"],
+        ans: 1,
+        point: "助動詞 will + [空欄] + 目的語(every prototype) → 動詞の原形",
+        trans: "品質保証チームは、量産前にすべての試作品を徹底的に評価します。",
+        exp: "助動詞 will の後ろで目的語 every prototype をとる動詞の原形 (B) evaluate「評価する」を選びます。(A)名詞、(C)形容詞、(D)過去形/過去分詞。"
+      },
+      {
+        id: 72,
+        cat: "名詞",
+        q: "Regular _______ of industrial machinery minimizes unexpected downtime on the assembly line.",
+        options: ["maintain", "maintained", "maintenance", "maintainable"],
+        ans: 2,
+        point: "形容詞(Regular) + [空欄] + 前置詞(of) → 主語となる不可算名詞",
+        trans: "産業機械の定期的な保守点検は、組立ラインでの予期せぬ稼働停止を最小限に抑えます。",
+        exp: "形容詞 Regular と前置詞 of に挟まれ、単数扱い動詞 minimizes の主語になる不可算名詞 (C) maintenance「保守・維持」が正解。(A)動詞、(B)過去形/過去分詞、(D)形容詞。"
+      },
+      {
+        id: 73,
+        cat: "副詞",
+        q: "Although the two logistics firms merged last year, their customer service desks still operate _______.",
+        options: ["independent", "independence", "independently", "independents"],
+        ans: 2,
+        point: "自動詞 operate + 文末の [空欄] → 動詞を修飾する副詞",
+        trans: "その2つの物流会社は昨年合併しましたが、カスタマーサービス窓口は現在も独立して運営されています。",
+        exp: "S + V（desks still operate）で文が完結しているため、文末で動詞を修飾する副詞 (C) independently「独立して」を選びます。(A)形容詞、(B)(D)名詞。"
+      },
+      {
+        id: 74,
+        cat: "形容詞",
+        q: "The consulting firm offered several _______ recommendations to streamline our supply chain.",
+        options: ["practice", "practical", "practically", "practitioner"],
+        ans: 1,
+        point: "several + [空欄] + 名詞(recommendations) → 形容詞",
+        trans: "そのコンサルティング会社は、当社のサプライチェーンを効率化するための実践的な提言をいくつか行いました。",
+        exp: "数量詞 several と名詞 recommendations の間に入り、名詞を修飾する形容詞 (B) practical「実践的な・実用的な」が正解。(A)名詞/動詞、(C)副詞、(D)名詞「専門家」。"
+      },
+      {
+        id: 75,
+        cat: "名詞",
+        q: "Any _______ regarding the revised travel reimbursement policy should be directed to Human Resources.",
+        options: ["inquire", "inquiring", "inquiry", "inquired"],
+        ans: 2,
+        point: "限定詞 Any + [空欄] + regarding → 主語となる名詞",
+        trans: "改訂された出張旅費精算規定に関するお問い合わせは、人事部までご連絡ください。",
+        exp: "限定詞 Any の後ろで主語となる名詞 (C) inquiry「問い合わせ」を選びます。(A)動詞、(B)(D)分詞。"
+      },
+      {
+        id: 76,
+        cat: "副詞",
+        q: "The marketing director spoke _______ about the brand's expansion into Southeast Asian markets.",
+        options: ["enthusiasm", "enthusiast", "enthusiastic", "enthusiastically"],
+        ans: 3,
+        point: "自動詞 spoke + [空欄] + 前置詞句 → 動詞を修飾する副詞",
+        trans: "マーケティング部長は、東南アジア市場へのブランド展開について熱意をもって語りました。",
+        exp: "自動詞 spoke を後ろから修飾する副詞 (D) enthusiastically「熱意をもって」が正解。(A)名詞「熱意」、(B)名詞「熱狂者」、(C)形容詞。"
+      },
+      {
+        id: 77,
+        cat: "形容詞",
+        q: "To remain _______ in the global market, the company invests heavily in research and development.",
+        options: ["compete", "competition", "competitive", "competitively"],
+        ans: 2,
+        point: "remain + [空欄]（SVC第2文型）→ 補語の形容詞",
+        trans: "グローバル市場で競争力を維持するため、同社は研究開発に多額の投資を行っています。",
+        exp: "remain の後ろに補語として置かれる形容詞 (C) competitive「競争力のある」を選びます。remain competitive はTOEICの超頻出表現。"
+      },
+      {
+        id: 78,
+        cat: "動詞",
+        q: "The new regional railway line is expected to _______ commute times between the suburbs and downtown.",
+        options: ["short", "shortly", "shortness", "shorten"],
+        ans: 3,
+        point: "be expected to + [空欄] + 目的語(commute times) → 他動詞の原形",
+        trans: "新しい地域鉄道路線は、郊外と都心部の間の通勤時間を短縮すると期待されています。",
+        exp: "to 不定詞の後ろで目的語 commute times をとる動詞の原形が必要です。語尾 -en は「〜にする」を表す動詞語尾で、(D) shorten「短縮する」が正解。"
+      },
+      {
+        id: 79,
+        cat: "名詞",
+        q: "The architect presented a detailed _______ of the renovated office lobby during the board meeting.",
+        options: ["illustrate", "illustrative", "illustration", "illustrated"],
+        ans: 2,
+        point: "冠詞 a + 形容詞(detailed) + [空欄] + of → 名詞",
+        trans: "建築家は取締役会で、改装後のオフィスロビーの詳細なイラスト図を提示しました。",
+        exp: "冠詞 a ＋ 形容詞 detailed と前置詞 of に挟まれた位置には名詞が入ります。(C) illustration「図解・イラスト」が正解。(A)動詞、(B)形容詞、(D)過去形/過去分詞。"
+      },
+      {
+        id: 80,
+        cat: "副詞",
+        q: "Ticket holders are advised to arrive _______ at the auditorium so the keynote speech can start on time.",
+        options: ["prompt", "promptness", "promptly", "prompted"],
+        ans: 2,
+        point: "自動詞 arrive + [空欄] + 前置詞句 → 動詞を修飾する副詞",
+        trans: "基調講演が定刻通りに開始できるよう、チケットをお持ちの方は時間通りに講堂へ到着することが推奨されます。",
+        exp: "自動詞 arrive を修飾する副詞 (C) promptly「時間通りに・迅速に」を選びます。(A)形容詞/動詞、(B)名詞、(D)過去形/過去分詞。"
+      },
+      {
+        id: 81,
+        cat: "形容詞",
+        q: "The revised warranty covers all _______ defects discovered within two years of purchase.",
+        options: ["mechanic", "mechanical", "mechanically", "mechanics"],
+        ans: 1,
+        point: "all + [空欄] + 名詞(defects) → 形容詞（人名詞 mechanic の罠）",
+        trans: "改訂された保証は、購入から2年以内に発見されたすべての機械的欠陥を対象としています。",
+        exp: "名詞 defects を修飾する形容詞 (B) mechanical「機械的な」が正解。(A) mechanic は「整備士」という人名詞なので要注意。(C)副詞、(D)名詞「力学・仕組み」。"
+      },
+      {
+        id: 82,
+        cat: "名詞",
+        q: "Without proper _______ from the legal department, the partnership agreement cannot be finalized.",
+        options: ["approve", "approved", "approval", "approving"],
+        ans: 2,
+        point: "前置詞 Without + 形容詞(proper) + [空欄] → -al で終わる名詞",
+        trans: "法務部からの適切な承認がなければ、提携契約を最終確定することはできません。",
+        exp: "前置詞 Without と形容詞 proper の後ろなので名詞が入ります。(C) approval「承認」は -al 語尾ですが名詞として頻出する定番語です。"
+      },
+      {
+        id: 83,
+        cat: "副詞",
+        q: "Sales of the portable solar charger rose _______ following its feature in a popular tech magazine.",
+        options: ["dramatic", "drama", "dramatically", "dramatize"],
+        ans: 2,
+        point: "自動詞 rose + [空欄] → 動詞を修飾する副詞",
+        trans: "その携帯用ソーラー充電器の売上は、人気のテック系雑誌で紹介された後に劇的に伸びました。",
+        exp: "自動詞 rose の後ろに置いて「どのように伸びたか」を説明する副詞 (C) dramatically「劇的に」を選びます。(A)形容詞、(B)名詞、(D)動詞。"
+      },
+      {
+        id: 84,
+        cat: "形容詞",
+        q: "The hotel's banquet hall is _______ enough to accommodate over four hundred conference attendees.",
+        options: ["space", "spacious", "spaciously", "spaciousness"],
+        ans: 1,
+        point: "be動詞(is) + [空欄] + enough to → 補語の形容詞",
+        trans: "そのホテルの宴会場は、400人以上の会議参加者を収容できるほど十分に広々としています。",
+        exp: "be動詞の補語になり、「形容詞 + enough to do（〜するのに十分…だ）」の形を作る (B) spacious「広々とした」が正解。(A)(D)名詞、(C)副詞。"
+      },
+      {
+        id: 85,
+        cat: "動詞",
+        q: "The compliance officer will _______ the updated safety guidelines to all plant supervisors tomorrow.",
+        options: ["distribution", "distributive", "distribute", "distributed"],
+        ans: 2,
+        point: "助動詞 will + [空欄] + 目的語 → 動詞の原形",
+        trans: "コンプライアンス担当者は明日、更新された安全ガイドラインをすべての工場監督者に配布します。",
+        exp: "助動詞 will の後ろで目的語 the updated safety guidelines をとる動詞の原形 (C) distribute「配布する」を選びます。(A)名詞、(B)形容詞、(D)過去形/過去分詞。"
+      },
+      {
+        id: 86,
+        cat: "名詞",
+        q: "Employee _______ increased noticeably after the company introduced flexible working hours.",
+        options: ["satisfy", "satisfied", "satisfactory", "satisfaction"],
+        ans: 3,
+        point: "Employee + [空欄] + increased → 主語となる複合名詞",
+        trans: "同社がフレックスタイム制を導入した後、従業員満足度は顕著に向上しました。",
+        exp: "動詞 increased の主語になる名詞が必要です。Employee satisfaction（従業員満足度）は定番の複合名詞。(A)動詞、(B)(C)形容詞。"
+      },
+      {
+        id: 87,
+        cat: "副詞",
+        q: "Every invoice submitted to the accounting team is _______ reviewed for accuracy before payment.",
+        options: ["careful", "carefulness", "carefully", "care"],
+        ans: 2,
+        point: "be動詞(is) + [空欄] + 過去分詞(reviewed) → 副詞",
+        trans: "経理チームに提出されたすべての請求書は、支払いの前に正確性を確認するため注意深く審査されます。",
+        exp: "受動態（is + reviewed）の間に挟まって過去分詞を修飾する副詞 (C) carefully「注意深く」を即決します。(A)形容詞、(B)名詞、(D)名詞/動詞。"
+      },
+      {
+        id: 88,
+        cat: "形容詞",
+        q: "Please note that the complimentary shuttle service is _______ only to registered hotel guests.",
+        options: ["access", "accessible", "accessibly", "accessibility"],
+        ans: 1,
+        point: "be動詞(is) + [空欄] + only to ~ → 補語の形容詞（be accessible to）",
+        trans: "無料シャトルサービスは、宿泊登録済みのホテル利用者のみご利用いただけますのでご注意ください。",
+        exp: "be動詞の補語となり、be accessible to 〜（〜が利用できる）の形を作る形容詞 (B) accessible が正解。(A)名詞/動詞、(C)副詞、(D)名詞。"
+      },
+      {
+        id: 89,
+        cat: "名詞",
+        q: "The laboratory requires strict _______ to safety protocols whenever handling hazardous chemicals.",
+        options: ["adhere", "adherent", "adherence", "adhering"],
+        ans: 2,
+        point: "他動詞 requires + 形容詞(strict) + [空欄] + to → 名詞（adherence to）",
+        trans: "その研究所では、危険な化学物質を取り扱う際、常に安全手順の厳格な遵守を求めています。",
+        exp: "他動詞 requires の目的語となり、形容詞 strict に修飾される名詞 (C) adherence「遵守」を選びます。adherence to 〜（〜の遵守）はPart 5頻出表現。"
+      },
+      {
+        id: 90,
+        cat: "形容詞",
+        q: "Finding a _______ replacement for the retiring operations manager took nearly three months.",
+        options: ["suit", "suitably", "suitability", "suitable"],
+        ans: 3,
+        point: "冠詞 a + [空欄] + 名詞(replacement) → 形容詞",
+        trans: "退職する業務部長の適切な後任を見つけるのに、およそ3か月かかりました。",
+        exp: "冠詞 a と名詞 replacement の間に入り、名詞を修飾する形容詞 (D) suitable「適切な」が正解。(A)動詞/名詞、(B)副詞、(C)名詞。"
+      }
+    );
+
+    // === 第4弾（Q091〜Q120） ===
+    QUESTIONS.push(
+      {
+        id: 91,
+        cat: "名詞",
+        q: "The board of directors will announce the _______ of the new chief financial officer at Friday's press conference.",
+        options: ["appoint", "appointment", "appointed", "appointee"],
+        ans: 1,
+        point: "the + [空欄] + of の形 → 名詞（人名詞 appointee の罠に注意）",
+        trans: "取締役会は金曜日の記者会見で、新しい最高財務責任者の任命を発表する予定です。",
+        exp: "the + ____ + of の形なので名詞が入ります。後ろに of the new chief financial officer と続くため、人を表す (D) appointee「任命された人」ではなく、行為・出来事の「任命」を表す (B) appointment が正解です。"
+      },
+      {
+        id: 92,
+        cat: "副詞",
+        q: "All passenger luggage must be _______ labeled with the owner's full name and contact number before boarding.",
+        options: ["clearly", "clear", "clarity", "clearest"],
+        ans: 0,
+        point: "be + [空欄] + 過去分詞(labeled) → 過去分詞を修飾する副詞",
+        trans: "すべての乗客の手荷物は、搭乗前に所有者の氏名と連絡先番号を明確に記載したラベルを貼付しなければなりません。",
+        exp: "受動態（be + 過去分詞）の間に挟まり、過去分詞 labeled を修飾できるのは副詞です。(A) clearly「明確に」を即決します。(B)(D)形容詞、(C)名詞。"
+      },
+      {
+        id: 93,
+        cat: "形容詞",
+        q: "Despite the sudden rise in raw material costs, the company's quarterly profit margin remains _______.",
+        options: ["impress", "impression", "impressive", "impressively"],
+        ans: 2,
+        point: "remain + [空欄]（SVC第2文型）→ 補語の形容詞",
+        trans: "原材料費の急騰にもかかわらず、同社の四半期利益率は目覚ましい水準を維持しています。",
+        exp: "remain は後ろに補語（C）をとる第2文型動詞なので形容詞が入ります。(C) impressive「目覚ましい・印象的な」が正解。(A)動詞、(B)名詞、(D)副詞。"
+      },
+      {
+        id: 94,
+        cat: "動詞",
+        q: "The regional sales team _______ weekly performance metrics to identify emerging trends in customer demand.",
+        options: ["analysis", "analytical", "analytically", "analyzes"],
+        ans: 3,
+        point: "主語(The regional sales team) + [空欄] + 目的語 → 述語動詞（三単現）",
+        trans: "地域営業チームは、顧客需要の新たな傾向を特定するために週次の業績指標を分析しています。",
+        exp: "主語と目的語の間に本動詞が欠けているパターンです。単数主語 The regional sales team に呼応する三単現の動詞 (D) analyzes「分析する」を選びます。(A)名詞、(B)形容詞、(C)副詞。"
+      },
+      {
+        id: 95,
+        cat: "名詞",
+        q: "Ms. Sato's _______ to detail during the final audit prevented several costly reporting errors.",
+        options: ["attentive", "attention", "attentively", "attend"],
+        ans: 1,
+        point: "所有格(Ms. Sato's) + [空欄] + to detail → 主語の核となる名詞",
+        trans: "最終監査における佐藤さんの細部への注意が、いくつかの多額な報告ミスを防ぎました。",
+        exp: "所有格 Ms. Sato's の後ろで主語の核となる名詞が必要です。attention to detail（細部への注意）はビジネス英語の超頻出表現。(A)形容詞、(C)副詞、(D)動詞。"
+      },
+      {
+        id: 96,
+        cat: "副詞",
+        q: "The newly renovated conference hall is _______ larger than the previous venue in downtown Nagoya.",
+        options: ["consider", "considerable", "considerably", "consideration"],
+        ans: 2,
+        point: "[空欄] + 比較級(larger) → 比較級を強める副詞",
+        trans: "新しく改装された会議場は、名古屋中心部にあった以前の会場よりもかなり広くなっています。",
+        exp: "比較級 larger を前から修飾して「かなり」と強めることができるのは副詞の (C) considerably です。(A)動詞、(B)形容詞、(D)名詞。"
+      },
+      {
+        id: 97,
+        cat: "形容詞",
+        q: "Please submit a _______ summary of your travel expenses to the accounting office by 5:00 P.M. tomorrow.",
+        options: ["detailed", "detail", "detailing", "details"],
+        ans: 0,
+        point: "冠詞 a + [空欄] + 名詞(summary) → 過去分詞由来の形容詞",
+        trans: "明日の午後5時までに、出張経費の詳細な概要を経理課へ提出してください。",
+        exp: "冠詞 a と名詞 summary の間に入り「詳細な」を意味する過去分詞由来の形容詞 (A) detailed を選びます。(B)(D)名詞/動詞、(C)現在分詞。"
+      },
+      {
+        id: 98,
+        cat: "名詞",
+        q: "The city council approved the construction plan without any significant _______ from local business owners.",
+        options: ["oppose", "opposed", "opposing", "opposition"],
+        ans: 3,
+        point: "前置詞 without + any significant（形容詞）+ [空欄] → 名詞",
+        trans: "市議会は、地元の事業主からの大きな反対もなくその建設計画を承認しました。",
+        exp: "前置詞 without の目的語となり、形容詞 significant に修飾される名詞 (D) opposition「反対」が正解です。(A)動詞、(B)(C)分詞。"
+      },
+      {
+        id: 99,
+        cat: "副詞",
+        q: "Because the automated system runs _______, night-shift staff only need to monitor the main dashboard.",
+        options: ["smooth", "smoothly", "smoothness", "smoother"],
+        ans: 1,
+        point: "自動詞 runs + [空欄] → 動詞を修飾する副詞",
+        trans: "自動化システムが円滑に稼働しているため、夜勤スタッフはメインダッシュボードを監視するだけで済みます。",
+        exp: "自動詞 runs「稼働する」の後ろで動作の様子を修飾する副詞 (B) smoothly「円滑に」を選びます。(A)(D)形容詞、(C)名詞。"
+      },
+      {
+        id: 100,
+        cat: "形容詞",
+        q: "The updated scheduling software makes it _______ for shift managers to approve vacation requests from their smartphones.",
+        options: ["ease", "easily", "easy", "easiness"],
+        ans: 2,
+        point: "make it + [空欄](C) + for A to do（仮目的語構文）→ 形容詞",
+        trans: "更新されたスケジュール管理ソフトにより、シフト管理者はスマートフォンから休暇申請を簡単に承認できるようになります。",
+        exp: "「make it + 形容詞(C) + for A to do」は超頻出の仮目的語構文（SVOC）。日本語訳に釣られて副詞 (B) easily を選ぶ罠に注意し、補語の形容詞 (C) easy を選びます。"
+      },
+      {
+        id: 101,
+        cat: "動詞",
+        q: "All laboratory personnel should _______ the updated safety manual before operating the new testing equipment.",
+        options: ["consult", "consultation", "consultative", "consultant"],
+        ans: 0,
+        point: "助動詞 should + [空欄] + 目的語 → 動詞の原形",
+        trans: "すべての研究所職員は、新しい試験機器を操作する前に改訂版の安全マニュアルを参照すべきです。",
+        exp: "助動詞 should の後ろには動詞の原形が入ります。(A) consult は他動詞で「〜を参照する・〜に相談する」の意味。(B)名詞「相談」、(C)形容詞、(D)名詞「コンサルタント」。"
+      },
+      {
+        id: 102,
+        cat: "名詞",
+        q: "Each _______ for the senior architect position must submit a portfolio of at least three completed projects.",
+        options: ["apply", "application", "applicable", "applicant"],
+        ans: 3,
+        point: "Each + [空欄] + must submit → 人を表す単数可算名詞",
+        trans: "シニア建築家の職への各応募者は、少なくとも3つの完成プロジェクトのポートフォリオを提出しなければなりません。",
+        exp: "Each の後ろは単数可算名詞。動詞 must submit（提出しなければならない）の主語になるのは「人」なので、書類の (B) application ではなく (D) applicant「応募者」を選びます。"
+      },
+      {
+        id: 103,
+        cat: "副詞",
+        q: "The procurement department will _______ review vendor contracts every twelve months to ensure competitive pricing.",
+        options: ["routine", "routinely", "routines", "routinize"],
+        ans: 1,
+        point: "助動詞 will + [空欄] + 本動詞(review) → 副詞",
+        trans: "調達部門は競争力のある価格設定を維持するため、12か月ごとに定期的に納入業者との契約を見直します。",
+        exp: "助動詞 will と本動詞 review の間に入り、動詞を修飾するのは副詞の (B) routinely「定期的に・日常的に」です。(A)名詞/形容詞、(C)名詞、(D)動詞。"
+      },
+      {
+        id: 104,
+        cat: "形容詞",
+        q: "Investing in energy-efficient lighting proved to be a _______ decision for the manufacturing plant.",
+        options: ["profit", "profitably", "profitable", "profitability"],
+        ans: 2,
+        point: "冠詞 a + [空欄] + 名詞(decision) → 形容詞",
+        trans: "省エネルギー照明への投資は、その製造工場にとって採算の取れる決定であることが判明しました。",
+        exp: "冠詞 a と名詞 decision の間に入り、名詞を修飾する形容詞 (C) profitable「利益になる・採算の取れる」が正解です。(A)(D)名詞、(B)副詞。"
+      },
+      {
+        id: 105,
+        cat: "動詞",
+        q: "To avoid unnecessary delays at customs, please _______ that every commercial invoice includes an accurate item description.",
+        options: ["verify", "verification", "verifiable", "verified"],
+        ans: 0,
+        point: "please + [空欄] + that節 → 命令文の動詞の原形",
+        trans: "税関での不要な遅延を避けるため、すべての商業送り状に正確な品目説明が記載されていることをご確認ください。",
+        exp: "please の後ろは命令文の動詞の原形が入ります。(A) verify「確認する・検証する」が正解。(B)名詞、(C)形容詞、(D)過去形/過去分詞。"
+      },
+      {
+        id: 106,
+        cat: "名詞",
+        q: "The rapid _______ of remote collaboration tools has transformed how multinational teams manage daily workflows.",
+        options: ["adopt", "adopted", "adoptive", "adoption"],
+        ans: 3,
+        point: "The + 形容詞(rapid) + [空欄] + of → 主語となる名詞",
+        trans: "リモート協業ツールの急速な導入は、多国籍チームが日々の業務フローを管理する方法を一変させました。",
+        exp: "冠詞 The ＋ 形容詞 rapid と前置詞 of に挟まれた位置には名詞が入ります。(D) adoption「導入・採用」が正解。(A)動詞、(B)過去形/過去分詞、(C)形容詞。"
+      },
+      {
+        id: 107,
+        cat: "副詞",
+        q: "_______, the warehouse expansion project finished two weeks ahead of schedule and well under budget.",
+        options: ["Remark", "Remarkably", "Remarkable", "Remarks"],
+        ans: 1,
+        point: "文頭の [空欄], S + V → 文全体を修飾する副詞",
+        trans: "驚くべきことに、倉庫拡張プロジェクトは予定より2週間早く、しかも予算を大幅に下回って完了しました。",
+        exp: "文頭でカンマの前に単独で置かれ、文全体を修飾できるのは副詞の (B) Remarkably「驚くべきことに・著しく」です。(A)(D)名詞/動詞、(C)形容詞。"
+      },
+      {
+        id: 108,
+        cat: "形容詞",
+        q: "Customers praised the boutique hotel for its _______ collection of regional artwork displayed throughout the lobby.",
+        options: ["extend", "extension", "extensive", "extensively"],
+        ans: 2,
+        point: "所有格 its + [空欄] + 名詞(collection) → 形容詞",
+        trans: "宿泊客たちは、ロビー全体に展示された地元アート作品の幅広いコレクションについてそのブティックホテルを称賛しました。",
+        exp: "所有格 its と名詞 collection の間に入り、名詞を修飾する形容詞 (C) extensive「幅広い・大規模な」が正解です。(A)動詞、(B)名詞、(D)副詞。"
+      },
+      {
+        id: 109,
+        cat: "名詞",
+        q: "Before signing the lease agreement, the tenant requested formal _______ of the monthly maintenance fees.",
+        options: ["clarification", "clarify", "clear", "clearly"],
+        ans: 0,
+        point: "他動詞 requested + 形容詞(formal) + [空欄] + of → 名詞",
+        trans: "賃貸借契約書に署名する前に、借主は月々の管理費に関する正式な説明を求めました。",
+        exp: "他動詞 requested の目的語として、形容詞 formal の後ろに名詞が必要です。(A) clarification「明確化・説明」が正解。(B)動詞、(C)形容詞、(D)副詞。"
+      },
+      {
+        id: 110,
+        cat: "副詞",
+        q: "The annual charity marathon attracted _______ four thousand participants from across the prefecture.",
+        options: ["approximate", "approximation", "approximating", "approximately"],
+        ans: 3,
+        point: "[空欄] + 数字表現(four thousand) → 数字を修飾する副詞",
+        trans: "毎年恒例のチャリティーマラソンには、県内各地からおよそ4,000人の参加者が集まりました。",
+        exp: "数字 four thousand を前から修飾して「およそ・約」を表せるのは副詞の (D) approximately です。(A)形容詞/動詞、(B)名詞、(C)現在分詞。"
+      },
+      {
+        id: 111,
+        cat: "動詞",
+        q: "We are seeking a logistics coordinator who _______ strong fluency in both English and Japanese.",
+        options: ["possession", "possesses", "possessive", "possessively"],
+        ans: 1,
+        point: "主格の関係代名詞 who + [空欄] → 単数先行詞に呼応する動詞",
+        trans: "当社では、英語と日本語の両方に高い流暢さを持つ物流コーディネーターを募集しています。",
+        exp: "主格の関係代名詞 who の後ろには動詞が必要です。先行詞 a logistics coordinator が単数なので、三単現の -es が付いた (B) possesses「所有している・備えている」が正解です。"
+      },
+      {
+        id: 112,
+        cat: "形容詞",
+        q: "Many first-time visitors find the station's color-coded signage extremely _______ when transferring between subway lines.",
+        options: ["help", "helpfulness", "helpful", "helpfully"],
+        ans: 2,
+        point: "find + O + 副詞(extremely) + [空欄](C)（SVOC第5文型）→ 形容詞",
+        trans: "初めて訪れる多くの人は、地下鉄路線を乗り換える際に、駅の色分けされた案内表示が非常に役立つと感じます。",
+        exp: "「find + O + C（OがCだとわかる）」の第5文型。直前の副詞 extremely に修飾され、目的語 signage の状態を説明する形容詞 (C) helpful「役立つ」を選びます。"
+      },
+      {
+        id: 113,
+        cat: "名詞",
+        q: "Regular _______ of the industrial cooling units is essential to prevent unexpected breakdowns during peak summer months.",
+        options: ["maintenance", "maintain", "maintainable", "maintained"],
+        ans: 0,
+        point: "形容詞(Regular) + [空欄] + of → 主語の核となる不可算名詞",
+        trans: "夏のピーク時の予期せぬ故障を防ぐため、産業用冷却装置の定期的な保守点検が不可欠です。",
+        exp: "形容詞 Regular の後ろで主語の核となる不可算名詞 (A) maintenance「保守・メンテナンス」が正解です。(B)動詞、(C)形容詞、(D)過去形/過去分詞。"
+      },
+      {
+        id: 114,
+        cat: "副詞",
+        q: "The customer support representative responded _______ to the client's inquiry about the missing shipment.",
+        options: ["prompt", "promptness", "prompting", "promptly"],
+        ans: 3,
+        point: "自動詞 responded + [空欄] → 動作の様態を修飾する副詞",
+        trans: "カスタマーサポート担当者は、未着の貨物に関する顧客からの問い合わせに迅速に対応しました。",
+        exp: "自動詞 responded の後ろに置き、「どのように対応したか」を修飾する副詞 (D) promptly「迅速に」を選びます。(A)形容詞/動詞、(B)名詞、(C)現在分詞。"
+      },
+      {
+        id: 115,
+        cat: "形容詞",
+        q: "As consumer awareness grows, transparent supply chains have become increasingly _______ to global retail brands.",
+        options: ["importance", "important", "importantly", "import"],
+        ans: 1,
+        point: "become + 副詞(increasingly) + [空欄](C) → 補語の形容詞",
+        trans: "消費者の意識が高まるにつれ、透明性の高いサプライチェーンは世界の小売ブランドにとってますます重要になっています。",
+        exp: "第2文型動詞 become の補語（C）には形容詞が入ります。直前の副詞 increasingly に修飾される (B) important「重要な」が正解です。(A)名詞、(C)副詞、(D)動詞/名詞。"
+      },
+      {
+        id: 116,
+        cat: "動詞",
+        q: "Although the prototype _______ all durability tests, the engineering team decided to refine the outer casing further.",
+        options: ["pass", "passage", "passed", "passing"],
+        ans: 2,
+        point: "Although + 単数主語(the prototype) + [空欄] + 目的語 → 過去形の動詞",
+        trans: "試作品はすべての耐久性テストに合格しましたが、エンジニアリングチームは外装をさらに改良することを決定しました。",
+        exp: "接続詞 Although 節の述語動詞が必要です。主語 the prototype が単数で、主節の動詞が過去形 decided なので、過去形の (C) passed「合格した」を選びます。"
+      },
+      {
+        id: 117,
+        cat: "名詞",
+        q: "The pharmaceutical company received official _______ from the health ministry to begin clinical trials next spring.",
+        options: ["authorization", "authorize", "authorized", "authoritative"],
+        ans: 0,
+        point: "他動詞 received + 形容詞(official) + [空欄] → 名詞",
+        trans: "その製薬会社は、来春に臨床試験を開始するための正式な認可を保健省から受けました。",
+        exp: "他動詞 received の目的語として、形容詞 official の後ろに名詞が入ります。(A) authorization「認可・承認」が正解。(B)動詞、(C)過去形/過去分詞、(D)形容詞「権威のある」。"
+      },
+      {
+        id: 118,
+        cat: "副詞",
+        q: "Sales of the compact electric vehicle have grown _______ since the new government subsidies took effect in April.",
+        options: ["steady", "steadiness", "steadied", "steadily"],
+        ans: 3,
+        point: "自動詞 have grown + [空欄] → 動詞を修飾する副詞",
+        trans: "4月に新しい政府補助金が施行されて以来、その小型電気自動車の売上は着実に伸びています。",
+        exp: "自動詞 have grown を後ろから修飾する副詞 (D) steadily「着実に」を選びます。(A)形容詞、(B)名詞、(C)過去形/過去分詞。"
+      },
+      {
+        id: 119,
+        cat: "形容詞",
+        q: "The board approved a _______ budget increase to cover the rising costs of international freight.",
+        options: ["substance", "substantial", "substantiate", "substantially"],
+        ans: 1,
+        point: "冠詞 a + [空欄] + 名詞句(budget increase) → 形容詞",
+        trans: "取締役会は、上昇する国際貨物運賃を賄うため、大幅な予算増額を承認しました。",
+        exp: "冠詞 a と名詞句 budget increase の間に入り、名詞を修飾する形容詞 (B) substantial「大幅な・かなりの」が正解です。(A)名詞、(C)動詞、(D)副詞。"
+      },
+      {
+        id: 120,
+        cat: "動詞",
+        q: "The newly appointed director plans to _______ the onboarding process so new hires can contribute more quickly.",
+        options: ["simple", "simplicity", "simplify", "simply"],
+        ans: 2,
+        point: "plans to + [空欄] + 目的語 → 不定詞を作る動詞の原形（-ify語尾）",
+        trans: "新任のディレクターは、新入社員がより早く貢献できるよう研修プロセスを簡素化する計画です。",
+        exp: "plans to の後ろは不定詞を作る動詞の原形が入ります。語尾 -ify は「〜化する」を表す動詞語尾で、(C) simplify「簡素化する」が正解です。(A)形容詞、(B)名詞、(D)副詞。"
+      }
+    );
+
+    // === 第5弾（Q121〜Q150） ===
+    QUESTIONS.push(
+      {
+        id: 121,
+        cat: "副詞",
+        q: "The newly installed assembly line operates much more _______ than the previous model.",
+        options: ["efficient", "efficiency", "efficiently", "efficiencies"],
+        ans: 2,
+        point: "operates + much more [空欄] → 動詞を修飾する副詞の比較級",
+        trans: "新しく設置された組み立てラインは、以前のモデルよりもはるかに効率よく稼働する。",
+        exp: "動詞 operates を修飾する副詞の比較級（more + 副詞）を選びます。(A)形容詞、(B)(D)名詞、(C)副詞。"
+      },
+      {
+        id: 122,
+        cat: "名詞",
+        q: "All employees must obtain written _______ from their supervisor before booking international flights.",
+        options: ["authorize", "authorized", "authorization", "authoritative"],
+        ans: 2,
+        point: "他動詞 obtain + 形容詞(written) + [空欄] → 名詞",
+        trans: "すべての従業員は国際線の航空券を予約する前に、上司から書面による承認を得なければならない。",
+        exp: "形容詞 written の後ろで他動詞 obtain の目的語になる名詞を選びます。(A)動詞、(B)過去形/過去分詞、(C)名詞「承認」、(D)形容詞「権威のある」。"
+      },
+      {
+        id: 123,
+        cat: "形容詞",
+        q: "Ms. Takahashi gave an _______ presentation on sustainable packaging materials at the trade show.",
+        options: ["impress", "impression", "impressive", "impressively"],
+        ans: 2,
+        point: "冠詞 an + [空欄] + 名詞(presentation) → 形容詞",
+        trans: "高橋さんは展示会で持続可能な包装資材について印象的なプレゼンテーションを行った。",
+        exp: "冠詞 an と名詞 presentation の間に入り、名詞を修飾する形容詞を選びます。(A)動詞、(B)名詞、(C)形容詞、(D)副詞。"
+      },
+      {
+        id: 124,
+        cat: "動詞",
+        q: "The regional director will _______ the final budget proposal during Friday's executive meeting.",
+        options: ["evaluation", "evaluate", "evaluative", "evaluator"],
+        ans: 1,
+        point: "助動詞 will + [空欄] + 目的語 → 動詞の原形",
+        trans: "地域ディレクターは金曜日の役員会議で最終予算案を評価する予定だ。",
+        exp: "助動詞 will の直後で目的語 the final budget proposal をとる動詞の原形を選びます。(A)名詞「評価」、(B)動詞「評価する」、(C)形容詞、(D)名詞「評価者」。"
+      },
+      {
+        id: 125,
+        cat: "副詞",
+        q: "Customer complaints declined _______ after the call center extended its operating hours.",
+        options: ["dramatic", "drama", "dramatically", "dramatize"],
+        ans: 2,
+        point: "自動詞 declined + [空欄] → 動詞を修飾する副詞",
+        trans: "コールセンターが営業時間を延長した後、顧客からの苦情は劇的に減少した。",
+        exp: "自動詞 declined の後ろで文が完結しているため、動詞を修飾する副詞を選びます。(A)形容詞、(B)名詞、(C)副詞、(D)動詞。"
+      },
+      {
+        id: 126,
+        cat: "名詞",
+        q: "The software update aims to improve system _______ without slowing down older devices.",
+        options: ["reliable", "reliably", "reliability", "rely"],
+        ans: 2,
+        point: "他動詞 improve + system + [空欄] → 複合名詞（名詞）",
+        trans: "そのソフトウェア更新は、古い端末の動作を遅くすることなくシステムの信頼性を向上させることを目指している。",
+        exp: "他動詞 improve の目的語として system と複合名詞（システムの信頼性）を作る名詞を選びます。(A)形容詞、(B)副詞、(C)名詞、(D)動詞。"
+      },
+      {
+        id: 127,
+        cat: "形容詞",
+        q: "Investors remain _______ about the company's expansion into Southeast Asian markets.",
+        options: ["optimism", "optimist", "optimistic", "optimistically"],
+        ans: 2,
+        point: "remain + [空欄]（SVC第2文型）→ 補語の形容詞",
+        trans: "投資家たちは、同社の東南アジア市場への進出について楽観的な見方を保っている。",
+        exp: "第2文型をとる動詞 remain の補語（C）になる形容詞を選びます。(A)名詞「楽観主義」、(B)名詞「楽観主義者」、(C)形容詞、(D)副詞。"
+      },
+      {
+        id: 128,
+        cat: "副詞",
+        q: "The conference room is _______ equipped with high-definition video conferencing tools.",
+        options: ["full", "fullness", "fully", "fulfill"],
+        ans: 2,
+        point: "be動詞(is) + [空欄] + 過去分詞(equipped) → 副詞",
+        trans: "その会議室には高精細なビデオ会議ツールが完備されている。",
+        exp: "be + ___ + 過去分詞 (equipped) の形。過去分詞を修飾する副詞を選びます。(A)形容詞、(B)名詞、(C)副詞、(D)動詞。"
+      },
+      {
+        id: 129,
+        cat: "名詞",
+        q: "Due to the sudden _______ of raw materials, production at the Nagoya plant was delayed.",
+        options: ["short", "shorten", "shortly", "shortage"],
+        ans: 3,
+        point: "the + 形容詞(sudden) + [空欄] + of → 名詞（shortage of）",
+        trans: "原材料の突然の不足により、名古屋工場での生産が遅れた。",
+        exp: "the + 形容詞 (sudden) + ___ + of の形。空欄には名詞が入ります（shortage of 〜 で「〜の不足」）。(A)形容詞、(B)動詞、(C)副詞、(D)名詞。"
+      },
+      {
+        id: 130,
+        cat: "形容詞",
+        q: "Please ensure that all _______ documents are attached before submitting your reimbursement claim.",
+        options: ["necessity", "necessary", "necessarily", "necessitate"],
+        ans: 1,
+        point: "all + [空欄] + 名詞(documents) → 形容詞",
+        trans: "経費精算申請を提出する前に、必要な書類がすべて添付されていることを確認してください。",
+        exp: "all と名詞 documents の間に置かれ、名詞を修飾する形容詞を選びます。(A)名詞、(B)形容詞、(C)副詞、(D)動詞。"
+      },
+      {
+        id: 131,
+        cat: "副詞",
+        q: "The catering staff arrived _______ early to set up the banquet hall before guests appeared.",
+        options: ["exception", "exceptional", "exceptionally", "except"],
+        ans: 2,
+        point: "[空欄] + 副詞(early) → 副詞を修飾して強める副詞",
+        trans: "ケータリングスタッフは、招待客が到着する前に宴会場を設営するため異例の早さで到着した。",
+        exp: "後ろの副詞 early を修飾して強めるため、副詞を選びます。(A)名詞、(B)形容詞、(C)副詞、(D)前置詞/動詞。"
+      },
+      {
+        id: 132,
+        cat: "動詞",
+        q: "To _______ energy costs, the facility manager replaced all fluorescent bulbs with LED lighting.",
+        options: ["minimum", "minimal", "minimally", "minimize"],
+        ans: 3,
+        point: "To + [空欄] + 目的語(energy costs) → 不定詞の動詞の原形",
+        trans: "エネルギーコストを最小限に抑えるため、施設管理者はすべての蛍光灯をLED照明に交換した。",
+        exp: "目的を表す To不定詞（To + 動詞の原形）の位置。直後に目的語 energy costs があるため他動詞の原形を選びます。(A)名詞/形容詞、(B)形容詞、(C)副詞、(D)動詞。"
+      },
+      {
+        id: 133,
+        cat: "名詞",
+        q: "The legal department reviewed the contract carefully to avoid any _______ regarding payment terms.",
+        options: ["confuse", "confused", "confusing", "confusion"],
+        ans: 3,
+        point: "avoid + any + [空欄] → 目的語になる名詞",
+        trans: "法務部は支払条件に関するいかなる混乱も避けるため、契約書を慎重に確認した。",
+        exp: "any の後ろで動詞 avoid の目的語になる名詞を選びます。(A)動詞、(B)(C)形容詞/分詞、(D)名詞「混乱」。"
+      },
+      {
+        id: 134,
+        cat: "形容詞",
+        q: "The updated user manual makes the installation process significantly more _______ for beginners.",
+        options: ["access", "accessible", "accessibility", "accessibly"],
+        ans: 1,
+        point: "make + O + more [空欄]（SVOC第5文型）→ 補語の形容詞",
+        trans: "改訂されたユーザーマニュアルにより、初心者にとって導入手順がはるかに分かりやすくなっている。",
+        exp: "make + O + C の第5文型。more の後ろで補語（C）になる形容詞を選びます。(A)名詞/動詞、(B)形容詞、(C)名詞、(D)副詞。"
+      },
+      {
+        id: 135,
+        cat: "副詞",
+        q: "The shipment was delivered _______ on schedule despite heavy snowfall in the northern region.",
+        options: ["exact", "exactness", "exactly", "exacting"],
+        ans: 2,
+        point: "[空欄] + 前置詞句(on schedule) → 前置詞句を強調する副詞",
+        trans: "北部地域の大雪にもかかわらず、その荷物はぴったり予定通りに配達された。",
+        exp: "前置詞句 on schedule（予定通りに）を直前から修飾・強調する副詞を選びます。(A)形容詞、(B)名詞、(C)副詞、(D)形容詞「厳しい」。"
+      },
+      {
+        id: 136,
+        cat: "名詞",
+        q: "Ms. Chen was commended for her unwavering _______ to improving product quality.",
+        options: ["dedicate", "dedicated", "dedication", "dedicating"],
+        ans: 2,
+        point: "her + 形容詞(unwavering) + [空欄] + to -ing → 名詞",
+        trans: "チェンさんは製品品質の向上に対する揺るぎない献身を称賛された。",
+        exp: "所有格 her ＋ 形容詞 unwavering の後ろで前置詞 for の目的語になる名詞を選びます（dedication to 〜ing）。(A)動詞、(B)形容詞/過去分詞、(C)名詞、(D)現在分詞。"
+      },
+      {
+        id: 137,
+        cat: "形容詞",
+        q: "A _______ inspection of the braking system is required every six months under local regulations.",
+        options: ["comprehend", "comprehension", "comprehensive", "comprehensively"],
+        ans: 2,
+        point: "冠詞 A + [空欄] + 名詞(inspection) → 形容詞",
+        trans: "地域の規制により、ブレーキシステムの包括的な点検が6か月ごとに義務付けられている。",
+        exp: "冠詞 A と名詞 inspection の間に入り、名詞を修飾する形容詞を選びます。(A)動詞、(B)名詞、(C)形容詞、(D)副詞。"
+      },
+      {
+        id: 138,
+        cat: "動詞",
+        q: "The new logistics center will _______ distribution across three neighboring prefectures.",
+        options: ["streamline", "streamlining", "streamlined", "streamliner"],
+        ans: 0,
+        point: "助動詞 will + [空欄] + 目的語(distribution) → 動詞の原形",
+        trans: "新しい物流センターは近隣3県にわたる配送を効率化する予定だ。",
+        exp: "助動詞 will の直後で目的語 distribution をとる動詞の原形を選びます。(A)動詞「効率化する」、(B)現在分詞、(C)過去形/過去分詞、(D)名詞。"
+      },
+      {
+        id: 139,
+        cat: "副詞",
+        q: "All confidential files must be stored _______ in the locked cabinet at the end of the workday.",
+        options: ["secure", "security", "securely", "securing"],
+        ans: 2,
+        point: "must be stored + [空欄] → 動詞を修飾する副詞",
+        trans: "すべての機密ファイルは終業時に施錠されたキャビネットへ安全に保管されなければならない。",
+        exp: "受動態の動詞 be stored の後ろで、保管の仕方を修飾する副詞を選びます。(A)形容詞/動詞、(B)名詞、(C)副詞、(D)現在分詞。"
+      },
+      {
+        id: 140,
+        cat: "名詞",
+        q: "The company announced the _______ of a new research laboratory near the central train station.",
+        options: ["establish", "established", "establishing", "establishment"],
+        ans: 3,
+        point: "the + [空欄] + of → 名詞",
+        trans: "同社は中央駅近くに新しい研究所を設立することを発表した。",
+        exp: "定冠詞 the と前置詞 of に挟まれた位置には名詞が入ります（the + 名詞 + of）。(A)動詞、(B)(C)分詞、(D)名詞「設立」。"
+      },
+      {
+        id: 141,
+        cat: "形容詞",
+        q: "Passengers found the revised boarding procedure remarkably _______ compared to the old system.",
+        options: ["convenience", "convenient", "conveniently", "inconvenience"],
+        ans: 1,
+        point: "find + O + 副詞(remarkably) + [空欄]（SVOC第5文型）→ 形容詞",
+        trans: "乗客たちは、改訂された搭乗手続きが旧方式に比べて驚くほど便利だと感じた。",
+        exp: "find + O + C の第5文型。副詞 remarkably に修飾され補語（C）になる形容詞を選びます。(A)(D)名詞、(B)形容詞、(C)副詞。"
+      },
+      {
+        id: 142,
+        cat: "副詞",
+        q: "The board of directors _______ approved the merger after reviewing the independent audit.",
+        options: ["unanimous", "unanimity", "unanimously", "unanimousness"],
+        ans: 2,
+        point: "主語(S) + [空欄] + 本動詞(approved) → 副詞",
+        trans: "取締役会は独立監査を確認した後、満場一致で合併を承認した。",
+        exp: "主語 The board of directors と本動詞 approved の間に入り、動詞を修飾する副詞を選びます。(A)形容詞、(B)(D)名詞、(C)副詞「満場一致で」。"
+      },
+      {
+        id: 143,
+        cat: "名詞",
+        q: "Strong _______ between the design and manufacturing teams prevented costly production errors.",
+        options: ["collaborate", "collaborative", "collaboratively", "collaboration"],
+        ans: 3,
+        point: "形容詞(Strong) + [空欄] + between → 主語の核となる名詞",
+        trans: "設計チームと製造チームの強い連携により、高額な生産ミスを防ぐことができた。",
+        exp: "形容詞 Strong の後ろで文の主語（S）の核となる名詞を選びます。(A)動詞、(B)形容詞、(C)副詞、(D)名詞「連携・協力」。"
+      },
+      {
+        id: 144,
+        cat: "形容詞",
+        q: "The consulting firm provides _______ advice tailored to small and midsize businesses.",
+        options: ["strategy", "strategist", "strategic", "strategically"],
+        ans: 2,
+        point: "[空欄] + 不可算名詞(advice) → 名詞を修飾する形容詞",
+        trans: "そのコンサルティング会社は、中小企業向けに調整された戦略的な助言を提供している。",
+        exp: "不可算名詞 advice の直前に置かれ、名詞を修飾する形容詞を選びます。(A)名詞「戦略」、(B)名詞「戦略家」、(C)形容詞、(D)副詞。"
+      },
+      {
+        id: 145,
+        cat: "動詞",
+        q: "Several external auditors will _______ our financial statements before the annual shareholders' meeting.",
+        options: ["verification", "verifiable", "verify", "verifiably"],
+        ans: 2,
+        point: "助動詞 will + [空欄] + 目的語 → 動詞の原形",
+        trans: "年次株主総会前に、複数の外部監査人が当社の財務諸表を検証する。",
+        exp: "助動詞 will の後ろで目的語 our financial statements をとる動詞の原形を選びます。(A)名詞、(B)形容詞、(C)動詞「検証する」、(D)副詞。"
+      },
+      {
+        id: 146,
+        cat: "副詞",
+        q: "Although the prototype looked promising, it performed _______ during the endurance test.",
+        options: ["poor", "poorly", "poverty", "poorness"],
+        ans: 1,
+        point: "自動詞 performed + [空欄] → 動詞を修飾する副詞",
+        trans: "試作品は有望に見えたが、耐久試験では思わしくない結果だった。",
+        exp: "自動詞 performed（機能した・結果を出した）を修飾する副詞を選びます。(A)形容詞、(B)副詞、(C)(D)名詞。"
+      },
+      {
+        id: 147,
+        cat: "名詞",
+        q: "Employees seeking _______ for travel expenses must attach original receipts to the form.",
+        options: ["reimburse", "reimbursed", "reimbursable", "reimbursement"],
+        ans: 3,
+        point: "現在分詞 seeking + [空欄] → 目的語になる名詞",
+        trans: "出張費の払い戻しを求める従業員は、申請書に領収書の原本を添付しなければならない。",
+        exp: "現在分詞 seeking（〜を求めている）の目的語になる名詞を選びます。(A)動詞、(B)過去形/過去分詞、(C)形容詞、(D)名詞「払い戻し」。"
+      },
+      {
+        id: 148,
+        cat: "形容詞",
+        q: "The hotel offers _______ shuttle service to and from the airport every thirty minutes.",
+        options: ["compliment", "complimentary", "complimented", "complimenting"],
+        ans: 1,
+        point: "[空欄] + 名詞句(shuttle service) → 形容詞（TOEIC超頻出）",
+        trans: "そのホテルは空港との間を30分おきに往復する無料シャトルサービスを提供している。",
+        exp: "名詞句 shuttle service を修飾する形容詞を選びます。complimentary はTOEIC超頻出で「無料の」という意味。(A)名詞/動詞「賛辞（を贈る）」、(C)(D)分詞。"
+      },
+      {
+        id: 149,
+        cat: "副詞",
+        q: "The construction schedule was _______ delayed by unexpected permit requirements.",
+        options: ["consider", "considerable", "considerably", "consideration"],
+        ans: 2,
+        point: "was + [空欄] + 過去分詞(delayed) → 副詞",
+        trans: "予期せぬ許認可要件により、工事スケジュールはかなり遅れた。",
+        exp: "was + ___ + delayed（受動態）の間に入り、過去分詞 delayed を修飾する副詞を選びます。(A)動詞、(B)形容詞、(C)副詞「かなり」、(D)名詞。"
+      },
+      {
+        id: 150,
+        cat: "名詞",
+        q: "The HR department is reviewing each applicant's _______ for the senior analyst position.",
+        options: ["eligible", "eligibility", "eligibly", "ineligible"],
+        ans: 1,
+        point: "所有格(each applicant's) + [空欄] → 目的語になる名詞",
+        trans: "人事部はシニアアナリスト職に対する各応募者の適格性を審査している。",
+        exp: "所有格 each applicant's の後ろで動詞 reviewing の目的語になる名詞を選びます。(A)形容詞、(B)名詞「適格性・資格」、(C)副詞、(D)形容詞「不適格な」。"
+      }
+    );
+
+    // === 第6弾（Q151〜Q180） ===
+    QUESTIONS.push(
+      {
+        id: 151,
+        cat: "名詞",
+        q: "The facility manager scheduled the _______ of the outdated air-conditioning units for this weekend.",
+        options: ["remove", "removable", "removal", "removed"],
+        ans: 2,
+        point: "the + [空欄] + of → -al で終わる名詞の罠",
+        trans: "施設管理者は、老朽化した空調設備の撤去を今週末に予定した。",
+        exp: "定冠詞 the と前置詞 of に挟まれているため名詞が入ります。-al は形容詞に多い語尾ですが、(C) removal「撤去・除去」はTOEIC頻出の名詞です。(A)動詞、(B)形容詞、(D)過去形/過去分詞。"
+      },
+      {
+        id: 152,
+        cat: "形容詞",
+        q: "Replacing the entire server network at once would be a _______ undertaking for a midsize firm.",
+        options: ["cost", "costly", "costing", "costs"],
+        ans: 1,
+        point: "冠詞 a + [空欄] + 名詞(undertaking) → -ly で終わる形容詞の罠",
+        trans: "サーバーネットワーク全体を一度に入れ替えることは、中堅企業にとって高額な事業になるだろう。",
+        exp: "冠詞 a と名詞 undertaking（事業・企て）の間には形容詞が入ります。(B) costly「高額な・費用のかかる」は -ly で終わる代表的な形容詞です。(A)(D)名詞/動詞、(C)現在分詞。"
+      },
+      {
+        id: 153,
+        cat: "副詞",
+        q: "All warehouse staff must _______ follow the updated forklift safety guidelines at all times.",
+        options: ["strict", "strictness", "strictly", "stricter"],
+        ans: 2,
+        point: "助動詞 must + [空欄] + 動詞原形(follow) → 副詞",
+        trans: "すべての倉庫スタッフは、改訂されたフォークリフト安全ガイドラインを常に厳格に守らなければならない。",
+        exp: "助動詞 must と本動詞 follow の間に入り、動詞を修飾できるのは副詞の (C) strictly「厳格に」です。(A)(D)形容詞、(B)名詞。"
+      },
+      {
+        id: 154,
+        cat: "動詞",
+        q: "The new cloud-based platform will _______ remote teams to share large design files securely.",
+        options: ["ability", "able", "enable", "ably"],
+        ans: 2,
+        point: "助動詞 will + [空欄] + O + to do → 動詞の原形",
+        trans: "新しいクラウドベースのプラットフォームにより、リモートチームは大容量の設計ファイルを安全に共有できるようになる。",
+        exp: "助動詞 will の後ろは動詞の原形が入ります。「enable + O + to do（Oが〜できるようにする）」の形を作る (C) enable が正解。(A)名詞、(B)形容詞、(D)副詞。"
+      },
+      {
+        id: 155,
+        cat: "名詞",
+        q: "The sustainability _______ launched by the beverage maker aims to eliminate single-use plastics by 2028.",
+        options: ["initiate", "initiative", "initial", "initially"],
+        ans: 1,
+        point: "The sustainability + [空欄] + launched → -ive で終わる名詞の罠",
+        trans: "その飲料メーカーが立ち上げた持続可能性への取り組みは、2028年までに使い捨てプラスチックを廃止することを目指している。",
+        exp: "定冠詞 The と名詞 sustainability の後ろで主語の核となる名詞が必要です。-ive 語尾でも (B) initiative「取り組み・構想」は頻出の名詞。(A)動詞、(C)形容詞、(D)副詞。"
+      },
+      {
+        id: 156,
+        cat: "形容詞",
+        q: "Most executives consider the proposed tax reform _______ to long-term domestic investment.",
+        options: ["favor", "favorable", "favorably", "favorite"],
+        ans: 1,
+        point: "consider + O + [空欄]（SVOC第5文型）→ 補語の形容詞",
+        trans: "ほとんどの経営幹部は、提案された税制改革が長期的な国内投資にとって有利だと考えている。",
+        exp: "「consider + O + C（OをCだとみなす）」の第5文型。目的語の状態を説明する補語の形容詞 (B) favorable「有利な・好意的な」を選びます。(A)名詞/動詞、(C)副詞、(D)形容詞「お気に入りの」。"
+      },
+      {
+        id: 157,
+        cat: "副詞",
+        q: "The newly hired graphic designer is _______ skilled in creating interactive product catalogs.",
+        options: ["high", "height", "highly", "heighten"],
+        ans: 2,
+        point: "be動詞(is) + [空欄] + 形容詞(skilled) → 形容詞を修飾する副詞",
+        trans: "新しく採用されたグラフィックデザイナーは、インタラクティブな製品カタログの作成に非常に長けている。",
+        exp: "直後に形容詞 skilled があるため、形容詞を修飾して「非常に・高度に」を表す副詞 (C) highly を選びます。(A)形容詞、(B)名詞、(D)動詞。"
+      },
+      {
+        id: 158,
+        cat: "動詞",
+        q: "Every quarterly financial statement _______ a detailed breakdown of regional operating expenses.",
+        options: ["inclusion", "inclusive", "includes", "inclusively"],
+        ans: 2,
+        point: "単数主語(Every quarterly financial statement) + [空欄] + 目的語 → 三単現の動詞",
+        trans: "すべての四半期財務諸表には、地域別の営業費用の詳細な内訳が含まれている。",
+        exp: "文中に述語動詞が欠けている構造です。Every + 単数名詞 は単数扱いになるため、三単現の -s が付いた動詞 (C) includes「含む」を選びます。(A)名詞、(B)形容詞、(D)副詞。"
+      },
+      {
+        id: 159,
+        cat: "名詞",
+        q: "Because the primary supplier experienced a factory fire, we must find a viable _______ immediately.",
+        options: ["alternate", "alternatively", "alternative", "alternation"],
+        ans: 2,
+        point: "冠詞 a + 形容詞(viable) + [空欄] → -ive で終わる名詞",
+        trans: "主要サプライヤーで工場火災が発生したため、当社は直ちに実行可能な代替案を見つけなければならない。",
+        exp: "冠詞 a ＋ 形容詞 viable の後ろで目的語となる名詞が必要です。(C) alternative は形容詞だけでなく「代替案・代替手段」という可算名詞として超頻出です。(A)動詞/形容詞、(B)副詞、(D)名詞「交互・交代」。"
+      },
+      {
+        id: 160,
+        cat: "形容詞",
+        q: "The redesigned checkout page is much more _______ for first-time online shoppers.",
+        options: ["friend", "friendly", "friendliness", "befriend"],
+        ans: 1,
+        point: "be動詞(is) + much more + [空欄] → -ly で終わる形容詞の罠",
+        trans: "刷新された決済ページは、初めてオンラインで買い物をする人にとってずっと使いやすい。",
+        exp: "be動詞の補語となる形容詞の比較級（more + 形容詞）を作ります。(B) friendly「親しみやすい・使いやすい」は -ly で終わる形容詞。(A)(C)名詞、(D)動詞。"
+      },
+      {
+        id: 161,
+        cat: "副詞",
+        q: "The regional sales figures exceeded our initial forecast _______ in the fourth quarter.",
+        options: ["notice", "noticeable", "noticeably", "noticed"],
+        ans: 2,
+        point: "S + V + O + [空欄] → 動詞を修飾する副詞",
+        trans: "第4四半期において、地域別の売上高は当社の当初予測を顕著に上回った。",
+        exp: "exceeded our initial forecast でS+V+Oが完成しているため、動詞を修飾する副詞 (C) noticeably「顕著に・目立って」を選びます。(A)名詞/動詞、(B)形容詞、(D)過去形/過去分詞。"
+      },
+      {
+        id: 162,
+        cat: "動詞",
+        q: "Before launching the advertising campaign, the agency _______ several focus groups in Tokyo and Osaka.",
+        options: ["conduct", "conducted", "conductor", "conduction"],
+        ans: 1,
+        point: "主語(the agency) + [空欄] + 目的語 → 過去形の動詞",
+        trans: "広告キャンペーンを開始する前に、その代理店は東京と大阪で複数のフォーカスグループ調査を実施した。",
+        exp: "主語 the agency が単数であるため、原形の (A) conduct は文法的に不可。過去形の動詞 (B) conducted「実施した」が正解です。(C)(D)名詞。"
+      },
+      {
+        id: 163,
+        cat: "名詞",
+        q: "Please notify the reception desk upon your _______ so that a security escort can greet you.",
+        options: ["arrive", "arrived", "arrival", "arriving"],
+        ans: 2,
+        point: "前置詞 upon + 所有格(your) + [空欄] → -al で終わる名詞",
+        trans: "警備の案内担当がお迎えに上がれるよう、ご到着時に受付デスクへお知らせください。",
+        exp: "前置詞 upon と所有格 your の後ろには名詞が入ります。(C) arrival「到着」は -al 語尾の名詞。upon one's arrival（到着次第）はPart 5の定番表現。"
+      },
+      {
+        id: 164,
+        cat: "形容詞",
+        q: "The prolonged labor strike left several cargo vessels _______ at the port for nearly a week.",
+        options: ["strand", "stranded", "stranding", "strands"],
+        ans: 1,
+        point: "leave + O + [空欄]（SVOC第5文型）→ 受動状態の過去分詞形容詞",
+        trans: "長引いた労働ストライキにより、複数の貨物船がおよそ1週間にわたり港で足止めされたままになった。",
+        exp: "「leave + O + C（OをCの状態のままにする）」の第5文型。貨物船は「足止めされた」側なので、過去分詞形容詞 (B) stranded が正解です。"
+      },
+      {
+        id: 165,
+        cat: "副詞",
+        q: "The updated privacy policy applies _______ to all domestic and international subsidiaries.",
+        options: ["equal", "equality", "equally", "equalize"],
+        ans: 2,
+        point: "自動詞 applies + [空欄] + to ~ → 動詞を修飾する副詞",
+        trans: "改訂されたプライバシーポリシーは、国内外のすべての子会社に等しく適用される。",
+        exp: "自動詞 applies（適用される）を修飾する副詞 (C) equally「等しく・同様に」を選びます。(A)形容詞、(B)名詞、(D)動詞。"
+      },
+      {
+        id: 166,
+        cat: "動詞",
+        q: "The logistics department plans to _______ its delivery fleet with electric vans over the next three years.",
+        options: ["modern", "modernity", "modernize", "modernly"],
+        ans: 2,
+        point: "plans to + [空欄] + 目的語 → -ize 動詞の原形",
+        trans: "物流部門は今後3年間で、配送車両を電気バンへと近代化する計画だ。",
+        exp: "to 不定詞の後ろで目的語 its delivery fleet をとる動詞の原形が必要です。語尾 -ize は動詞を作る定番の接尾辞で、(C) modernize「近代化する」が正解。"
+      },
+      {
+        id: 167,
+        cat: "名詞",
+        q: "Our primary _______ for the upcoming fiscal year is to reduce manufacturing waste by twenty percent.",
+        options: ["object", "objective", "objectively", "objection"],
+        ans: 1,
+        point: "所有格(Our) + 形容詞(primary) + [空欄] → -ive で終わる名詞",
+        trans: "来会計年度における当社の最優先目標は、製造廃棄物を20パーセント削減することだ。",
+        exp: "形容詞 primary に修飾される主語の核となる名詞を選びます。(B) objective は「目標・目的」という頻出名詞。(A)名詞「物体・対象」/動詞「反対する」、(C)副詞、(D)名詞「異議」。"
+      },
+      {
+        id: 168,
+        cat: "形容詞",
+        q: "To keep the auditorium _______ during summer seminars, technicians upgraded the ventilation system.",
+        options: ["comfort", "comfortable", "comfortably", "comforting"],
+        ans: 1,
+        point: "keep + O + [空欄]（SVOC第5文型）→ 補語の形容詞",
+        trans: "夏のセミナー中も講堂を快適に保つため、技術者たちは換気システムを刷新した。",
+        exp: "「keep + O + C（OをCに保つ）」の第5文型。目的語 the auditorium の状態を表す補語の形容詞 (B) comfortable「快適な」が正解。(C)副詞の罠に注意。"
+      },
+      {
+        id: 169,
+        cat: "副詞",
+        q: "The defective batch of circuit boards was _______ recalled before reaching retail distributors.",
+        options: ["immediate", "immediacy", "immediately", "mediates"],
+        ans: 2,
+        point: "was + [空欄] + 過去分詞(recalled) → 過去分詞を修飾する副詞",
+        trans: "不良品の回路基板ロットは、小売販売業者に届く前に直ちに回収された。",
+        exp: "受動態（was + recalled）の間に挟まり、過去分詞を修飾する副詞 (C) immediately「直ちに」を即決します。(A)形容詞、(B)名詞、(D)動詞。"
+      },
+      {
+        id: 170,
+        cat: "動詞",
+        q: "All full-time employees _______ an annual wellness stipend that can be used for gym memberships.",
+        options: ["receipt", "receive", "receptive", "receiver"],
+        ans: 1,
+        point: "複数主語(All full-time employees) + [空欄] + 目的語 → 本動詞",
+        trans: "すべての正社員は、ジムの会員費に充てられる年次健康手当を受け取る。",
+        exp: "複数主語 All full-time employees の述語動詞が必要です。(B) receive「受け取る」が正解。(A)名詞「領収書」、(C)形容詞「受容的な」、(D)名詞「受取人」。"
+      },
+      {
+        id: 171,
+        cat: "名詞",
+        q: "Subscribers will receive an automated reminder two weeks prior to their membership _______ date.",
+        options: ["renew", "renewed", "renewable", "renewal"],
+        ans: 3,
+        point: "membership + [空欄] + date → 複合名詞（-al 名詞）",
+        trans: "購読者には、会員更新日の2週間前に自動リマインダーが届く。",
+        exp: "membership renewal date（会員更新日）という複合名詞を作るため、-al で終わる名詞 (D) renewal「更新」を選びます。(A)動詞、(B)過去形/過去分詞、(C)形容詞「再生可能な」。"
+      },
+      {
+        id: 172,
+        cat: "形容詞",
+        q: "The accounting team discovered several _______ discrepancies in the third-quarter expense ledger.",
+        options: ["minor", "minority", "minimally", "minimize"],
+        ans: 0,
+        point: "several + [空欄] + 名詞(discrepancies) → 形容詞",
+        trans: "経理チームは、第3四半期の経費元帳にいくつかの軽微な不一致を発見した。",
+        exp: "数量詞 several と複数名詞 discrepancies の間に入り、名詞を修飾する形容詞 (A) minor「軽微な・小さな」が正解。(B)名詞「少数派」、(C)副詞、(D)動詞。"
+      },
+      {
+        id: 173,
+        cat: "副詞",
+        q: "_______, the city's newly opened science museum has attracted twice as many visitors as expected.",
+        options: ["Surprise", "Surprising", "Surprisingly", "Surprised"],
+        ans: 2,
+        point: "文頭の [空欄], S + V → 文全体を修飾する副詞",
+        trans: "驚くべきことに、市に新しくオープンした科学博物館は予想の2倍の来館者を集めている。",
+        exp: "文頭でカンマの前に置かれ、文全体の内容を修飾できるのは副詞の (C) Surprisingly「驚くべきことに」です。(A)名詞/動詞、(B)(D)形容詞/分詞。"
+      },
+      {
+        id: 174,
+        cat: "動詞",
+        q: "Please _______ any technical glitches you encounter during the beta test using the feedback portal.",
+        options: ["document", "documentation", "documentary", "documented"],
+        ans: 0,
+        point: "Please + [空欄] + 目的語 → 命令文の動詞の原形",
+        trans: "ベータテスト中に遭遇した技術的な不具合は、フィードバックポータルを使って記録してください。",
+        exp: "Please に続く命令文なので動詞の原形が入ります。(A) document は名詞「書類」だけでなく、他動詞「〜を記録する」としてTOEICで頻出です。(B)(C)名詞、(D)過去形/過去分詞。"
+      },
+      {
+        id: 175,
+        cat: "名詞",
+        q: "The keynote speaker emphasized the importance of clear _______ during periods of organizational change.",
+        options: ["communicate", "communicative", "communication", "communicator"],
+        ans: 2,
+        point: "of + 形容詞(clear) + [空欄] → 抽象名詞 vs 人名詞",
+        trans: "基調講演者は、組織変革の時期における明確なコミュニケーションの重要性を強調した。",
+        exp: "前置詞 of ＋ 形容詞 clear の後ろには名詞が入ります。文脈上「伝達者（人）」ではなく抽象名詞の (C) communication「意思疎通・コミュニケーション」が正解です。"
+      },
+      {
+        id: 176,
+        cat: "形容詞",
+        q: "Because the bridge is undergoing structural repairs, motorists should expect _______ traffic delays.",
+        options: ["signify", "significance", "significant", "significantly"],
+        ans: 2,
+        point: "他動詞 expect + [空欄] + 名詞句(traffic delays) → 形容詞",
+        trans: "その橋は構造補修工事中のため、ドライバーは大幅な交通渋滞を想定すべきだ。",
+        exp: "名詞句 traffic delays を前から修飾する形容詞 (C) significant「大幅な・重大な」を選びます。(A)動詞、(B)名詞、(D)副詞。"
+      },
+      {
+        id: 177,
+        cat: "副詞",
+        q: "The pharmaceutical researcher explained the clinical trial findings _______ so non-specialists could follow.",
+        options: ["concise", "conciseness", "concisely", "conciser"],
+        ans: 2,
+        point: "S + V + O + [空欄] → 動詞を修飾する副詞",
+        trans: "その製薬研究者は、非専門家でも理解できるよう臨床試験の結果を簡潔に説明した。",
+        exp: "explained the clinical trial findings で文の主要素が揃っているため、動詞を修飾する副詞 (C) concisely「簡潔に」が正解です。(A)(D)形容詞、(B)名詞。"
+      },
+      {
+        id: 178,
+        cat: "副詞",
+        q: "Due to strong overseas demand, the factory is currently running at _______ full capacity.",
+        options: ["near", "nearly", "nearness", "nearing"],
+        ans: 1,
+        point: "[空欄] + 形容詞(full) + 名詞 → 「ほぼ」を表す副詞",
+        trans: "旺盛な海外需要のため、その工場は現在ほぼフル稼働で運転している。",
+        exp: "後ろの full capacity を修飾して「ほぼ〜」を表す副詞 (B) nearly が正解です。(A) near は形容詞/前置詞「近い・〜の近くに」、(C)名詞、(D)現在分詞。"
+      },
+      {
+        id: 179,
+        cat: "名詞",
+        q: "The hotel's concierge desk offers personalized travel _______ to guests exploring the historic district.",
+        options: ["assist", "assistant", "assistance", "assisted"],
+        ans: 2,
+        point: "他動詞 offers + 形容詞(personalized) + travel + [空欄] → 不可算名詞",
+        trans: "そのホテルのコンシェルジュデスクは、歴史地区を散策する宿泊客に個別対応の旅行支援を提供している。",
+        exp: "offers の目的語として「旅行支援」を表す不可算名詞 (C) assistance が正解。(B) assistant は「助手（人）」であり、冠詞がない点でも不適切です。"
+      },
+      {
+        id: 180,
+        cat: "形容詞",
+        q: "The warranty remains _______ for three years from the original date of purchase.",
+        options: ["validate", "validity", "valid", "validly"],
+        ans: 2,
+        point: "remain + [空欄]（SVC第2文型）→ 補語の形容詞",
+        trans: "その保証は、当初の購入日から3年間有効なままである。",
+        exp: "remain の補語（C）になる形容詞 (C) valid「有効な」を選びます。remain valid（有効なままである）は契約・保証文脈の超頻出表現。(A)動詞、(B)名詞、(D)副詞。"
+      }
+    );
+
+    // === 第7弾（Q181〜Q200：最終回） ===
+    QUESTIONS.push(
+      {
+        id: 181,
+        cat: "名詞",
+        q: "Strict environmental regulations govern the safe _______ of industrial solvents and electronic waste.",
+        options: ["dispose", "disposable", "disposal", "disposed"],
+        ans: 2,
+        point: "the + 形容詞(safe) + [空欄] + of → -al で終わる名詞の罠",
+        trans: "厳格な環境規制が、工業用溶剤および電子廃棄物の安全な処分を規定している。",
+        exp: "定冠詞 the ＋ 形容詞 safe と前置詞 of に挟まれた位置には名詞が入ります。-al 語尾ですが (C) disposal「処分・廃棄」はTOEIC頻出の名詞です。(A)動詞、(B)形容詞「使い捨ての」、(D)過去形/過去分詞。"
+      },
+      {
+        id: 182,
+        cat: "形容詞",
+        q: "Security personnel guided visitors toward the north exit to ensure an _______ evacuation during the fire drill.",
+        options: ["order", "orderly", "ordered", "ordering"],
+        ans: 1,
+        point: "冠詞 an + [空欄] + 名詞(evacuation) → -ly で終わる形容詞の罠",
+        trans: "警備員は、避難訓練中に整然とした避難を確実にするため、来訪者を北口へ誘導した。",
+        exp: "冠詞 an と名詞 evacuation の間に入り、名詞を修飾する形容詞が必要です。(B) orderly「整然とした・秩序ある」は -ly で終わる代表的な形容詞。(A)名詞/動詞、(C)(D)分詞。"
+      },
+      {
+        id: 183,
+        cat: "副詞",
+        q: "Thanks to the automated backup protocol, permanent data loss has become _______ impossible.",
+        options: ["virtual", "virtually", "virtue", "virtualize"],
+        ans: 1,
+        point: "become + [空欄] + 形容詞(impossible) → 形容詞を修飾する副詞",
+        trans: "自動バックアップ手順のおかげで、恒久的なデータ損失は事実上不可能になった。",
+        exp: "直後に補語の形容詞 impossible があるため、形容詞を修飾する副詞 (B) virtually「事実上・ほとんど」を選びます。(A)形容詞、(C)名詞、(D)動詞。"
+      },
+      {
+        id: 184,
+        cat: "動詞",
+        q: "The logistics director plans to _______ three regional warehouses into a single central hub next year.",
+        options: ["consolidation", "consolidated", "consolidate", "consolidating"],
+        ans: 2,
+        point: "plans to + [空欄] + 目的語 → 不定詞を作る動詞の原形",
+        trans: "物流部長は来年、3つの地域倉庫を1つの中央ハブに統合する計画だ。",
+        exp: "plans to の後ろで目的語 three regional warehouses をとる動詞の原形が必要です。(C) consolidate「統合する・強化する」が正解。(A)名詞、(B)(D)分詞。"
+      },
+      {
+        id: 185,
+        cat: "名詞",
+        q: "Every _______ of the annual excellence award will be invited to attend the gala dinner in Kyoto.",
+        options: ["receive", "receipt", "reception", "recipient"],
+        ans: 3,
+        point: "Every + [空欄] + will be invited → 人を表す単数可算名詞",
+        trans: "年次優秀賞のすべての受賞者は、京都で開催される記念晩餐会に招待される予定だ。",
+        exp: "will be invited（招待される）の主語になるのは「人」です。(B) receipt「領収書・受領」や (C) reception「受付・歓迎会」ではなく、人名詞の (D) recipient「受賞者・受取人」を選びます。"
+      },
+      {
+        id: 186,
+        cat: "形容詞",
+        q: "After reviewing the engineering report, the committee considered the underwater tunnel project financially _______.",
+        options: ["feasibility", "feasible", "feasibly", "infeasibility"],
+        ans: 1,
+        point: "consider + O + 副詞(financially) + [空欄]（SVOC第5文型）→ 補語の形容詞",
+        trans: "技術報告書を検討した後、委員会はその海底トンネル計画は財務的に実現可能であると判断した。",
+        exp: "「consider + O + C」の第5文型。副詞 financially に修飾され補語（C）になる形容詞 (B) feasible「実現可能な」が正解です。(A)(D)名詞、(C)副詞。"
+      },
+      {
+        id: 187,
+        cat: "副詞",
+        q: "Our manufacturing partners must _______ meet international quality standards to retain their contracts.",
+        options: ["consistent", "consistency", "consistently", "consist"],
+        ans: 2,
+        point: "助動詞 must + [空欄] + 本動詞(meet) → 動詞を修飾する副詞",
+        trans: "当社の製造パートナーは、契約を維持するために国際品質基準を一貫して満たさなければならない。",
+        exp: "助動詞 must と本動詞 meet の間に入り、動詞を修飾するのは副詞の (C) consistently「一貫して・常に」です。(A)形容詞、(B)名詞、(D)動詞。"
+      },
+      {
+        id: 188,
+        cat: "動詞",
+        q: "The newly enacted legislation governing cross-border data transfers _______ additional encryption measures.",
+        options: ["requirement", "required", "requires", "requiring"],
+        ans: 2,
+        point: "長い単数主語(The newly enacted legislation ...) + [空欄] + 目的語 → 三単現の動詞",
+        trans: "国境を越えたデータ移転を規制する新たに制定された法律は、追加の暗号化措置を義務付けている。",
+        exp: "governing ... transfers は主語 legislation を修飾する分詞句であり、空欄に本動詞が必要です。単数主語 legislation に呼応する現在形の動詞 (C) requires が正解。"
+      },
+      {
+        id: 189,
+        cat: "名詞",
+        q: "The retailer credited its rapid overseas _______ to strategic partnerships with local distributors.",
+        options: ["expand", "expansive", "expansion", "expansively"],
+        ans: 2,
+        point: "所有格(its) + 形容詞(rapid overseas) + [空欄] → 名詞",
+        trans: "その小売業者は、急速な海外展開を現地の販売代理店との戦略的提携のおかげだとした。",
+        exp: "所有格 its ＋ 形容詞 rapid overseas の後ろで、credit A to B（AをBのおかげとする）のAにあたる名詞が必要です。(C) expansion「拡大・展開」が正解。(A)動詞、(B)形容詞、(D)副詞。"
+      },
+      {
+        id: 190,
+        cat: "形容詞",
+        q: "Part-time employees who work at least twenty hours per week remain _______ for the tuition assistance program.",
+        options: ["eligibility", "eligible", "eligibly", "ineligibility"],
+        ans: 1,
+        point: "remain + [空欄] + for ~（SVC第2文型）→ 補語の形容詞",
+        trans: "週に少なくとも20時間勤務するパートタイム従業員は、学費支援プログラムの受給資格を保持し続ける。",
+        exp: "remain の後ろに補語（C）として置かれる形容詞 (B) eligible「資格がある」を選びます。be/remain eligible for 〜（〜の資格がある）は超頻出表現。"
+      },
+      {
+        id: 191,
+        cat: "副詞",
+        q: "_______, the backup power system activated within seconds, preventing any interruption to the live broadcast.",
+        options: ["Fortunate", "Fortune", "Fortunately", "Fortunates"],
+        ans: 2,
+        point: "文頭の [空欄], S + V → 文全体を修飾する副詞",
+        trans: "幸いなことに、予備電源システムが数秒以内に作動し、生放送の中断を防いだ。",
+        exp: "文頭でカンマの前に単独で置かれ、文全体の内容を修飾できるのは副詞の (C) Fortunately「幸いなことに」です。(A)形容詞、(B)名詞。"
+      },
+      {
+        id: 192,
+        cat: "動詞",
+        q: "Please _______ your original boarding pass until all mileage points have been credited to your account.",
+        options: ["retention", "retain", "retaining", "retentive"],
+        ans: 1,
+        point: "Please + [空欄] + 目的語 → 命令文の動詞の原形",
+        trans: "すべてのマイルがアカウントに加算されるまで、搭乗券の原本を保管しておいてください。",
+        exp: "Please に続く命令文なので、目的語 your original boarding pass をとる動詞の原形 (B) retain「保持する・保管する」を選びます。(A)名詞、(C)現在分詞、(D)形容詞。"
+      },
+      {
+        id: 193,
+        cat: "名詞",
+        q: "All imported medical devices must be manufactured in strict _______ with national safety regulations.",
+        options: ["comply", "compliant", "compliance", "complying"],
+        ans: 2,
+        point: "in + 形容詞(strict) + [空欄] + with → 名詞（in compliance with）",
+        trans: "輸入されるすべての医療機器は、国の安全規制を厳格に遵守して製造されなければならない。",
+        exp: "前置詞 in ＋ 形容詞 strict の後ろには名詞が入ります。in compliance with 〜（〜を遵守して・〜に従って）はTOEIC Part 5の最重要熟語のひとつ。(A)動詞、(B)形容詞、(D)現在分詞。"
+      },
+      {
+        id: 194,
+        cat: "形容詞",
+        q: "Human Resources announced a _______ cybersecurity orientation for all newly onboarded contractors.",
+        options: ["mandate", "mandatory", "mandatorily", "mandated"],
+        ans: 1,
+        point: "冠詞 a + [空欄] + 名詞句(cybersecurity orientation) → 形容詞",
+        trans: "人事部は、新しく契約したすべての外部委託者に対し、必須のサイバーセキュリティ研修を発表した。",
+        exp: "名詞句 cybersecurity orientation を前から修飾する形容詞 (B) mandatory「必須の・義務的な」が正解。(A)名詞/動詞、(C)副詞。"
+      },
+      {
+        id: 195,
+        cat: "副詞",
+        q: "Demand for plant-based protein products has expanded _______ across European grocery chains over the past two years.",
+        options: ["rapid", "rapidity", "rapidly", "rapids"],
+        ans: 2,
+        point: "自動詞 has expanded + [空欄] → 動詞を修飾する副詞",
+        trans: "植物由来プロテイン製品の需要は、過去2年間で欧州のスーパーマーケットチェーン全体で急速に拡大した。",
+        exp: "自動詞 has expanded の後ろで「どのように拡大したか」を修飾する副詞 (C) rapidly「急速に」を選びます。(A)形容詞、(B)(D)名詞。"
+      },
+      {
+        id: 196,
+        cat: "動詞",
+        q: "Once the regional rail network _______ to the airport terminal, passenger volume is projected to double.",
+        options: ["extension", "extensive", "extends", "extensively"],
+        ans: 2,
+        point: "接続詞 Once + 単数主語 + [空欄] → 従属節内の述語動詞（三単現）",
+        trans: "地域鉄道網が空港ターミナルまで延伸されれば、乗客数は倍増すると予測されている。",
+        exp: "接続詞 Once が導く節の中に本動詞が欠けています。時・条件の副詞節なので未来のことでも現在形を使い、単数主語 the regional rail network に呼応する (C) extends「延びる・延伸する」が正解。"
+      },
+      {
+        id: 197,
+        cat: "名詞",
+        q: "The sudden _______ of the lead sponsor forced the festival organizers to scale back the outdoor stage.",
+        options: ["withdraw", "withdrawn", "withdrawal", "withdrawing"],
+        ans: 2,
+        point: "The + 形容詞(sudden) + [空欄] + of → -al で終わる名詞",
+        trans: "メインスポンサーの突然の撤退により、フェスティバル主催者は屋外ステージの規模縮小を余儀なくされた。",
+        exp: "定冠詞 The ＋ 形容詞 sudden と前置詞 of に挟まれ、主語の核となる名詞が必要です。(C) withdrawal「撤退・取り下げ・引き出し」は -al で終わる頻出名詞。(A)動詞、(B)(D)分詞。"
+      },
+      {
+        id: 198,
+        cat: "形容詞",
+        q: "Rapid advances in cloud storage have rendered traditional physical filing cabinets largely _______.",
+        options: ["obsolescence", "obsolete", "obsoletely", "obsolescent"],
+        ans: 1,
+        point: "render + O + 副詞(largely) + [空欄]（SVOC第5文型）→ 補語の形容詞",
+        trans: "クラウドストレージの急速な進歩により、従来の物理的な書類キャビネットはほとんど時代遅れになった。",
+        exp: "「render + O + C（OをCの状態にする）」は make と同じ第5文型をとる上級頻出動詞。補語の形容詞 (B) obsolete「時代遅れの・廃れた」が正解。(A)名詞、(C)副詞。"
+      },
+      {
+        id: 199,
+        cat: "副詞",
+        q: "Every translated marketing brochure must be _______ proofread by a native editor prior to printing.",
+        options: ["care", "careful", "carefulness", "carefully"],
+        ans: 3,
+        point: "must be + [空欄] + 過去分詞(proofread) → 過去分詞を修飾する副詞",
+        trans: "翻訳されたすべてのマーケティングパンフレットは、印刷前にネイティブの編集者によって注意深く校正されなければならない。",
+        exp: "受動態（be + 過去分詞 proofread）の間に挟まって過去分詞を修飾する副詞 (D) carefully「注意深く」を選びます。(A)名詞/動詞、(B)形容詞、(C)名詞。"
+      },
+      {
+        id: 200,
+        cat: "名詞",
+        q: "The new project management dashboard increases team _______ by displaying each member's deadlines transparently.",
+        options: ["account", "accountable", "accountability", "accountant"],
+        ans: 2,
+        point: "他動詞 increases + team + [空欄] → 複合名詞（抽象名詞 vs 人名詞）",
+        trans: "新しいプロジェクト管理ダッシュボードは、各メンバーの締め切りを透明に表示することでチームの責任感を高める。",
+        exp: "increases の目的語として team と複合名詞を作る抽象名詞 (C) accountability「説明責任・責任感」が正解。(B)形容詞「責任がある」、(D)人名詞「会計士」。"
+      }
+    );
+
+    // =========================================================================
+    // ★ 第1章：品詞問題（全200問）コンプリート！ ★
+    // =========================================================================
+
+    // 全200問（Q001〜Q200）の3段階難易度マップ（1: 基礎 / 2: 標準 / 3: 応用）
+    // 今後 QUESTIONS.push(...) で level を直接指定した場合も優先され、未指定時は 2（標準）にフォールバック
+    const QUESTION_LEVEL_MAP = {
+      1: 1, 2: 2, 3: 1, 4: 1, 5: 2, 6: 3, 7: 1, 8: 1, 9: 2, 10: 1,
+      11: 3, 12: 3, 13: 1, 14: 2, 15: 1, 16: 2, 17: 1, 18: 1, 19: 2, 20: 2,
+      21: 1, 22: 2, 23: 1, 24: 2, 25: 2, 26: 1, 27: 2, 28: 2, 29: 3, 30: 2,
+      31: 2, 32: 1, 33: 2, 34: 1, 35: 3, 36: 1, 37: 1, 38: 1, 39: 2, 40: 2,
+      41: 2, 42: 3, 43: 2, 44: 2, 45: 2, 46: 2, 47: 1, 48: 2, 49: 2, 50: 1,
+      51: 1, 52: 3, 53: 2, 54: 1, 55: 1, 56: 1, 57: 1, 58: 2, 59: 1, 60: 3,
+      61: 1, 62: 2, 63: 2, 64: 1, 65: 1, 66: 1, 67: 1, 68: 2, 69: 2, 70: 2,
+      71: 1, 72: 1, 73: 1, 74: 1, 75: 1, 76: 1, 77: 2, 78: 2, 79: 1, 80: 1,
+      81: 3, 82: 2, 83: 1, 84: 2, 85: 1, 86: 2, 87: 1, 88: 2, 89: 2, 90: 1,
+      91: 3, 92: 1, 93: 2, 94: 2, 95: 2, 96: 2, 97: 1, 98: 1, 99: 1, 100: 3,
+      101: 1, 102: 3, 103: 2, 104: 1, 105: 1, 106: 1, 107: 2, 108: 1, 109: 1, 110: 2,
+      111: 3, 112: 3, 113: 1, 114: 1, 115: 2, 116: 2, 117: 1, 118: 1, 119: 1, 120: 2,
+      121: 2, 122: 1, 123: 1, 124: 1, 125: 1, 126: 2, 127: 2, 128: 1, 129: 2, 130: 1,
+      131: 2, 132: 1, 133: 1, 134: 3, 135: 2, 136: 1, 137: 1, 138: 1, 139: 1, 140: 1,
+      141: 3, 142: 2, 143: 1, 144: 1, 145: 1, 146: 1, 147: 2, 148: 2, 149: 1, 150: 1,
+      151: 2, 152: 2, 153: 2, 154: 2, 155: 3, 156: 3, 157: 2, 158: 2, 159: 3, 160: 2,
+      161: 1, 162: 2, 163: 2, 164: 3, 165: 1, 166: 2, 167: 3, 168: 3, 169: 1, 170: 2,
+      171: 2, 172: 1, 173: 2, 174: 3, 175: 3, 176: 1, 177: 1, 178: 2, 179: 3, 180: 2,
+      181: 2, 182: 2, 183: 2, 184: 2, 185: 3, 186: 3, 187: 2, 188: 3, 189: 2, 190: 2,
+      191: 2, 192: 1, 193: 2, 194: 1, 195: 1, 196: 3, 197: 2, 198: 3, 199: 1, 200: 3
+    };
+
+    QUESTIONS.forEach(q => {
+      if (q.level == null) {
+        q.level = QUESTION_LEVEL_MAP[q.id] || 2;
+      }
+    });
+
+  </script>
+
+  <!-- 全データ読み込み後にアプリを起動 -->
+  <script>initApp();</script>
+</body>
+</html>
