@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOEIC Part 5 集中ノック｜全5章・1,000問 学習ポータル</title>
+  <style>
+    /* =========================================================================
+       デザインシステム（全5章＆ランダム演習と統一・完全オフラインCSS）
+       ========================================================================= */
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+
+      --gold: #b45309;
+      --gold-bg: linear-gradient(135deg, #fef3c7, #d1fae5);
+      --gold-border: #f59e0b;
+
+      --hero-bg: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #6366f1 100%);
+      --hero-border: rgba(79, 70, 229, 0.45);
+      --hero-chip-bg: rgba(255, 255, 255, 0.16);
+      --hero-chip-border: rgba(255, 255, 255, 0.3);
+
+      --star: #f59e0b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.18s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #162032;
+      --bg-hover: #293548;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-strong: #475569;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.42);
+
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.35);
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.35);
+
+      --gold: #fcd34d;
+      --gold-bg: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(16, 185, 129, 0.22));
+      --gold-border: rgba(251, 191, 36, 0.45);
+
+      --hero-bg: linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%);
+      --hero-border: rgba(129, 140, 248, 0.45);
+      --hero-chip-bg: rgba(15, 23, 42, 0.35);
+      --hero-chip-border: rgba(255, 255, 255, 0.22);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================================
+       ヘッダー
+       ========================================================================= */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .brand-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+    }
+
+    .brand-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .complete-crown-badge {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-height: 40px;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    /* =========================================================================
+       目玉セクション：全1,000問ランダム演習 起動バナー
+       ========================================================================= */
+    .random-hero {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .random-hero::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .random-hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 8px;
+    }
+
+    .random-hero-title {
+      font-size: 1.28rem;
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .random-hero-desc {
+      font-size: 0.87rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .random-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .random-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--hero-chip-bg);
+      border: 1px solid var(--hero-chip-border);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+
+    .random-chip strong {
+      font-weight: 900;
+      font-size: 0.88rem;
+    }
+
+    .random-start-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: #3730a3;
+      font-size: 1.02rem;
+      font-weight: 900;
+      text-decoration: none;
+      min-height: 52px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+      transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .random-start-btn:hover {
+      background: #eef2ff;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.3);
+    }
+
+    /* =========================================================================
+       カード共通
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       全体進捗バー＆4カラムKPI
+       ========================================================================= */
+    .banner-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .pct-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), #818cf8);
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.done {
+      background: linear-gradient(90deg, var(--success), #34d399);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .kpi-value.accent { color: var(--primary); }
+    .kpi-value.success { color: var(--success); }
+    .kpi-value.danger { color: var(--danger); }
+    .kpi-value.star { color: var(--star); }
+
+    /* =========================================================================
+       章別カード一覧
+       ========================================================================= */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .chapter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--success);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .chapter-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chapter-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chapter-num-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-sub);
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .chapter-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      margin-bottom: 3px;
+    }
+
+    .chapter-sub {
+      font-size: 0.83rem;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    .chapter-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mini-stat {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .mini-stat-label {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .mini-stat-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .mini-stat-val.accent { color: var(--primary); }
+    .mini-stat-val.success { color: var(--success); }
+    .mini-stat-val.danger { color: var(--danger); }
+    .mini-stat-val.star { color: var(--star); }
+
+    .chapter-progress {
+      margin-bottom: 14px;
+    }
+
+    .chapter-progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), #818cf8);
+      transition: width 0.35s ease;
+    }
+
+    .mini-fill.done {
+      background: linear-gradient(90deg, var(--success), #34d399);
+    }
+
+    .chapter-action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--primary), #818cf8);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      min-height: 46px;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.24);
+      transition: all var(--transition);
+    }
+
+    .chapter-action-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       データ管理ユーティリティ
+       ========================================================================= */
+    .utility-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .utility-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .utility-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 44px;
+      transition: all var(--transition);
+    }
+
+    .util-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .util-btn.danger {
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .util-btn.danger:hover {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* =========================================================================
+       モーダル＆トースト
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.89rem;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 40px;
+      white-space: nowrap;
+    }
+
+    .modal-btn.cancel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .modal-btn.confirm-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 1100;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast.success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .toast.error {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .chapter-metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .utility-actions {
+        grid-template-columns: 1fr;
+      }
+      .card, .chapter-card, .random-hero {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-tag">TOEIC Part 5 集中ノック</span>
+        <h1 class="brand-title">全5章・1,000問 学習ポータル</h1>
+        <span class="complete-crown-badge">🏆 全5章・1,000問コンプリート（100%）</span>
+      </div>
+      <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="テーマ切替">🌙 ダーク</button>
+    </header>
+
+    <!-- 最上部の目玉セクション：全1,000問ランダム演習 起動バナー -->
+    <section class="random-hero" aria-label="全1,000問ミックス・ランダム演習">
+      <span class="random-hero-badge">⚡ 本番形式・全章横断トレーニング</span>
+      <h2 class="random-hero-title">🎲 全1,000問ミックス・ランダム演習</h2>
+      <p class="random-hero-desc">
+        全5章（1,000問）から分野横断で出題！本番想定30問モード・未解答優先・誤答復習・★ブックマーク横断に対応。解答履歴とブックマークは各章の進捗へリアルタイムに自動反映されます。
+      </p>
+      <div class="random-chips">
+        <span class="random-chip">未解答：<strong id="heroUnanswered">1,000問</strong></span>
+        <span class="random-chip">要復習（誤答）：<strong id="heroWrong">0問</strong></span>
+        <span class="random-chip">★ブックマーク：<strong id="heroBookmarked">0問</strong></span>
+      </div>
+      <a href="toeic_p5_random.html" class="random-start-btn">🎲 全問ランダム演習をスタート →</a>
+    </section>
+
+    <!-- 全体進捗ダッシュボード -->
+    <section class="card" aria-label="全体進捗ダッシュボード">
+      <div class="section-title">
+        <span>📊 全体進捗ダッシュボード</span>
+        <span class="section-sub">全5章 × 各200問</span>
+      </div>
+
+      <div class="banner-box">
+        <div class="banner-head">
+          <span id="overallProgressLabel">解答済み 0 / 1,000問</span>
+          <span id="overallProgressPct" class="pct-label">進捗率 0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="overallProgressBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">解答済み</div>
+          <div id="kpiAnswered" class="kpi-value accent">0 / 1,000</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">全体正答率</div>
+          <div id="kpiAccuracy" class="kpi-value success">--%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">要復習</div>
+          <div id="kpiWrong" class="kpi-value danger">0</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">★ブックマーク</div>
+          <div id="kpiBookmarked" class="kpi-value star">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 章別カード一覧 -->
+    <main aria-label="章別ドリル一覧">
+      <div class="section-title" style="padding: 0 4px;">
+        <span>📚 章別ドリル一覧</span>
+        <span class="section-sub">全5章 公開中</span>
+      </div>
+      <div id="chaptersContainer" class="chapters-grid"></div>
+    </main>
+
+    <!-- データ管理ユーティリティ -->
+    <section class="utility-card" aria-label="学習データの管理">
+      <div class="utility-title">💾 学習データの管理（バックアップ・復元・リセット）</div>
+      <div class="utility-actions">
+        <button type="button" id="exportBtn" class="util-btn">📤 JSONバックアップ</button>
+        <button type="button" id="importBtn" class="util-btn">📥 JSONから復元</button>
+        <button type="button" id="resetAllBtn" class="util-btn danger">🗑️ 全章の履歴をリセット</button>
+      </div>
+      <input type="file" id="importFileInput" accept="application/json,.json" class="hidden">
+    </section>
+  </div>
+
+  <!-- 全章履歴リセット確認モーダル -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h2 id="resetModalTitle" class="modal-title">全章の学習履歴をリセットしますか？</h2>
+      <p class="modal-body">
+        第1章〜第5章の解答記録・正答率・要復習・★ブックマークがすべて消去されます。この操作は元に戻せません（必要に応じて先にJSONバックアップを保存してください）。
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelResetBtn" class="modal-btn cancel">キャンセル</button>
+        <button type="button" id="confirmResetBtn" class="modal-btn confirm-danger">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       全5章マスター定義（各200問・計1,000問）
+       ========================================================================= */
+    const THEME_KEY = "toeic_p5_theme";
+    const TOTAL_QUESTIONS = 1000;
+
+    const CHAPTERS = [
+      {
+        id: "ch1",
+        num: "第1章",
+        title: "品詞問題",
+        subtitle: "語尾・空欄前後の文構造から瞬時に判断",
+        file: "toeic_p5_ch1_pos.html",
+        total: 200,
+        storageKeys: ["toeic_p5_ch1_pos_progress_v1", "toeic_p5_ch1_pos_v1"],
+        tags: ["名詞", "動詞", "形容詞", "副詞", "紛らわしい品詞"]
+      },
+      {
+        id: "ch2",
+        num: "第2章",
+        title: "動詞の形",
+        subtitle: "時制・態・準動詞・主語との一致を完全攻略",
+        file: "toeic_p5_ch2_verb.html",
+        total: 200,
+        storageKeys: ["toeic_p5_ch2_verb_progress_v1", "toeic_p5_ch2_verb_v1"],
+        tags: ["時制", "受動態・能動態", "不定詞・動名詞", "分詞", "一致・仮定法"]
+      },
+      {
+        id: "ch3",
+        num: "第3章",
+        title: "前置詞・接続詞",
+        subtitle: "後ろの形（名詞句 vs SV）と論理関係を整理",
+        file: "toeic_p5_ch3_prep.html",
+        total: 200,
+        storageKeys: ["toeic_p5_ch3_prep_progress_v1", "toeic_p5_ch3_prep_v1"],
+        tags: ["時", "理由・譲歩", "条件・目的", "前置詞vs接続詞", "頻出慣用表現"]
+      },
+      {
+        id: "ch4",
+        num: "第4章",
+        title: "代名詞・関係詞",
+        subtitle: "格変化・不定代名詞・関係詞節の構造を見抜く",
+        file: "toeic_p5_ch4_pronoun.html",
+        total: 200,
+        storageKeys: ["toeic_p5_ch4_pronoun_progress_v1", "toeic_p5_ch4_pronoun_v1"],
+        tags: ["人称・再帰代名詞", "不定代名詞・数量", "指示代名詞", "関係代名詞", "関係副詞・複合関係詞"]
+      },
+      {
+        id: "ch5",
+        num: "第5章",
+        title: "比較・語法・ペア表現",
+        subtitle: "上級スコアを分ける比較構文・相関表現・語法",
+        file: "toeic_p5_ch5_usage.html",
+        total: 200,
+        storageKeys: ["toeic_p5_ch5_usage_progress_v1", "toeic_p5_ch5_usage_v1"],
+        tags: ["比較級・最上級・原級", "相関・ペア表現", "動詞の語法", "形容詞・副詞の語法", "紛らわしい語彙"]
+      }
+    ];
+
+    /* =========================================================================
+       ユーティリティ関数
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function clamp(val, min, max) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function safeParseJSON(raw) {
+      if (!raw || typeof raw !== "string") return null;
+      try {
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function normalizeQuestionId(rawId) {
+      if (rawId == null) return null;
+      const m = String(rawId).match(/\d+/);
+      if (!m) return null;
+      const num = Number(m[0]);
+      if (!Number.isFinite(num) || num <= 0) return null;
+      return "Q" + String(num).padStart(3, "0");
+    }
+
+    let toastTimer = null;
+    function showToast(msg, type = "") {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = "toast show" + (type ? " " + type : "");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    /* =========================================================================
+       テーマ管理（localStorage: toeic_p5_theme）
+       ========================================================================= */
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = (saved === "dark" || saved === "light") ? saved : (prefersDark ? "dark" : "light");
+      applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const btn = document.getElementById("themeToggleBtn");
+      if (btn) btn.textContent = theme === "dark" ? "☀️ ライト" : "🌙 ダーク";
+      try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+    }
+
+    /* =========================================================================
+       堅牢な進捗集計ロジック（フラット・ネスト・旧形式・ID正規化対応）
+       ========================================================================= */
+    function resolveEntryCorrect(entry) {
+      if (typeof entry === "boolean") return entry;
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) return null;
+
+      if (typeof entry.lastCorrect === "boolean") return entry.lastCorrect;
+      if (typeof entry.correct === "boolean") return entry.correct;
+      if (typeof entry.isCorrect === "boolean") return entry.isCorrect;
+
+      if (typeof entry.result === "string") {
+        const r = entry.result.toLowerCase();
+        if (r === "correct" || r === "ok" || r === "true") return true;
+        if (r === "wrong" || r === "incorrect" || r === "ng" || r === "false") return false;
+      }
+
+      if (typeof entry.attempts === "number" && entry.attempts > 0) {
+        if (typeof entry.correct === "number") return entry.correct > 0;
+        if (typeof entry.correctCount === "number") return entry.correctCount > 0;
+        return false;
+      }
+
+      if (typeof entry.correctCount === "number" || typeof entry.wrongCount === "number") {
+        const c = Number(entry.correctCount) || 0;
+        const w = Number(entry.wrongCount) || 0;
+        if (c + w > 0) return c >= w;
+      }
+
+      return null;
+    }
+
+    function collectFromStoreObject(data, answerMap, bookmarkSet) {
+      if (!data || typeof data !== "object" || Array.isArray(data)) return;
+
+      // 1) ブックマーク収集（配列 / マップ両対応）
+      if (Array.isArray(data.bookmarks)) {
+        data.bookmarks.forEach(id => {
+          const nid = normalizeQuestionId(id);
+          if (nid) bookmarkSet.add(nid);
+        });
+      } else if (data.bookmarks && typeof data.bookmarks === "object") {
+        Object.keys(data.bookmarks).forEach(id => {
+          if (data.bookmarks[id]) {
+            const nid = normalizeQuestionId(id);
+            if (nid) bookmarkSet.add(nid);
+          }
+        });
+      }
+
+      // 2) 解答レコードコンテナの特定（ネスト形式 / 旧形式 / フラット形式）
+      const containerKeys = ["answers", "history", "records", "progress", "items", "questions"];
+      let recordMap = null;
+      for (const k of containerKeys) {
+        if (data[k] && typeof data[k] === "object" && !Array.isArray(data[k])) {
+          recordMap = data[k];
+          break;
+        }
+      }
+      if (!recordMap) recordMap = data;
+
+      // 3) 正規化IDで重複なく収集
+      Object.keys(recordMap).forEach(rawKey => {
+        if (rawKey === "bookmarks" || rawKey === "settings" || rawKey === "meta") return;
+        const nid = normalizeQuestionId(rawKey);
+        if (!nid) return;
+
+        const entry = recordMap[rawKey];
+        if (entry && typeof entry === "object" && !Array.isArray(entry)) {
+          if (entry.bookmarked === true || entry.review === true) {
+            bookmarkSet.add(nid);
+          }
+        }
+
+        if (!answerMap.has(nid)) {
+          const isOk = resolveEntryCorrect(entry);
+          if (isOk !== null) {
+            answerMap.set(nid, isOk);
+          }
+        }
+      });
+    }
+
+    function readChapterStats(chapter) {
+      const answerMap = new Map();
+      const bookmarkSet = new Set();
+
+      chapter.storageKeys.forEach(key => {
+        let raw = null;
+        try { raw = localStorage.getItem(key); } catch (e) { return; }
+        const parsed = safeParseJSON(raw);
+        if (parsed) collectFromStoreObject(parsed, answerMap, bookmarkSet);
+      });
+
+      let correct = 0;
+      let wrong = 0;
+      answerMap.forEach(isOk => {
+        if (isOk) correct += 1;
+        else wrong += 1;
+      });
+
+      const answered = clamp(correct + wrong, 0, chapter.total);
+      const clampedCorrect = clamp(correct, 0, answered);
+      const clampedWrong = clamp(answered - clampedCorrect, 0, chapter.total);
+      const bookmarked = clamp(bookmarkSet.size, 0, chapter.total);
+
+      return {
+        answered,
+        correct: clampedCorrect,
+        wrong: clampedWrong,
+        bookmarked
+      };
+    }
+
+    /* =========================================================================
+       ポータル画面描画
+       ========================================================================= */
+    function renderPortal() {
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+      let totalWrong = 0;
+      let totalBookmarked = 0;
+
+      const cardsHtml = CHAPTERS.map(ch => {
+        const st = readChapterStats(ch);
+        totalAnswered += st.answered;
+        totalCorrect += st.correct;
+        totalWrong += st.wrong;
+        totalBookmarked += st.bookmarked;
+
+        const accText = st.answered > 0 ? `${Math.round((st.correct / st.answered) * 100)}%` : "--%";
+        const progPct = Math.round((st.answered / ch.total) * 100);
+        const tagsHtml = ch.tags.map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join("");
+
+        return `
+          <article class="chapter-card">
+            <div class="chapter-top">
+              <div class="chapter-badges">
+                <span class="chapter-num-badge">${escapeHtml(ch.num)}</span>
+                <span class="status-badge">✅ 全200問コンプリート</span>
+              </div>
+              <span class="count-badge">収録 ${ch.total} / ${ch.total}問</span>
+            </div>
+
+            <h2 class="chapter-title">${escapeHtml(ch.title)}</h2>
+            <p class="chapter-sub">${escapeHtml(ch.subtitle)}</p>
+
+            <div class="tag-list">${tagsHtml}</div>
+
+            <div class="chapter-metrics">
+              <div class="mini-stat">
+                <div class="mini-stat-label">解答済み</div>
+                <div class="mini-stat-val accent">${st.answered}/${ch.total}</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">正答率</div>
+                <div class="mini-stat-val success">${accText}</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">要復習</div>
+                <div class="mini-stat-val danger">${st.wrong}</div>
+              </div>
+              <div class="mini-stat">
+                <div class="mini-stat-label">★ブックマーク</div>
+                <div class="mini-stat-val star">${st.bookmarked}</div>
+              </div>
+            </div>
+
+            <div class="chapter-progress">
+              <div class="chapter-progress-head">
+                <span>解答進捗（${st.answered} / ${ch.total}問）</span>
+                <span>${progPct}%</span>
+              </div>
+              <div class="mini-track">
+                <div class="mini-fill ${progPct >= 100 ? "done" : ""}" style="width: ${progPct}%;"></div>
+              </div>
+            </div>
+
+            <a href="${escapeHtml(ch.file)}" class="chapter-action-btn">演習スタート →</a>
+          </article>
+        `;
+      }).join("");
+
+      const container = document.getElementById("chaptersContainer");
+      if (container) container.innerHTML = cardsHtml;
+
+      // 全体集計値の反映
+      const ans = clamp(totalAnswered, 0, TOTAL_QUESTIONS);
+      const ok = clamp(totalCorrect, 0, ans);
+      const ng = clamp(totalWrong, 0, TOTAL_QUESTIONS);
+      const bm = clamp(totalBookmarked, 0, TOTAL_QUESTIONS);
+      const un = clamp(TOTAL_QUESTIONS - ans, 0, TOTAL_QUESTIONS);
+
+      const progPct = Math.round((ans / TOTAL_QUESTIONS) * 100);
+      const accText = ans > 0 ? `${Math.round((ok / ans) * 100)}%` : "--%";
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      // ランダム演習バナーのリアルタイムチップ
+      setText("heroUnanswered", `${un.toLocaleString()}問`);
+      setText("heroWrong", `${ng.toLocaleString()}問`);
+      setText("heroBookmarked", `${bm.toLocaleString()}問`);
+
+      // 全体進捗ダッシュボード
+      setText("overallProgressLabel", `解答済み ${ans.toLocaleString()} / 1,000問`);
+      setText("overallProgressPct", `進捗率 ${progPct}%`);
+
+      const bar = document.getElementById("overallProgressBar");
+      if (bar) {
+        bar.style.width = `${progPct}%`;
+        bar.classList.toggle("done", progPct >= 100);
+      }
+
+      setText("kpiAnswered", `${ans.toLocaleString()} / 1,000`);
+      setText("kpiAccuracy", accText);
+      setText("kpiWrong", `${ng.toLocaleString()}`);
+      setText("kpiBookmarked", `${bm.toLocaleString()}`);
+    }
+
+    /* =========================================================================
+       データ管理（JSONバックアップ・復元・全章リセット）
+       ========================================================================= */
+    function getAllManagedKeys() {
+      const set = new Set();
+      CHAPTERS.forEach(ch => ch.storageKeys.forEach(k => set.add(k)));
+      return Array.from(set);
+    }
+
+    function exportBackup() {
+      try {
+        const payload = {
+          app: "TOEIC Part 5 集中ノック",
+          version: 2,
+          totalQuestions: TOTAL_QUESTIONS,
+          exportedAt: new Date().toISOString(),
+          data: {}
+        };
+        getAllManagedKeys().forEach(key => {
+          const raw = localStorage.getItem(key);
+          const parsed = safeParseJSON(raw);
+          if (parsed) payload.data[key] = parsed;
+        });
+
+        const now = new Date();
+        const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `toeic_p5_backup_${ymd}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast("学習履歴をJSONファイルで保存しました", "success");
+      } catch (e) {
+        showToast("バックアップの作成に失敗しました", "error");
+      }
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = safeParseJSON(String(reader.result || ""));
+          if (!parsed || !parsed.data || typeof parsed.data !== "object" || Array.isArray(parsed.data)) {
+            showToast("バックアップファイルの形式が正しくありません", "error");
+            return;
+          }
+
+          const allowed = new Set(getAllManagedKeys());
+          let restored = 0;
+          Object.keys(parsed.data).forEach(key => {
+            if (allowed.has(key) && parsed.data[key] && typeof parsed.data[key] === "object" && !Array.isArray(parsed.data[key])) {
+              localStorage.setItem(key, JSON.stringify(parsed.data[key]));
+              restored += 1;
+            }
+          });
+
+          renderPortal();
+          if (restored > 0) {
+            showToast(`${restored}件の章データを復元しました`, "success");
+          } else {
+            showToast("復元対象のデータが見つかりませんでした", "error");
+          }
+        } catch (e) {
+          showToast("復元に失敗しました（ファイルを確認してください）", "error");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.onerror = () => {
+        showToast("ファイルの読み込みに失敗しました", "error");
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllHistory() {
+      try {
+        getAllManagedKeys().forEach(key => localStorage.removeItem(key));
+        renderPortal();
+        showToast("全5章の学習履歴をリセットしました", "success");
+      } catch (e) {
+        showToast("リセットに失敗しました", "error");
+      }
+    }
+
+    /* =========================================================================
+       初期化＆イベント登録
+       ========================================================================= */
+    function initPortal() {
+      initTheme();
+      renderPortal();
+
+      const themeBtn = document.getElementById("themeToggleBtn");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", () => {
+          const cur = document.documentElement.getAttribute("data-theme");
+          applyTheme(cur === "dark" ? "light" : "dark");
+        });
+      }
+
+      const exportBtn = document.getElementById("exportBtn");
+      if (exportBtn) exportBtn.addEventListener("click", exportBackup);
+
+      const importBtn = document.getElementById("importBtn");
+      const importInput = document.getElementById("importFileInput");
+      if (importBtn && importInput) {
+        importBtn.addEventListener("click", () => importInput.click());
+        importInput.addEventListener("change", handleImportFile);
+      }
+
+      const resetAllBtn = document.getElementById("resetAllBtn");
+      const resetModal = document.getElementById("resetModal");
+      const cancelResetBtn = document.getElementById("cancelResetBtn");
+      const confirmResetBtn = document.getElementById("confirmResetBtn");
+
+      if (resetAllBtn && resetModal) {
+        resetAllBtn.addEventListener("click", () => resetModal.classList.remove("hidden"));
+      }
+      if (cancelResetBtn && resetModal) {
+        cancelResetBtn.addEventListener("click", () => resetModal.classList.add("hidden"));
+      }
+      if (confirmResetBtn && resetModal) {
+        confirmResetBtn.addEventListener("click", () => {
+          resetModal.classList.add("hidden");
+          resetAllHistory();
+        });
+      }
+
+      // 演習ページから戻った際・別タブ更新時に即座に再集計
+      window.addEventListener("pageshow", renderPortal);
+      window.addEventListener("focus", renderPortal);
+      window.addEventListener("storage", renderPortal);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") renderPortal();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", initPortal);
+  </script>
+</body>
+</html>
