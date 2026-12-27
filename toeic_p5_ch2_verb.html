@@ -1,0 +1,4214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOEIC Part 5 集中ノック｜第2章：動詞の形</title>
+  <style>
+    /* =========================================================================
+       デザインシステム（第1章と完全統一・ライト / ダークモード対応・完全オフラインCSS）
+       ========================================================================= */
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #a7f3d0;
+
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+
+      --star: #f59e0b;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.18s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #162032;
+      --bg-hover: #293548;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --border-strong: #475569;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --primary-border: rgba(99, 102, 241, 0.4);
+
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: rgba(52, 211, 153, 0.35);
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.35);
+
+      --warning: #fbbf24;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.35);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color var(--transition), color var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ヘッダー */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all var(--transition);
+      min-height: 38px;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn.danger:hover {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    /* カード共通 */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* 収録状況バー */
+    .collection-banner {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .collection-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .collection-id-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #818cf8);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* 学習ステータスグリッド */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .stat-value.accent { color: var(--primary); }
+    .stat-value.danger { color: var(--danger); }
+    .stat-value.star { color: var(--star); }
+
+    /* カテゴリ別ミニバー */
+    .cat-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .cat-bar-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .cat-bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cat-bar-rate {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mini-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .mini-fill.high { background: var(--success); }
+    .mini-fill.mid { background: var(--warning); }
+    .mini-fill.low { background: var(--danger); }
+
+    /* 難易度バッジ（回答後・サマリー・統計用） */
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .level-badge.lv1 {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .level-badge.lv2 {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .level-badge.lv3 {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .exp-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .exp-header-row .result-badge {
+      margin-bottom: 0;
+    }
+
+    /* 設定パネル */
+    .setting-group {
+      margin-bottom: 16px;
+    }
+
+    .setting-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      min-height: 38px;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.28);
+    }
+
+    .start-area {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: all var(--transition);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      min-height: 50px;
+    }
+
+    .primary-btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      min-height: 46px;
+    }
+
+    .secondary-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .match-hint {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .match-hint.error {
+      color: var(--danger);
+    }
+
+    /* =========================================================================
+       演習画面
+       ========================================================================= */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+    }
+
+    .badge.id-badge {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all var(--transition);
+      min-height: 36px;
+    }
+
+    .bookmark-btn.active {
+      background: var(--warning-bg);
+      border-color: var(--warning-border);
+      color: var(--star);
+    }
+
+    /* タイマー */
+    .timer-wrap {
+      margin-bottom: 14px;
+    }
+
+    .timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text-sub);
+    }
+
+    .timer-value.urgent {
+      color: var(--danger);
+    }
+
+    .timer-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .timer-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.1s linear, background-color 0.2s ease;
+    }
+
+    .timer-fill.urgent {
+      background: var(--danger);
+    }
+
+    /* 問題文 */
+    .question-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      font-size: 1.12rem;
+      line-height: 1.75;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .blank-highlight {
+      display: inline-block;
+      min-width: 84px;
+      padding: 0 10px;
+      margin: 0 4px;
+      text-align: center;
+      border-bottom: 3px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      border-radius: 6px 6px 2px 2px;
+      line-height: 1.4;
+    }
+
+    /* 選択肢 */
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all var(--transition);
+      min-height: 54px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--text-main);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--text-main);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .shortcut-hint {
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* 解説パネル */
+    .explanation-panel {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 18px;
+      margin-top: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-badge.correct {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .result-badge.wrong {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .exp-block {
+      margin-bottom: 12px;
+    }
+
+    .exp-block:last-of-type {
+      margin-bottom: 16px;
+    }
+
+    .exp-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+      letter-spacing: 0.03em;
+    }
+
+    .exp-point {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .exp-text {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    /* =========================================================================
+       結果サマリー画面
+       ========================================================================= */
+    .summary-hero {
+      text-align: center;
+      padding: 18px 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .summary-score {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .summary-sub {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .summary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+
+    .review-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: background-color var(--transition);
+    }
+
+    .review-row:hover {
+      background: var(--bg-hover);
+    }
+
+    .review-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    .review-mark {
+      font-weight: 900;
+      font-size: 1rem;
+      width: 22px;
+      text-align: center;
+    }
+
+    .review-mark.ok { color: var(--success); }
+    .review-mark.ng { color: var(--danger); }
+
+    .review-word {
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .review-detail {
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 0.88rem;
+    }
+
+    /* カスタムモーダル（alert / confirm の代替） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-height: 40px;
+    }
+
+    .modal-btn.cancel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .modal-btn.confirm-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    /* レスポンシブ調整 */
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .summary-actions {
+        grid-template-columns: 1fr;
+      }
+      .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .question-box {
+        font-size: 1.02rem;
+        padding: 16px;
+      }
+      .shortcut-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 共通ヘッダー -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-tag">TOEIC Part 5 集中ノック</span>
+        <h1 class="brand-title">第2章：動詞の形（全200問構成）</h1>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" id="backTopBtn" class="icon-btn" aria-label="トップページへ戻る">🏠 トップへ戻る</a>
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="テーマ切替">🌙 ダーク</button>
+        <button type="button" id="resetHistoryBtn" class="icon-btn danger" aria-label="学習履歴をリセット">🗑️ 履歴リセット</button>
+      </div>
+    </header>
+
+    <!-- ==================== ホーム画面 ==================== -->
+    <main id="homeView">
+      <!-- ダッシュボード -->
+      <section class="card">
+        <div class="section-title">
+          <span>📊 学習ダッシュボード</span>
+        </div>
+
+        <!-- 収録状況 -->
+        <div class="collection-banner">
+          <div class="collection-meta">
+            <span id="collectionCountText">収録数: 0 / 200問</span>
+            <span id="latestIdBadge" class="collection-id-badge">最新収録ID: ---</span>
+          </div>
+          <div class="progress-track">
+            <div id="collectionProgressBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- 学習ステータスカード -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">解答済み</div>
+            <div id="statAttempted" class="stat-value">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">累計正答率</div>
+            <div id="statAccuracy" class="stat-value accent">--%</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">要復習</div>
+            <div id="statReview" class="stat-value danger">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">★ブックマーク</div>
+            <div id="statBookmarked" class="stat-value star">0</div>
+          </div>
+        </div>
+
+        <!-- サブカテゴリ別正答率 -->
+        <div class="setting-label">サブカテゴリ別 正答率</div>
+        <div id="categoryBars" class="cat-bars" style="margin-bottom: 16px;"></div>
+
+        <!-- 難易度別 正答率・進捗 -->
+        <div class="setting-label">難易度別 進捗・正答率</div>
+        <div id="levelBars" class="cat-bars"></div>
+      </section>
+
+      <!-- 出題設定パネル -->
+      <section class="card">
+        <div class="section-title">
+          <span>⚙️ 出題設定</span>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">1回の問題数</span>
+          <div class="pill-group" id="countOptions">
+            <button type="button" class="pill-btn" data-value="10">10問</button>
+            <button type="button" class="pill-btn active" data-value="15">15問</button>
+            <button type="button" class="pill-btn" data-value="20">20問</button>
+            <button type="button" class="pill-btn" data-value="30">30問</button>
+            <button type="button" class="pill-btn" data-value="all">すべて</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">出題モード</span>
+          <div class="pill-group" id="modeOptions">
+            <button type="button" class="pill-btn active" data-value="random">ランダム</button>
+            <button type="button" class="pill-btn" data-value="unanswered">未回答優先</button>
+            <button type="button" class="pill-btn" data-value="wrong">間違えた問題のみ</button>
+            <button type="button" class="pill-btn" data-value="bookmarked">★ブックマークのみ</button>
+            <button type="button" class="pill-btn" data-value="id">ID順</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">カテゴリ絞り込み</span>
+          <div class="pill-group" id="categoryOptions">
+            <button type="button" class="pill-btn active" data-value="all">すべて</button>
+            <button type="button" class="pill-btn" data-value="時制">時制</button>
+            <button type="button" class="pill-btn" data-value="態・主語一致">態・主語一致</button>
+            <button type="button" class="pill-btn" data-value="不定詞・動名詞">不定詞・動名詞</button>
+            <button type="button" class="pill-btn" data-value="分詞">分詞</button>
+            <button type="button" class="pill-btn" data-value="助動詞・仮定法・語法">助動詞・仮定法・語法</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">難易度絞り込み</span>
+          <div class="pill-group" id="levelOptions">
+            <button type="button" class="pill-btn active" data-value="all">すべて</button>
+            <button type="button" class="pill-btn" data-value="1">★1 基礎</button>
+            <button type="button" class="pill-btn" data-value="2">★2 標準</button>
+            <button type="button" class="pill-btn" data-value="3">★3 応用</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="setting-label">1問タイマー</span>
+          <div class="pill-group" id="timerOptions">
+            <button type="button" class="pill-btn" data-value="0">OFF</button>
+            <button type="button" class="pill-btn" data-value="15">15秒</button>
+            <button type="button" class="pill-btn active" data-value="20">20秒（本番目安）</button>
+            <button type="button" class="pill-btn" data-value="30">30秒</button>
+          </div>
+        </div>
+
+        <div class="start-area">
+          <button type="button" id="startQuizBtn" class="primary-btn">演習をスタート</button>
+          <div id="matchHint" class="match-hint">条件に一致する問題: 30問</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 演習画面 ==================== -->
+    <section id="quizView" class="card hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-meta-left">
+          <button type="button" id="backHomeBtn" class="icon-btn">← ホーム</button>
+          <span id="quizProgressBadge" class="badge">1 / 15</span>
+          <span id="quizIdBadge" class="badge id-badge">Q001</span>
+          <span id="quizCatBadge" class="badge">時制</span>
+        </div>
+        <button type="button" id="quizBookmarkBtn" class="bookmark-btn">☆ ブックマーク</button>
+      </div>
+
+      <!-- タイマー -->
+      <div id="timerWrap" class="timer-wrap hidden">
+        <div class="timer-header">
+          <span>⏱️ 残り時間</span>
+          <span id="timerValue" class="timer-value">20.0秒</span>
+        </div>
+        <div class="timer-track">
+          <div id="timerBar" class="timer-fill" style="width: 100%;"></div>
+        </div>
+      </div>
+
+      <!-- 問題文 -->
+      <div id="questionText" class="question-box"></div>
+
+      <!-- PC向けキーボードショートカット案内 -->
+      <div class="shortcut-hint">ショートカット: [1-4] または [A-D] で解答 / [Enter] または [Space] で次へ</div>
+
+      <!-- 4択選択肢 -->
+      <div id="optionsContainer" class="options-list"></div>
+
+      <!-- 即時解説パネル（回答後にのみ難易度バッジを表示） -->
+      <div id="explanationPanel" class="explanation-panel hidden">
+        <div class="exp-header-row">
+          <div id="resultBadge" class="result-badge"></div>
+          <span id="expLevelBadge" class="level-badge"></span>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-label">⚡ 即決ポイント</div>
+          <div id="expPoint" class="exp-point"></div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-label">🇯🇵 全文和訳</div>
+          <div id="expTrans" class="exp-text"></div>
+        </div>
+
+        <div class="exp-block">
+          <div class="exp-label">📘 詳細解説</div>
+          <div id="expDetail" class="exp-text"></div>
+        </div>
+
+        <button type="button" id="nextQuestionBtn" class="primary-btn">次の問題へ →</button>
+      </div>
+    </section>
+
+    <!-- ==================== 結果サマリー画面 ==================== -->
+    <section id="summaryView" class="card hidden">
+      <div class="section-title">
+        <span>🏁 演習結果サマリー</span>
+      </div>
+
+      <div class="summary-hero">
+        <div id="summaryScore" class="summary-score">0 / 0 (0%)</div>
+        <div id="summaryAvgTime" class="summary-sub">平均解答時間: 0.0秒</div>
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" id="retryWrongBtn" class="primary-btn">今回間違えた問題だけ再挑戦</button>
+        <button type="button" id="summaryHomeBtn" class="secondary-btn">ホームへ戻る</button>
+      </div>
+
+      <div class="setting-label">今回の問題一覧（クリックで解説を展開）</div>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+  </div>
+
+  <!-- 履歴リセット確認モーダル -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h2 id="resetModalTitle" class="modal-title">学習履歴をリセットしますか？</h2>
+      <p class="modal-body">
+        第2章の解答数・正答率・要復習・★ブックマークの記録がすべて消去されます。第1章の記録や問題データ自体は消えません。
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelResetBtn" class="modal-btn cancel">キャンセル</button>
+        <button type="button" id="confirmResetBtn" class="modal-btn confirm-danger">リセットする</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 演習中断確認モーダル（トップへ戻る際の誤タップ防止） -->
+  <div id="leaveModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="leaveModalTitle">
+    <div class="modal-card">
+      <h2 id="leaveModalTitle" class="modal-title">演習を中断してトップページへ戻りますか？</h2>
+      <p class="modal-body">
+        解答済みの問題履歴は保存されていますが、現在の演習セッションは終了します。
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancelLeaveBtn" class="modal-btn cancel">キャンセル</button>
+        <a href="index.html" id="confirmLeaveBtn" class="modal-btn confirm-danger" style="text-decoration:none;display:inline-flex;align-items:center;">トップへ戻る</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       メインロジック（第1章と完全統一・問題データと分離）
+       ========================================================================= -->
+  <script>
+    const TARGET_TOTAL = 200;
+    const QUESTIONS = [];
+    const STORAGE_KEY = "toeic_p5_ch2_verb_progress_v1";
+    const THEME_KEY = "toeic_p5_ch2_theme_v1";
+    const CATEGORIES = ["時制", "態・主語一致", "不定詞・動名詞", "分詞", "助動詞・仮定法・語法"];
+    const LEVELS = [
+      { value: 1, label: "★1 基礎", short: "基礎" },
+      { value: 2, label: "★2 標準", short: "標準" },
+      { value: 3, label: "★3 応用", short: "応用" }
+    ];
+    const LETTERS = ["A", "B", "C", "D"];
+
+    // アプリ状態
+    const state = {
+      progress: {}, // { [id]: { attempts, correct, lastCorrect, bookmarked } }
+      settings: {
+        count: "15",
+        mode: "random",
+        category: "all",
+        level: "all",
+        timer: 20
+      },
+      session: {
+        questions: [],
+        currentIndex: 0,
+        answered: false,
+        results: [], // { q, selected, isCorrect, timeUp, elapsed }
+        questionStartTime: 0,
+        timerInterval: null,
+        remainingMs: 0
+      }
+    };
+
+    // DOM参照キャッシュ
+    const el = {};
+
+    function formatId(id) {
+      return "Q" + String(id).padStart(3, "0");
+    }
+
+    function getLevelMeta(level) {
+      const lv = Number(level);
+      return LEVELS.find(item => item.value === lv) || LEVELS[1];
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        state.progress = (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+        // 旧キー（review）で保存された履歴がある場合は bookmarked に自動互換マッピング
+        Object.keys(state.progress).forEach(k => {
+          const rec = state.progress[k];
+          if (rec && typeof rec === "object" && typeof rec.bookmarked === "undefined" && typeof rec.review === "boolean") {
+            rec.bookmarked = rec.review;
+          }
+        });
+      } catch (e) {
+        state.progress = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress));
+      } catch (e) {
+        // プライベートモード等で保存不可の場合は無視
+      }
+    }
+
+    function getRecord(id) {
+      if (!state.progress[id] || typeof state.progress[id] !== "object") {
+        state.progress[id] = {
+          attempts: 0,
+          correct: 0,
+          lastCorrect: null,
+          bookmarked: false
+        };
+      }
+      return state.progress[id];
+    }
+
+    // テーマ管理
+    function initTheme() {
+      let saved = null;
+      try {
+        saved = localStorage.getItem(THEME_KEY);
+      } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      applyTheme(theme);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      if (el.themeToggleBtn) {
+        el.themeToggleBtn.textContent = theme === "dark" ? "☀️ ライト" : "🌙 ダーク";
+      }
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+
+    // 画面切替
+    function showView(viewName) {
+      stopTimer();
+      if (el.homeView) el.homeView.classList.toggle("hidden", viewName !== "home");
+      if (el.quizView) el.quizView.classList.toggle("hidden", viewName !== "quiz");
+      if (el.summaryView) el.summaryView.classList.toggle("hidden", viewName !== "summary");
+      if (viewName === "home") {
+        renderDashboard();
+        updateMatchHint();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ダッシュボード描画
+    function renderDashboard() {
+      const totalLoaded = QUESTIONS.length;
+      const maxId = totalLoaded > 0 ? Math.max(...QUESTIONS.map(q => q.id)) : 0;
+      const pct = Math.min(100, Math.round((totalLoaded / TARGET_TOTAL) * 100));
+
+      if (el.collectionCountText) el.collectionCountText.textContent = `収録数: ${totalLoaded} / ${TARGET_TOTAL}問`;
+      if (el.latestIdBadge) el.latestIdBadge.textContent = maxId > 0 ? `最新収録ID: ${formatId(maxId)}` : "最新収録ID: ---";
+      if (el.collectionProgressBar) el.collectionProgressBar.style.width = pct + "%";
+
+      let attemptedQuestions = 0;
+      let totalAttempts = 0;
+      let totalCorrect = 0;
+      let reviewCount = 0;
+      let bookmarkedCount = 0;
+
+      const catStats = {};
+      CATEGORIES.forEach(c => {
+        catStats[c] = { attempts: 0, correct: 0, total: 0 };
+      });
+
+      const levelStats = {
+        1: { total: 0, attempted: 0, attempts: 0, correct: 0 },
+        2: { total: 0, attempted: 0, attempts: 0, correct: 0 },
+        3: { total: 0, attempted: 0, attempts: 0, correct: 0 }
+      };
+
+      QUESTIONS.forEach(q => {
+        if (!catStats[q.cat]) catStats[q.cat] = { attempts: 0, correct: 0, total: 0 };
+        catStats[q.cat].total += 1;
+
+        const lv = getLevelMeta(q.level).value;
+        levelStats[lv].total += 1;
+
+        const rec = state.progress[q.id];
+        if (rec) {
+          if (rec.attempts > 0) {
+            attemptedQuestions += 1;
+            totalAttempts += rec.attempts;
+            totalCorrect += rec.correct;
+            catStats[q.cat].attempts += rec.attempts;
+            catStats[q.cat].correct += rec.correct;
+            levelStats[lv].attempted += 1;
+            levelStats[lv].attempts += rec.attempts;
+            levelStats[lv].correct += rec.correct;
+          }
+          if (rec.lastCorrect === false) reviewCount += 1;
+          if (rec.bookmarked) bookmarkedCount += 1;
+        }
+      });
+
+      if (el.statAttempted) el.statAttempted.textContent = `${attemptedQuestions} / ${totalLoaded}`;
+      if (el.statAccuracy) {
+        el.statAccuracy.textContent = totalAttempts > 0
+          ? `${Math.round((totalCorrect / totalAttempts) * 100)}%`
+          : "--%";
+      }
+      if (el.statReview) el.statReview.textContent = reviewCount;
+      if (el.statBookmarked) el.statBookmarked.textContent = bookmarkedCount;
+
+      // サブカテゴリ別バー
+      if (el.categoryBars) {
+        el.categoryBars.innerHTML = CATEGORIES.map(cat => {
+          const s = catStats[cat];
+          const hasData = s.attempts > 0;
+          const rate = hasData ? Math.round((s.correct / s.attempts) * 100) : 0;
+          const colorClass = !hasData ? "" : rate >= 80 ? "high" : rate >= 60 ? "mid" : "low";
+          return `
+            <div class="cat-bar-item">
+              <div class="cat-bar-head">
+                <span>${escapeHtml(cat)}</span>
+                <span class="cat-bar-rate">${hasData ? rate + "%" : "--%"} (${s.total}問)</span>
+              </div>
+              <div class="mini-track">
+                <div class="mini-fill ${colorClass}" style="width: ${hasData ? rate : 0}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // 難易度別バー
+      if (el.levelBars) {
+        el.levelBars.innerHTML = LEVELS.map(lv => {
+          const s = levelStats[lv.value];
+          const hasData = s.attempts > 0;
+          const rate = hasData ? Math.round((s.correct / s.attempts) * 100) : 0;
+          const colorClass = !hasData ? "" : rate >= 80 ? "high" : rate >= 60 ? "mid" : "low";
+          return `
+            <div class="cat-bar-item">
+              <div class="cat-bar-head">
+                <span class="level-badge lv${lv.value}" style="padding: 2px 8px; font-size: 0.72rem;">${escapeHtml(lv.label)}</span>
+                <span class="cat-bar-rate">${hasData ? rate + "%" : "--%"} (${s.attempted}/${s.total}問)</span>
+              </div>
+              <div class="mini-track">
+                <div class="mini-fill ${colorClass}" style="width: ${hasData ? rate : 0}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    // 条件に合う問題リストを抽出（AND条件）
+    function getFilteredQuestions() {
+      const { mode, category, level } = state.settings;
+      let list = QUESTIONS.slice();
+
+      if (category !== "all") {
+        list = list.filter(q => q.cat === category);
+      }
+
+      if (level !== "all") {
+        const targetLv = Number(level);
+        list = list.filter(q => getLevelMeta(q.level).value === targetLv);
+      }
+
+      if (mode === "wrong") {
+        list = list.filter(q => state.progress[q.id] && state.progress[q.id].lastCorrect === false);
+      } else if (mode === "bookmarked") {
+        list = list.filter(q => state.progress[q.id] && state.progress[q.id].bookmarked);
+      }
+
+      return list;
+    }
+
+    function updateMatchHint() {
+      const matched = getFilteredQuestions();
+      const count = matched.length;
+      if (!el.matchHint || !el.startQuizBtn) return;
+
+      if (count === 0) {
+        el.matchHint.textContent = "条件に一致する問題がありません（モードやカテゴリを変更してください）";
+        el.matchHint.classList.add("error");
+        el.startQuizBtn.disabled = true;
+      } else {
+        const targetCount = state.settings.count === "all"
+          ? count
+          : Math.min(count, Number(state.settings.count));
+        el.matchHint.textContent = `条件に一致: ${count}問 → 今回 ${targetCount}問を出題`;
+        el.matchHint.classList.remove("error");
+        el.startQuizBtn.disabled = false;
+      }
+    }
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 演習開始
+    function startQuiz(customList) {
+      let pool = customList ? customList.slice() : getFilteredQuestions();
+      if (pool.length === 0) return;
+
+      if (!customList) {
+        const mode = state.settings.mode;
+        if (mode === "id") {
+          pool.sort((a, b) => a.id - b.id);
+        } else if (mode === "unanswered") {
+          const unanswered = shuffle(pool.filter(q => !state.progress[q.id] || state.progress[q.id].attempts === 0));
+          const answered = shuffle(pool.filter(q => state.progress[q.id] && state.progress[q.id].attempts > 0));
+          pool = unanswered.concat(answered);
+        } else {
+          pool = shuffle(pool);
+        }
+
+        if (state.settings.count !== "all") {
+          pool = pool.slice(0, Number(state.settings.count));
+        }
+      }
+
+      state.session.questions = pool;
+      state.session.currentIndex = 0;
+      state.session.results = [];
+      showView("quiz");
+      renderQuestion();
+    }
+
+    // 問題描画（設問中は難易度を一切表示しない）
+    function renderQuestion() {
+      stopTimer();
+      const q = state.session.questions[state.session.currentIndex];
+      if (!q) return;
+
+      const total = state.session.questions.length;
+      state.session.answered = false;
+      state.session.questionStartTime = Date.now();
+
+      if (el.quizProgressBadge) el.quizProgressBadge.textContent = `${state.session.currentIndex + 1} / ${total}`;
+      if (el.quizIdBadge) el.quizIdBadge.textContent = formatId(q.id);
+      if (el.quizCatBadge) el.quizCatBadge.textContent = q.cat;
+
+      updateQuizBookmarkBtn(q.id);
+
+      // 空欄ハイライト
+      if (el.questionText) {
+        const safeQ = escapeHtml(q.q).replace(/_{3,}/g, '<span class="blank-highlight">_______</span>');
+        el.questionText.innerHTML = safeQ;
+      }
+
+      // 選択肢生成
+      if (el.optionsContainer) {
+        el.optionsContainer.innerHTML = q.options.map((opt, idx) => `
+          <button type="button" class="option-btn" data-index="${idx}">
+            <span class="option-key">${LETTERS[idx]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `).join("");
+
+        el.optionsContainer.querySelectorAll(".option-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            handleAnswer(Number(btn.dataset.index), false);
+          });
+        });
+      }
+
+      if (el.explanationPanel) el.explanationPanel.classList.add("hidden");
+
+      // タイマー開始
+      if (state.settings.timer > 0) {
+        if (el.timerWrap) el.timerWrap.classList.remove("hidden");
+        startTimer(state.settings.timer);
+      } else {
+        if (el.timerWrap) el.timerWrap.classList.add("hidden");
+      }
+    }
+
+    function updateQuizBookmarkBtn(id) {
+      if (!el.quizBookmarkBtn) return;
+      const rec = getRecord(id);
+      el.quizBookmarkBtn.classList.toggle("active", !!rec.bookmarked);
+      el.quizBookmarkBtn.textContent = rec.bookmarked ? "★ ブックマーク済" : "☆ ブックマーク";
+    }
+
+    function startTimer(seconds) {
+      const totalMs = seconds * 1000;
+      state.session.remainingMs = totalMs;
+      updateTimerUI(totalMs, totalMs);
+
+      const startAt = Date.now();
+      state.session.timerInterval = setInterval(() => {
+        const elapsed = Date.now() - startAt;
+        const remain = Math.max(0, totalMs - elapsed);
+        state.session.remainingMs = remain;
+        updateTimerUI(remain, totalMs);
+
+        if (remain <= 0) {
+          stopTimer();
+          handleAnswer(-1, true);
+        }
+      }, 100);
+    }
+
+    function stopTimer() {
+      if (state.session.timerInterval) {
+        clearInterval(state.session.timerInterval);
+        state.session.timerInterval = null;
+      }
+    }
+
+    function updateTimerUI(remainMs, totalMs) {
+      const sec = (remainMs / 1000).toFixed(1);
+      const pct = Math.max(0, (remainMs / totalMs) * 100);
+      const isUrgent = remainMs <= 5000;
+
+      if (el.timerValue) {
+        el.timerValue.textContent = `${sec}秒`;
+        el.timerValue.classList.toggle("urgent", isUrgent);
+      }
+      if (el.timerBar) {
+        el.timerBar.style.width = `${pct}%`;
+        el.timerBar.classList.toggle("urgent", isUrgent);
+      }
+    }
+
+    // 解答処理（防御的DOM更新付き）
+    function handleAnswer(selectedIndex, isTimeUp) {
+      if (state.session.answered) return;
+      state.session.answered = true;
+      stopTimer();
+
+      const q = state.session.questions[state.session.currentIndex];
+      if (!q) return;
+
+      const elapsedSec = Math.max(0.1, (Date.now() - state.session.questionStartTime) / 1000);
+      const isCorrect = !isTimeUp && selectedIndex === q.ans;
+
+      // 進捗保存
+      const rec = getRecord(q.id);
+      rec.attempts += 1;
+      if (isCorrect) rec.correct += 1;
+      rec.lastCorrect = isCorrect;
+      saveProgress();
+
+      // セッション結果記録
+      state.session.results.push({
+        q,
+        selected: selectedIndex,
+        isCorrect,
+        timeUp: isTimeUp,
+        elapsed: elapsedSec
+      });
+
+      // 選択肢のハイライト
+      if (el.optionsContainer) {
+        const buttons = el.optionsContainer.querySelectorAll(".option-btn");
+        buttons.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === q.ans) {
+            btn.classList.add("correct");
+          } else if (idx === selectedIndex && !isCorrect) {
+            btn.classList.add("wrong");
+          }
+        });
+      }
+
+      // 問題文の空欄を正解語で埋める
+      if (el.questionText) {
+        const filledQ = escapeHtml(q.q).replace(
+          /_{3,}/g,
+          `<span class="blank-highlight">${escapeHtml(q.options[q.ans])}</span>`
+        );
+        el.questionText.innerHTML = filledQ;
+      }
+
+      // 解説パネル表示
+      if (el.resultBadge) {
+        if (isTimeUp) {
+          el.resultBadge.className = "result-badge wrong";
+          el.resultBadge.textContent = `⏱️ タイムアップ（正解: ${LETTERS[q.ans]} ${q.options[q.ans]}）`;
+        } else if (isCorrect) {
+          el.resultBadge.className = "result-badge correct";
+          el.resultBadge.textContent = `⭕ 正解！（${elapsedSec.toFixed(1)}秒）`;
+        } else {
+          el.resultBadge.className = "result-badge wrong";
+          el.resultBadge.textContent = `❌ 不正解（正解: ${LETTERS[q.ans]} ${q.options[q.ans]}）`;
+        }
+      }
+
+      if (el.expPoint) el.expPoint.textContent = q.point || "";
+      if (el.expTrans) el.expTrans.textContent = q.trans || "";
+      if (el.expDetail) el.expDetail.textContent = q.exp || "";
+
+      // 回答直後にのみ難易度バッジを表示
+      if (el.expLevelBadge) {
+        const lvMeta = getLevelMeta(q.level);
+        el.expLevelBadge.className = `level-badge lv${lvMeta.value}`;
+        el.expLevelBadge.textContent = lvMeta.label;
+      }
+
+      const isLast = state.session.currentIndex >= state.session.questions.length - 1;
+      if (el.nextQuestionBtn) {
+        el.nextQuestionBtn.textContent = isLast ? "結果サマリーを見る 🏁" : "次の問題へ →";
+      }
+      if (el.explanationPanel) {
+        el.explanationPanel.classList.remove("hidden");
+      }
+    }
+
+    // 次の問題へ遷移（未回答ガード・二重クリック防止・サマリー遷移・スクロールリセット）
+    function nextQuestion() {
+      if (!state.session.answered) return;
+      state.session.answered = false;
+      stopTimer();
+
+      state.session.currentIndex += 1;
+      if (state.session.currentIndex >= state.session.questions.length) {
+        renderSummary();
+        showView("summary");
+      } else {
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // 結果サマリー描画
+    function renderSummary() {
+      const results = state.session.results;
+      const total = results.length;
+      const correctCount = results.filter(r => r.isCorrect).length;
+      const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      const avgTime = total > 0
+        ? (results.reduce((sum, r) => sum + r.elapsed, 0) / total).toFixed(1)
+        : "0.0";
+
+      if (el.summaryScore) el.summaryScore.textContent = `${correctCount} / ${total} (${rate}%)`;
+      if (el.summaryAvgTime) el.summaryAvgTime.textContent = `平均解答時間: ${avgTime}秒`;
+
+      const wrongQuestions = results.filter(r => !r.isCorrect).map(r => r.q);
+      if (el.retryWrongBtn) {
+        el.retryWrongBtn.classList.toggle("hidden", wrongQuestions.length === 0);
+        el.retryWrongBtn.onclick = () => startQuiz(wrongQuestions);
+      }
+
+      if (el.reviewList) {
+        el.reviewList.innerHTML = results.map((r, idx) => {
+          const rec = getRecord(r.q.id);
+          const correctWord = r.q.options[r.q.ans];
+          const lvMeta = getLevelMeta(r.q.level);
+          return `
+            <div class="review-item">
+              <div class="review-row" data-toggle="${idx}">
+                <div class="review-left">
+                  <span class="review-mark ${r.isCorrect ? "ok" : "ng"}">${r.isCorrect ? "⭕" : "❌"}</span>
+                  <span class="badge id-badge">${formatId(r.q.id)}</span>
+                  <span class="level-badge lv${lvMeta.value}">${escapeHtml(lvMeta.label)}</span>
+                  <span class="badge">${escapeHtml(r.q.cat)}</span>
+                  <span class="review-word">${escapeHtml(correctWord)}</span>
+                </div>
+                <button type="button" class="bookmark-btn ${rec.bookmarked ? "active" : ""}" data-bm="${r.q.id}">
+                  ${rec.bookmarked ? "★" : "☆"}
+                </button>
+              </div>
+              <div class="review-detail hidden" id="reviewDetail_${idx}">
+                <p style="margin-bottom:8px;font-weight:600;">${escapeHtml(r.q.q || "")}</p>
+                <p style="margin-bottom:6px;color:var(--primary);font-weight:700;">⚡ ${escapeHtml(r.q.point || "")}</p>
+                <p style="margin-bottom:6px;">🇯🇵 ${escapeHtml(r.q.trans || "")}</p>
+                <p style="color:var(--text-sub);">📘 ${escapeHtml(r.q.exp || "")}</p>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        el.reviewList.querySelectorAll(".review-row").forEach(row => {
+          row.addEventListener("click", (e) => {
+            if (e.target.closest("[data-bm]")) return;
+            const idx = row.dataset.toggle;
+            const detail = document.getElementById(`reviewDetail_${idx}`);
+            if (detail) detail.classList.toggle("hidden");
+          });
+        });
+
+        el.reviewList.querySelectorAll("[data-bm]").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = Number(btn.dataset.bm);
+            const rec = getRecord(id);
+            rec.bookmarked = !rec.bookmarked;
+            saveProgress();
+            btn.classList.toggle("active", rec.bookmarked);
+            btn.textContent = rec.bookmarked ? "★" : "☆";
+          });
+        });
+      }
+    }
+
+    // 設定ピルボタンのバインド
+    function bindPillGroup(container, settingKey, isNumber) {
+      if (!container) return;
+      container.querySelectorAll(".pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          container.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.settings[settingKey] = isNumber ? Number(btn.dataset.value) : btn.dataset.value;
+          updateMatchHint();
+        });
+      });
+    }
+
+    // キーボードショートカット
+    function handleKeyDown(e) {
+      if (!el.quizView || el.quizView.classList.contains("hidden")) return;
+      if (el.resetModal && !el.resetModal.classList.contains("hidden")) return;
+      if (el.leaveModal && !el.leaveModal.classList.contains("hidden")) return;
+
+      const key = e.key.toLowerCase();
+      if (!state.session.answered) {
+        const map = { "1": 0, "2": 1, "3": 2, "4": 3, "a": 0, "b": 1, "c": 2, "d": 3 };
+        if (key in map) {
+          e.preventDefault();
+          handleAnswer(map[key], false);
+        }
+      } else if (key === "enter" || key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    }
+
+    // アプリ初期化（問題データ読み込み完了後に実行）
+    function initApp() {
+      el.homeView = document.getElementById("homeView");
+      el.quizView = document.getElementById("quizView");
+      el.summaryView = document.getElementById("summaryView");
+
+      el.themeToggleBtn = document.getElementById("themeToggleBtn");
+      el.resetHistoryBtn = document.getElementById("resetHistoryBtn");
+
+      el.collectionCountText = document.getElementById("collectionCountText");
+      el.latestIdBadge = document.getElementById("latestIdBadge");
+      el.collectionProgressBar = document.getElementById("collectionProgressBar");
+      el.statAttempted = document.getElementById("statAttempted");
+      el.statAccuracy = document.getElementById("statAccuracy");
+      el.statReview = document.getElementById("statReview");
+      el.statBookmarked = document.getElementById("statBookmarked");
+      el.categoryBars = document.getElementById("categoryBars");
+      el.levelBars = document.getElementById("levelBars");
+
+      el.countOptions = document.getElementById("countOptions");
+      el.modeOptions = document.getElementById("modeOptions");
+      el.categoryOptions = document.getElementById("categoryOptions");
+      el.levelOptions = document.getElementById("levelOptions");
+      el.timerOptions = document.getElementById("timerOptions");
+      el.startQuizBtn = document.getElementById("startQuizBtn");
+      el.matchHint = document.getElementById("matchHint");
+
+      el.backHomeBtn = document.getElementById("backHomeBtn");
+      el.quizProgressBadge = document.getElementById("quizProgressBadge");
+      el.quizIdBadge = document.getElementById("quizIdBadge");
+      el.quizCatBadge = document.getElementById("quizCatBadge");
+      el.quizBookmarkBtn = document.getElementById("quizBookmarkBtn");
+      el.timerWrap = document.getElementById("timerWrap");
+      el.timerValue = document.getElementById("timerValue");
+      el.timerBar = document.getElementById("timerBar");
+      el.questionText = document.getElementById("questionText");
+      el.optionsContainer = document.getElementById("optionsContainer");
+      el.explanationPanel = document.getElementById("explanationPanel");
+      el.resultBadge = document.getElementById("resultBadge");
+      el.expLevelBadge = document.getElementById("expLevelBadge");
+      el.expPoint = document.getElementById("expPoint");
+      el.expTrans = document.getElementById("expTrans");
+      el.expDetail = document.getElementById("expDetail");
+      el.nextQuestionBtn = document.getElementById("nextQuestionBtn");
+
+      el.summaryScore = document.getElementById("summaryScore");
+      el.summaryAvgTime = document.getElementById("summaryAvgTime");
+      el.retryWrongBtn = document.getElementById("retryWrongBtn");
+      el.summaryHomeBtn = document.getElementById("summaryHomeBtn");
+      el.reviewList = document.getElementById("reviewList");
+
+      el.resetModal = document.getElementById("resetModal");
+      el.cancelResetBtn = document.getElementById("cancelResetBtn");
+      el.confirmResetBtn = document.getElementById("confirmResetBtn");
+
+      el.backTopBtn = document.getElementById("backTopBtn");
+      el.leaveModal = document.getElementById("leaveModal");
+      el.cancelLeaveBtn = document.getElementById("cancelLeaveBtn");
+
+      loadProgress();
+      initTheme();
+
+      // トップへ戻るボタン（演習中のみ確認モーダルを表示）
+      if (el.backTopBtn) {
+        el.backTopBtn.addEventListener("click", (e) => {
+          if (el.quizView && !el.quizView.classList.contains("hidden")) {
+            e.preventDefault();
+            if (el.leaveModal) el.leaveModal.classList.remove("hidden");
+          }
+        });
+      }
+      if (el.cancelLeaveBtn && el.leaveModal) {
+        el.cancelLeaveBtn.addEventListener("click", () => {
+          el.leaveModal.classList.add("hidden");
+        });
+      }
+
+      if (el.themeToggleBtn) {
+        el.themeToggleBtn.addEventListener("click", () => {
+          const current = document.documentElement.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+      }
+
+      if (el.resetHistoryBtn && el.resetModal) {
+        el.resetHistoryBtn.addEventListener("click", () => {
+          el.resetModal.classList.remove("hidden");
+        });
+      }
+      if (el.cancelResetBtn && el.resetModal) {
+        el.cancelResetBtn.addEventListener("click", () => {
+          el.resetModal.classList.add("hidden");
+        });
+      }
+      if (el.confirmResetBtn && el.resetModal) {
+        el.confirmResetBtn.addEventListener("click", () => {
+          state.progress = {};
+          saveProgress();
+          el.resetModal.classList.add("hidden");
+          renderDashboard();
+          updateMatchHint();
+        });
+      }
+
+      bindPillGroup(el.countOptions, "count", false);
+      bindPillGroup(el.modeOptions, "mode", false);
+      bindPillGroup(el.categoryOptions, "category", false);
+      bindPillGroup(el.levelOptions, "level", false);
+      bindPillGroup(el.timerOptions, "timer", true);
+
+      if (el.startQuizBtn) el.startQuizBtn.addEventListener("click", () => startQuiz());
+      if (el.backHomeBtn) el.backHomeBtn.addEventListener("click", () => showView("home"));
+      if (el.summaryHomeBtn) el.summaryHomeBtn.addEventListener("click", () => showView("home"));
+      if (el.nextQuestionBtn) el.nextQuestionBtn.addEventListener("click", nextQuestion);
+
+      if (el.quizBookmarkBtn) {
+        el.quizBookmarkBtn.addEventListener("click", () => {
+          const q = state.session.questions[state.session.currentIndex];
+          if (!q) return;
+          const rec = getRecord(q.id);
+          rec.bookmarked = !rec.bookmarked;
+          saveProgress();
+          updateQuizBookmarkBtn(q.id);
+        });
+      }
+
+      document.addEventListener("keydown", handleKeyDown);
+
+      renderDashboard();
+      updateMatchHint();
+    }
+  </script>
+
+  <!-- =========================================================================
+       問題データ専用スクリプト（第1弾 Q001〜Q030 ＋ 第2弾以降の追記エリア）
+       ========================================================================= -->
+  <script>
+    // === 第1弾（Q001〜Q030） ===
+    QUESTIONS.push(
+      // --- 時制（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 1,
+        cat: "時制",
+        level: 1,
+        q: "Ms. Nakamura _______ as the regional logistics coordinator since she joined the Osaka branch in 2021.",
+        options: ["works", "has worked", "worked", "will work"],
+        ans: 1,
+        point: "since + 過去の起点 → 現在完了形（has + 過去分詞）を即決",
+        trans: "中村さんは2021年に大阪支店に入社して以来、地域物流コーディネーターとして勤務しています。",
+        exp: "since she joined ... in 2021（2021年に入社して以来ずっと）という継続の目印があるため、現在完了形 (B) has worked が唯一解。(A)現在形は習慣、(C)過去形は過去の一時点、(D)未来形は意味が合わない。"
+      },
+      {
+        id: 2,
+        cat: "時制",
+        level: 1,
+        q: "The accounting team _______ the annual tax filings last Friday afternoon.",
+        options: ["submits", "has submitted", "submitted", "will submit"],
+        ans: 2,
+        point: "last Friday afternoon（明確な過去の時点）→ 過去形",
+        trans: "経理チームは先週金曜日の午後に年次税務申告書を提出しました。",
+        exp: "last Friday afternoon のように明確な過去を表す語句がある場合、現在完了形 (B) は使えず過去形 (C) submitted を選ぶ。(A)現在形・(D)未来形は時制が不一致。"
+      },
+      {
+        id: 3,
+        cat: "時制",
+        level: 2,
+        q: "We will notify all registered attendees as soon as the revised seminar schedule _______ finalized.",
+        options: ["is", "will be", "was", "has been"],
+        ans: 0,
+        point: "時・条件の副詞節（as soon as）の中では未来のことでも現在形",
+        trans: "改訂されたセミナースケジュールが確定次第、登録済みの全参加者に通知いたします。",
+        exp: "as soon as（〜するとすぐに）は時を表す副詞節を導くため、未来の内容でも will を使わず現在形 (A) is にする。(B) will be は定番のひっかけ。(C)は過去、(D)は受動完了だが「確定次第」の一般的な条件には現在形が自然。"
+      },
+      {
+        id: 4,
+        cat: "時制",
+        level: 2,
+        q: "By the end of next month, the construction crew _______ all structural reinforcements on the north wing.",
+        options: ["completes", "completed", "will have completed", "is completing"],
+        ans: 2,
+        point: "By the end of next month（未来の期限）→ 未来完了形（will have + 過去分詞）",
+        trans: "来月末までに、建設作業員は北棟のすべての構造補強を完了している予定です。",
+        exp: "「by + 未来の時点（来月末までに）」と相性が最も良いのが未来完了形 (C) will have completed。(A)現在形・(B)過去形は時制不一致。(D)現在進行形は「完了」のニュアンスを出せない。"
+      },
+      {
+        id: 5,
+        cat: "時制",
+        level: 3,
+        q: "By the time the chief engineer arrived at the plant, the night-shift technicians _______ the faulty valve.",
+        options: ["replace", "have replaced", "had already replaced", "will replace"],
+        ans: 2,
+        point: "By the time + 過去形（arrived）→ それより前の完了＝過去完了形（had + 過去分詞）",
+        trans: "主任技術者が工場に到着するまでに、夜勤の技術者たちはすでに故障したバルブを交換し終えていました。",
+        exp: "工場長が到着した（過去）時点で、すでに交換が終わっていた（大過去）ため過去完了形 (C) had already replaced が正解。(B)現在完了形は過去の基準点 arrived と噛み合わない。(A)(D)も時制不一致。"
+      },
+      {
+        id: 6,
+        cat: "時制",
+        level: 3,
+        q: "Please let the reception desk know if any international guests _______ special dietary accommodations during the banquet.",
+        options: ["will require", "required", "require", "had required"],
+        ans: 2,
+        point: "条件の副詞節（if）の中では未来のことでも現在形",
+        trans: "海外からの招待客が宴会中に特別な食事配慮を必要とする場合は、受付デスクまでお知らせください。",
+        exp: "宴会（未来）に向けての条件を表す if 節なので will を使わず現在形 (C) require を選ぶ。(A) will require は日本語訳に釣られやすい罠。(B)(D)は過去時制のため命令文 Please let ... know と不整合。"
+      },
+
+      // --- 態・主語一致（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 7,
+        cat: "態・主語一致",
+        level: 1,
+        q: "All quarterly expense reports must _______ by the department manager before reimbursement is processed.",
+        options: ["approve", "be approved", "approving", "approved"],
+        ans: 1,
+        point: "主語（reports）が「承認される」側＋後ろに by 〜 → 助動詞の受動態（be + 過去分詞）",
+        trans: "すべての四半期経費報告書は、払い戻し処理の前に部門長によって承認されなければなりません。",
+        exp: "助動詞 must の後ろで受動態を作る (B) be approved が正解。(A)能動態だと目的語が必要。(C)(D)は助動詞の直後に単独で置けない。"
+      },
+      {
+        id: 8,
+        cat: "態・主語一致",
+        level: 1,
+        q: "The newly renovated conference center _______ complimentary high-speed wireless Internet to all exhibitors.",
+        options: ["provide", "provides", "are providing", "were provided"],
+        ans: 1,
+        point: "単数主語（center）＋後ろに目的語（Internet）→ 能動態・三単現の動詞",
+        trans: "新しく改装された会議センターは、すべての出展者に無料の高速無線インターネットを提供しています。",
+        exp: "後ろに目的語 complimentary high-speed wireless Internet があるため能動態。主語が単数なので (B) provides を選ぶ。(A)(C)は複数扱い、(D)は受動態かつ複数で不可。"
+      },
+      {
+        id: 9,
+        cat: "態・主語一致",
+        level: 2,
+        q: "The list of recommended software upgrades for all regional offices _______ been posted on the company intranet.",
+        options: ["have", "has", "are", "were"],
+        ans: 1,
+        point: "長い主語の核を見抜く：The list (of ... offices) → 単数扱い（has）",
+        trans: "全地域オフィス向けの推奨ソフトウェア更新リストが、社内イントラネットに掲載されました。",
+        exp: "of 以降の名詞（upgrades, offices）は複数だが、主語の核は単数名詞 The list。さらに後ろが been posted なので現在完了受動態を作る (B) has が正解。(A)は複数、(C)(D)は been と繋がらない。"
+      },
+      {
+        id: 10,
+        cat: "態・主語一致",
+        level: 2,
+        q: "The number of subscribers to our digital business journal _______ increased by nearly twenty percent this year.",
+        options: ["have", "has", "are", "were"],
+        ans: 1,
+        point: "The number of + 複数名詞 ＝「〜の数」→ 単数扱い（has）",
+        trans: "当社のデジタルビジネス誌の購読者数は、今年およそ20パーセント増加しました。",
+        exp: "A number of（たくさんの〜）は複数扱いだが、The number of（〜の数）は単数扱い。後ろに increased があるため (B) has が正解。(A)は複数、(C)(D)は受動態になり不自然。"
+      },
+      {
+        id: 11,
+        cat: "態・主語一致",
+        level: 3,
+        q: "A minor power outage _______ at the Nagoya warehouse yesterday morning, temporarily halting the conveyor belts.",
+        options: ["was occurred", "occurred", "occurring", "has been occurred"],
+        ans: 1,
+        point: "occur は自動詞 → 受動態（be occurred）にできない超頻出の罠",
+        trans: "昨日の朝、名古屋倉庫で小規模な停電が発生し、ベルトコンベアが一時停止しました。",
+        exp: "occur（発生する）は自動詞のため受動態を作れない。(A)(D)の受動態は文法的に誤り。yesterday morning があるので過去形 (B) occurred が唯一解。(C)は本動詞になれない。"
+      },
+      {
+        id: 12,
+        cat: "態・主語一致",
+        level: 3,
+        q: "Each of the newly hired sales representatives _______ required to complete a two-week product certification course.",
+        options: ["are", "is", "were", "have"],
+        ans: 1,
+        point: "Each of + 複数名詞 → 単数扱い（is）",
+        trans: "新しく採用された営業担当者はそれぞれ、2週間の製品認定コースを修了することが義務付けられています。",
+        exp: "後ろに複数名詞 representatives があっても、主語の核は Each（それぞれ1人ずつ）なので単数扱い。(B) is が正解。(A)(C)は複数扱い、(D) have required だと能動態になり意味が通らない。"
+      },
+
+      // --- 不定詞・動名詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 13,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "After reviewing the budget forecast, the committee decided _______ the office relocation until next spring.",
+        options: ["postponing", "to postpone", "postpone", "postponed"],
+        ans: 1,
+        point: "decide + to do（未来志向の動詞は to 不定詞を目的語にとる）",
+        trans: "予算予測を検討した後、委員会はオフィス移転を来春まで延期することを決定しました。",
+        exp: "decide は目的語に to 不定詞のみをとる基本動詞。(B) to postpone が正解。(A)動名詞・(C)原形・(D)過去分詞は不可。"
+      },
+      {
+        id: 14,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "The marketing team is currently considering _______ a local agency to manage our social media campaigns.",
+        options: ["to hire", "hire", "hiring", "hired"],
+        ans: 2,
+        point: "consider + -ing（動名詞のみを目的語にとる定番動詞）",
+        trans: "マーケティングチームは現在、SNSキャンペーンを管理するために現地の代理店を雇うことを検討しています。",
+        exp: "consider（〜することを検討する）は目的語に動名詞（-ing）のみをとる超頻出動詞。(C) hiring が正解。(A) to hire は定番のひっかけ。(B)(D)も不可。"
+      },
+      {
+        id: 15,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "We look forward to _______ your feedback on the prototype before the final design review.",
+        options: ["receive", "receiving", "received", "be received"],
+        ans: 1,
+        point: "look forward to + -ing（前置詞 to の後ろは動名詞）",
+        trans: "最終デザインレビューの前に、試作品に対する皆様からのフィードバックをいただけるのを楽しみにしております。",
+        exp: "look forward to の to は不定詞ではなく前置詞なので、後ろには名詞または動名詞 (B) receiving が来る。(A) receive を選ぶのは最も多いミス。(C)(D)も不可。"
+      },
+      {
+        id: 16,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "The facility manager reminded all laboratory staff _______ the ventilation system before leaving each evening.",
+        options: ["checking", "to check", "check", "checked"],
+        ans: 1,
+        point: "remind + 人 + to do（SVO to do の定番語法）",
+        trans: "施設管理者は、毎晩退勤する前に換気システムを点検するよう全研究所スタッフに念押ししました。",
+        exp: "remind + 人 + to do（人に〜するよう念押しする）の形。(B) to check が正解。(A)動名詞、(C)原形、(D)過去分詞はこの語法に当てはまらない。"
+      },
+      {
+        id: 17,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "We regret _______ you that the morning express train to Kyoto has been canceled due to heavy rain.",
+        options: ["informing", "to inform", "inform", "informed"],
+        ans: 1,
+        point: "regret to do（残念ながらこれから〜する）vs regret -ing（過去にしたことを後悔する）",
+        trans: "残念ながら、大雨のため京都行きの午前中の特急列車が運休となりましたことをお知らせいたします。",
+        exp: "「残念ながら〜をお知らせします」というビジネス定型表現は regret to inform。(A) informing だと「知らせたことを後悔している」になり文脈に合わない。(C)(D)は文法的に不可。"
+      },
+      {
+        id: 18,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "Several board members strongly objected to _______ the manufacturing plant without a comprehensive cost analysis.",
+        options: ["close", "closing", "closed", "be closed"],
+        ans: 1,
+        point: "object to + -ing（〜することに反対する：前置詞 to の罠）",
+        trans: "複数の取締役が、包括的なコスト分析なしに製造工場を閉鎖することに強く反対しました。",
+        exp: "object to の to は前置詞であるため、後ろには動名詞 (B) closing を置く。(A) close は不定詞と誤認させる典型的な罠。(C)(D)は不可。"
+      },
+
+      // --- 分詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 19,
+        cat: "分詞",
+        level: 1,
+        q: "Please review the _______ itinerary carefully and report any scheduling conflicts to the travel desk.",
+        options: ["attach", "attaching", "attached", "attachment"],
+        ans: 2,
+        point: "the + [空欄] + 名詞（itinerary）：旅程は「添付された」側 → 過去分詞",
+        trans: "添付された旅程表を注意深く確認し、スケジュールの重複があればトラベルデスクまで報告してください。",
+        exp: "名詞 itinerary（旅程）は「添付された」受動の関係なので過去分詞 (C) attached が正解。(B) attaching は能動「添付している」、(A)動詞原形、(D)名詞は形容詞位置に入らない。"
+      },
+      {
+        id: 20,
+        cat: "分詞",
+        level: 1,
+        q: "Many attendees were deeply _______ with the keynote speaker's practical advice on project management.",
+        options: ["satisfy", "satisfying", "satisfied", "satisfaction"],
+        ans: 2,
+        point: "感情動詞の分詞：人が主語（attendees）→ 過去分詞（satisfied）",
+        trans: "多くの参加者が、プロジェクト管理に関する基調講演者の実践的な助言に深く満足していました。",
+        exp: "satisfy（満足させる）のような感情動詞は、人が「満足している」場合 be satisfied with 〜 を使う。(B) satisfying はモノ・コトが「満足感を与える」場合。(A)動詞原形、(D)名詞。"
+      },
+      {
+        id: 21,
+        cat: "分詞",
+        level: 2,
+        q: "All invoices _______ after 5:00 P.M. on Friday will be processed on the following Monday morning.",
+        options: ["receive", "receiving", "received", "to receive"],
+        ans: 2,
+        point: "名詞（invoices）の後置修飾：請求書は「受領される」側 → 過去分詞",
+        trans: "金曜日の午後5時以降に受領されたすべての請求書は、翌週月曜日の朝に処理されます。",
+        exp: "本動詞は will be processed なので、空欄は All invoices を後ろから修飾する分詞。請求書は「受け取られる」側なので過去分詞 (C) received が正解。(A)動詞原形は本動詞が2つになり不可、(B)は能動。"
+      },
+      {
+        id: 22,
+        cat: "分詞",
+        level: 2,
+        q: "Employees _______ to participate in the leadership seminar must register online by Wednesday.",
+        options: ["wish", "wishing", "wished", "to wishing"],
+        ans: 1,
+        point: "名詞（Employees）の後置修飾：従業員は「希望している」側 → 現在分詞",
+        trans: "リーダーシップセミナーへの参加を希望する従業員は、水曜日までにオンラインで登録しなければなりません。",
+        exp: "本動詞は must register。主語 Employees は「参加を希望する（能動）」側なので現在分詞 (B) wishing を選ぶ。(A)は動詞が重複、(C)は受動で不自然、(D)は文法誤り。"
+      },
+      {
+        id: 23,
+        cat: "分詞",
+        level: 3,
+        q: "_______ from recycled aluminum, the new laptop chassis is both lightweight and exceptionally durable.",
+        options: ["Constructing", "Constructed", "Construct", "To constructing"],
+        ans: 1,
+        point: "分詞構文：主節の主語（the new laptop chassis）が「作られる」側 → 過去分詞",
+        trans: "再生アルミニウムから作られているため、新しいノートパソコンの筐体は軽量でありながら非常に頑丈です。",
+        exp: "文頭の分詞構文は主節の主語との関係で能動・受動を決める。筐体（chassis）は「再生アルミから作られている」受動関係なので (B) Constructed が正解。(A)は能動、(C)命令文はカンマで繋げない、(D)誤り。"
+      },
+      {
+        id: 24,
+        cat: "分詞",
+        level: 3,
+        q: "With the annual audit _______ next week, the accounting staff has been working overtime to organize all receipts.",
+        options: ["approach", "approaching", "approached", "approaches"],
+        ans: 1,
+        point: "付帯状況の with + O + 分詞：監査が「迫っている（能動）」→ 現在分詞",
+        trans: "年次監査が来週に迫っているため、経理スタッフはすべての領収書を整理するために残業を続けています。",
+        exp: "「with + O + C」の構文。目的語 the annual audit は「近づいている」という能動関係（approach はここでは自動詞的に進行を表す）なので現在分詞 (B) approaching が正解。(A)(D)は定動詞で不可、(C)は受動。"
+      },
+
+      // --- 助動詞・仮定法・語法（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 25,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The safety inspector recommended that every warehouse worker _______ protective eyewear in the loading zone.",
+        options: ["wears", "wear", "wore", "wearing"],
+        ans: 1,
+        point: "提案・要求の動詞（recommend）+ that節 → 主語に関係なく動詞の原形",
+        trans: "安全検査官は、すべての倉庫作業員が荷積みエリアで保護メガネを着用するよう推奨しました。",
+        exp: "recommend, suggest, insist, request などの後ろの that 節では (should) + 動詞の原形を使う。単数主語 every warehouse worker に釣られて (A) wears を選ばないのが鉄則。(B) wear が正解。"
+      },
+      {
+        id: 26,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The automated alert system makes it easy for operators _______ equipment malfunctions immediately.",
+        options: ["detecting", "to detect", "detected", "detect"],
+        ans: 1,
+        point: "make it + 形容詞 + for A + to do（仮目的語 it 構文）",
+        trans: "自動警告システムにより、オペレーターは機器の不具合を直ちに検知しやすくなっています。",
+        exp: "形式目的語 it の真の目的語には to 不定詞をとる。(B) to detect が正解。make O do（使役）と混同して (D) detect を選ばないよう注意。"
+      },
+      {
+        id: 27,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "We need to have the conference room projector _______ before tomorrow morning's client presentation.",
+        options: ["repair", "repairing", "repaired", "to repair"],
+        ans: 2,
+        point: "使役動詞 have + モノ（O）+ 過去分詞（C）＝「Oを〜してもらう」",
+        trans: "明日の朝の顧客向けプレゼンテーションの前に、会議室のプロジェクターを修理してもらう必要があります。",
+        exp: "目的語 the conference room projector は「修理される」側なので過去分詞 (C) repaired を選ぶ。(A)原形や(B)現在分詞は「Oが〜する」能動関係になるため不可。"
+      },
+      {
+        id: 28,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "_______ you have any questions regarding your monthly invoice, please contact our billing department directly.",
+        options: ["Should", "Would", "Could", "Might"],
+        ans: 0,
+        point: "仮定法未来の倒置：Should + S + 動詞の原形（＝ If S should ...）",
+        trans: "月次請求書に関して何かご質問がございましたら、請求担当部署まで直接お問い合わせください。",
+        exp: "「万一〜の場合は」を表す If you should have ... から If を省略して倒置した (A) Should が正解。TOEIC Part 5 のビジネス文書で超頻出の定番パターン。(B)(C)(D)はこの倒置を作れない。"
+      },
+      {
+        id: 29,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "_______ the supplier notified us of the parts shortage earlier, we could have adjusted our production schedule.",
+        options: ["If", "Were", "Had", "Should"],
+        ans: 2,
+        point: "仮定法過去完了の倒置：Had + S + 過去分詞（＝ If S had + 過去分詞）",
+        trans: "もしサプライヤーが部品不足をもっと早く当社に知らせてくれていたなら、生産スケジュールを調整できたはずです。",
+        exp: "主節が could have adjusted（仮定法過去完了）であり、空欄の後ろが S + 過去分詞（notified）の語順になっているため、If を省略して倒置した (C) Had が唯一解。(A) If なら後ろに had が必要。"
+      },
+      {
+        id: 30,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "The delivery truck is already thirty minutes late; it _______ caught in the heavy traffic near the highway interchange.",
+        options: ["must have been", "should be", "can have been", "must be being"],
+        ans: 0,
+        point: "must have + 過去分詞 ＝「（過去に）〜したに違いない」（強い推量）",
+        trans: "配送トラックはすでに30分遅れています。高速道路のインターチェンジ付近の激しい渋滞に巻き込まれたに違いありません。",
+        exp: "すでに30分遅れているという現状から「渋滞に巻き込まれたに違いない」と過去の出来事を強く推量する (A) must have been が正解。(B)は「〜すべき」、(C)肯定文で can have p.p. は原則不可、(D)は不自然。"
+      }
+    );
+
+    // === 第2弾（Q031〜Q060） ===
+    QUESTIONS.push(
+      // --- 時制（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 31,
+        cat: "時制",
+        level: 1,
+        q: "Our research division _______ closely with university laboratories for the past five years.",
+        options: ["collaborates", "has collaborated", "collaborated", "will collaborate"],
+        ans: 1,
+        point: "for the past five years（過去5年間ずっと）→ 現在完了形（has + 過去分詞）",
+        trans: "当社の研究部門は、過去5年間にわたり大学の研究所と緊密に連携してきました。",
+        exp: "for the past five years（過去5年間ずっと）は過去から現在までの継続を表すため、現在完了形 (B) has collaborated が正解。(A)現在形、(C)過去形、(D)未来形は継続のニュアンスを出せない。"
+      },
+      {
+        id: 32,
+        cat: "時制",
+        level: 1,
+        q: "The board of directors _______ the merger proposal during an emergency session two weeks ago.",
+        options: ["approves", "has approved", "approved", "will have approved"],
+        ans: 2,
+        point: "two weeks ago（明確な過去の時点）→ 過去形を即決",
+        trans: "取締役会は2週間前の緊急会議で合併案を承認しました。",
+        exp: "two weeks ago のように明確な過去の一時点を示す語句がある場合、現在完了形 (B) は使えず過去形 (C) approved を選ぶ。(A)(D)も時制が不一致。"
+      },
+      {
+        id: 33,
+        cat: "時制",
+        level: 2,
+        q: "Once the regional warehouse _______ the shipment, an automated confirmation email will be sent to the client.",
+        options: ["receives", "will receive", "received", "had received"],
+        ans: 0,
+        point: "時を表す接続詞 Once の節内では未来のことでも現在形",
+        trans: "地域倉庫が貨物を受領次第、顧客に自動確認メールが送信されます。",
+        exp: "Once（いったん〜すると）は時・条件の副詞節を導くため、主節が未来（will be sent）でも従属節内は現在形 (A) receives を使う。(B) will receive は定番のひっかけ。"
+      },
+      {
+        id: 34,
+        cat: "時制",
+        level: 2,
+        q: "By next Friday, the IT department _______ migrating all employee accounts to the new cloud server.",
+        options: ["finishes", "finished", "will have finished", "was finishing"],
+        ans: 2,
+        point: "By next Friday（未来の完了期限）→ 未来完了形（will have + 過去分詞）",
+        trans: "来週の金曜日までに、IT部門は全従業員のアカウントを新しいクラウドサーバーへ移行し終えている予定です。",
+        exp: "「By + 未来の時点（〜までに完了している）」と相性が最も良いのは未来完了形 (C) will have finished。(A)(B)(D)はいずれも未来の完了を表せない。"
+      },
+      {
+        id: 35,
+        cat: "時制",
+        level: 3,
+        q: "The newly released software package _______ several advanced analytics modules that were previously sold separately.",
+        options: ["is containing", "contains", "has been containing", "was containing"],
+        ans: 1,
+        point: "contain は状態動詞 → 原則として進行形にしない（現在形）",
+        trans: "新たにリリースされたソフトウェアパッケージには、以前は別売りだった高度な分析モジュールがいくつか含まれています。",
+        exp: "contain（〜を含んでいる）は状態を表す動詞のため、原則として進行形 (A)(C)(D) にはできない。現在の製品仕様を述べる現在形 (B) contains が正解。"
+      },
+      {
+        id: 36,
+        cat: "時制",
+        level: 3,
+        q: "The ferry operator _______ all evening departures before the coastal storm reached the harbor.",
+        options: ["cancels", "has canceled", "had canceled", "will cancel"],
+        ans: 2,
+        point: "before + 過去形（reached）→ それより前の完了＝過去完了形（had + 過去分詞）",
+        trans: "沿岸の嵐が港に到達する前に、フェリー運航会社は夕方の出発便をすべて欠航にしていました。",
+        exp: "嵐が到達した（過去）よりも前の時点で欠航を決めていた（大過去）ため、過去完了形 (C) had canceled が最適。(B)現在完了形は過去の基準点 reached と併用できない。"
+      },
+
+      // --- 態・主語一致（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 37,
+        cat: "態・主語一致",
+        level: 1,
+        q: "The ergonomic office chair _______ by a team of industrial designers in Stockholm last year.",
+        options: ["designed", "was designed", "designing", "has designed"],
+        ans: 1,
+        point: "主語（chair）が「設計された」側＋後ろに by 〜＋last year → 過去受動態",
+        trans: "その人間工学に基づいたオフィスチェアは、昨年ストックホルムの工業デザイナーチームによって設計されました。",
+        exp: "椅子は「設計される」側であり、後ろに by a team と last year があるため、過去形の受動態 (B) was designed を選ぶ。(A)(D)は能動態、(C)は本動詞になれない。"
+      },
+      {
+        id: 38,
+        cat: "態・主語一致",
+        level: 1,
+        q: "Submitting monthly expense claims after the deadline _______ written approval from the finance director.",
+        options: ["require", "requires", "are requiring", "were required"],
+        ans: 1,
+        point: "動名詞主語（Submitting ...）は常に単数扱い → 三単現の動詞",
+        trans: "締め切り後に月次経費申請を提出するには、財務部長の書面による承認が必要です。",
+        exp: "主語が動名詞句（Submitting monthly expense claims ...）の場合、途中に複数名詞 claims があっても常に単数扱い。後ろに目的語 written approval があるため能動態の (B) requires が正解。"
+      },
+      {
+        id: 39,
+        cat: "態・主語一致",
+        level: 2,
+        q: "The results of the recent customer satisfaction survey _______ a strong preference for faster delivery options.",
+        options: ["indicates", "indicate", "is indicating", "was indicated"],
+        ans: 1,
+        point: "長い主語の核を見抜く：The results (of ... survey) → 複数扱い",
+        trans: "最近の顧客満足度調査の結果は、より迅速な配送オプションへの強い選好を示しています。",
+        exp: "直前の名詞 survey は単数だが、主語の核は複数名詞 The results。後ろに目的語 a strong preference があるため能動態・複数扱いの (B) indicate が正解。"
+      },
+      {
+        id: 40,
+        cat: "態・主語一致",
+        level: 2,
+        q: "A number of local retailers _______ participating in the city's autumn promotional campaign this weekend.",
+        options: ["is", "are", "was", "has been"],
+        ans: 1,
+        point: "A number of + 複数名詞 ＝「たくさんの〜」→ 複数扱い（are）",
+        trans: "今週末、多くの地元小売店が市の秋季販促キャンペーンに参加しています。",
+        exp: "The number of（〜の数）は単数扱いだが、A number of（たくさんの〜）は複数扱い。後ろに participating と this weekend があるため (B) are が正解。"
+      },
+      {
+        id: 41,
+        cat: "態・主語一致",
+        level: 3,
+        q: "The newly launched training curriculum _______ of four interactive workshops and a final practical assessment.",
+        options: ["is consisted", "consists", "consisting", "has been consisted"],
+        ans: 1,
+        point: "consist of（〜から成る）は自動詞 → 受動態にできない超頻出の罠",
+        trans: "新たに開始された研修カリキュラムは、4つの参加型ワークショップと最終実技評価から構成されています。",
+        exp: "日本語の「〜から構成されている」に釣られて受動態 (A)(D) を選びやすいが、consist of は自動詞なので受動態にできない。単数主語に呼応する (B) consists が正解。"
+      },
+      {
+        id: 42,
+        cat: "態・主語一致",
+        level: 3,
+        q: "Every invoice and purchase order issued by the regional office _______ archived in the digital ledger.",
+        options: ["are", "is", "were", "have been"],
+        ans: 1,
+        point: "Every A and B は常に単数扱い → is",
+        trans: "地域オフィスが発行するすべての請求書と発注書は、デジタル元帳に保管されます。",
+        exp: "and で2つの名詞が結ばれていても、先頭に Every（または Each）が付く「Every A and B」は文法上つねに単数扱いとなる。後ろが archived なので (B) is が正解。"
+      },
+
+      // --- 不定詞・動名詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 43,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "To reduce printing costs, the operations manager suggested _______ all internal newsletters digitally.",
+        options: ["to distribute", "distribute", "distributing", "distributed"],
+        ans: 2,
+        point: "suggest + -ing（動名詞のみを目的語にとる超頻出動詞）",
+        trans: "印刷コストを削減するため、業務部長はすべての社内報をデジタル配信することを提案しました。",
+        exp: "suggest（〜することを提案する）は目的語に動名詞（-ing）のみをとり、to 不定詞 (A) は不可。(C) distributing が正解。"
+      },
+      {
+        id: 44,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "Despite the tight deadline, the engineering team managed _______ the prototype before the trade show opened.",
+        options: ["completing", "to complete", "complete", "completed"],
+        ans: 1,
+        point: "manage + to do（なんとか〜し遂げる：to 不定詞のみをとる動詞）",
+        trans: "厳しい締め切りにもかかわらず、エンジニアリングチームは展示会の開幕前になんとか試作品を完成させました。",
+        exp: "manage は「manage to do（なんとか〜する）」の形で to 不定詞のみを目的語にとる。(B) to complete が正解。(A)動名詞は不可。"
+      },
+      {
+        id: 45,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "The legal advisor strongly advised the board _______ the licensing contract until the patent review concludes.",
+        options: ["not signing", "not to sign", "to not signing", "do not sign"],
+        ans: 1,
+        point: "advise + 人 + not to do（不定詞の否定は to の直前に not）",
+        trans: "法務顧問は取締役会に対し、特許審査が終了するまでライセンス契約に署名しないよう強く助言しました。",
+        exp: "「advise + O + to do（Oに〜するよう助言する）」の否定形は、to の直前に not を置く (B) not to sign が正解。"
+      },
+      {
+        id: 46,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "Our logistics division is fully committed to _______ carbon emissions across all domestic delivery routes.",
+        options: ["reduce", "reducing", "reduced", "reductions"],
+        ans: 1,
+        point: "be committed to + -ing（前置詞 to の後ろは動名詞）",
+        trans: "当社の物流部門は、国内の全配送ルートにおける二酸化炭素排出量の削減に全面的に取り組んでいます。",
+        exp: "be committed to（〜に献身的に取り組む）の to は前置詞。後ろに目的語 carbon emissions が続いているため、名詞 (D) ではなく動名詞 (B) reducing を選ぶ。(A) reduce は定番の罠。"
+      },
+      {
+        id: 47,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "Because the legacy database caused frequent crashes, the clinic stopped _______ paper-based patient forms last month.",
+        options: ["to scan", "scanning", "scan", "scanned"],
+        ans: 1,
+        point: "stop -ing（〜するのをやめる）vs stop to do（〜するために立ち止まる）",
+        trans: "旧データベースが頻繁にクラッシュを引き起こしたため、そのクリニックは先月、紙の患者用紙をスキャンするのをやめました。",
+        exp: "文脈から「スキャンするのをやめた」という意味になるため、動名詞 (B) scanning が正解。(A) to scan だと「スキャンするために立ち止まった」になり意味が通らない。"
+      },
+      {
+        id: 48,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "Upgrading to automated sorting equipment has greatly contributed to _______ order fulfillment errors at the depot.",
+        options: ["minimize", "minimizing", "minimized", "minimal"],
+        ans: 1,
+        point: "contribute to + -ing（〜することに寄与する：前置詞 to の罠）",
+        trans: "自動仕分け装置への更新は、配送拠点での注文処理ミスを最小限に抑えることに大きく寄与しました。",
+        exp: "contribute to の to は前置詞であるため、後ろには動名詞 (B) minimizing を置く。(A) minimize は不定詞と誤認させる典型的な罠。"
+      },
+
+      // --- 分詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 49,
+        cat: "分詞",
+        level: 1,
+        q: "The third-quarter sales figures were especially _______ for the newly opened Kansai branch.",
+        options: ["encourage", "encouraging", "encouraged", "encouragement"],
+        ans: 1,
+        point: "感情動詞の分詞：モノ・コトが主語（sales figures）→ 現在分詞（encouraging）",
+        trans: "第3四半期の売上高は、新しく開設された関西支店にとってとりわけ心強いものでした。",
+        exp: "主語 The third-quarter sales figures（売上高）は人に「勇気・希望を与える」側なので、現在分詞形容詞 (B) encouraging が正解。(C) encouraged は人が主語のときに使う。"
+      },
+      {
+        id: 50,
+        cat: "分詞",
+        level: 1,
+        q: "Please discard the outdated price list and refer exclusively to the _______ version attached to this email.",
+        options: ["revise", "revising", "revised", "revision"],
+        ans: 2,
+        point: "the + [空欄] + 名詞（version）：版は「改訂された」側 → 過去分詞",
+        trans: "古い価格表は破棄し、このメールに添付された改訂版のみを参照してください。",
+        exp: "名詞 version（版）は「改訂された」受動関係にあるため、過去分詞形容詞 (C) revised が正解。(B) revising は能動、(A)動詞原形、(D)名詞。"
+      },
+      {
+        id: 51,
+        cat: "分詞",
+        level: 2,
+        q: "All ceramic components _______ at our Kyoto facility undergo rigorous thermal stress testing before shipment.",
+        options: ["manufacture", "manufacturing", "manufactured", "to manufacture"],
+        ans: 2,
+        point: "名詞（components）の後置修飾：部品は「製造される」側 → 過去分詞",
+        trans: "京都工場で製造されたすべてのセラミック部品は、出荷前に厳格な熱負荷試験を受けます。",
+        exp: "本動詞は undergo。空欄は All ceramic components を後ろから修飾する分詞であり、部品は「製造される」受動側なので過去分詞 (C) manufactured が正解。"
+      },
+      {
+        id: 52,
+        cat: "分詞",
+        level: 2,
+        q: "Candidates _______ a position in our international legal department must demonstrate fluency in at least two languages.",
+        options: ["seek", "seeking", "sought", "to seeking"],
+        ans: 1,
+        point: "名詞（Candidates）の後置修飾＋目的語（a position）→ 現在分詞",
+        trans: "当社の国際法務部門での職を求める応募者は、少なくとも2言語の流暢さを証明しなければなりません。",
+        exp: "本動詞は must demonstrate。空欄の直後に目的語 a position があり、Candidates が「求めている」能動関係なので現在分詞 (B) seeking を選ぶ。"
+      },
+      {
+        id: 53,
+        cat: "分詞",
+        level: 3,
+        q: "_______ with last year's figures, this quarter's online subscription revenue rose by nearly thirty percent.",
+        options: ["Comparing", "Compared", "Compare", "To comparing"],
+        ans: 1,
+        point: "分詞構文：主節の主語（revenue）が「比較される」側 → 過去分詞（Compared with）",
+        trans: "昨年の数値と比較すると、今四半期のオンライン定期購読収益はおよそ30パーセント増加しました。",
+        exp: "「Compared with 〜（〜と比較すると）」は受動の分詞構文として定着した超頻出表現。主語 revenue は比較される側なので (B) Compared が正解。"
+      },
+      {
+        id: 54,
+        cat: "分詞",
+        level: 3,
+        q: "With all safety inspections _______ ahead of schedule, the renovated auditorium is ready to reopen on Monday.",
+        options: ["complete", "completing", "completed", "completes"],
+        ans: 2,
+        point: "付帯状況の with + O + 過去分詞：検査が「完了された（受動）」",
+        trans: "すべての安全点検が予定より早く完了したため、改装された講堂は月曜日に再開する準備が整っています。",
+        exp: "「with + O + C」の付帯状況構文。目的語 all safety inspections は「完了される」受動関係なので、過去分詞 (C) completed が正解。"
+      },
+
+      // --- 助動詞・仮定法・語法（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 55,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The compliance officer insisted that every branch manager _______ the updated anti-bribery policy immediately.",
+        options: ["signs", "sign", "signed", "signing"],
+        ans: 1,
+        point: "要求・主張の動詞（insist）+ that節 → 主語に関係なく動詞の原形",
+        trans: "コンプライアンス担当者は、すべての支店長が改訂された贈収賄防止規定に直ちに署名するよう強く求めました。",
+        exp: "insist, request, recommend などの後ろで「〜すべきだ」と要求する that 節では (should) + 動詞の原形を使う。単数主語や主節の過去形に釣られず (B) sign を選ぶ。"
+      },
+      {
+        id: 56,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The automated invoicing system makes accounting clerks _______ far fewer manual calculations each week.",
+        options: ["to perform", "perform", "performing", "performed"],
+        ans: 1,
+        point: "使役動詞 make + 人（O）+ 動詞の原形（C）",
+        trans: "自動請求システムのおかげで、経理担当者が毎週行う手作業の計算はずっと少なくなります。",
+        exp: "使役動詞 make は「make + O + 動詞の原形」の形をとる（to 不定詞は不可）。(B) perform が正解。"
+      },
+      {
+        id: 57,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "Ms. Saito managed to get the printing vendor _______ the revised brochures two days earlier than originally agreed.",
+        options: ["deliver", "to deliver", "delivering", "delivered"],
+        ans: 1,
+        point: "get + 人（O）+ to do（人に〜してもらう：to 不定詞をとる準使役）",
+        trans: "斎藤さんは印刷業者に掛け合い、当初の合意より2日早く改訂版パンフレットを納品してもらうことができました。",
+        exp: "make / have + 人 + 原形 と違い、get は「get + 人 + to do」で to 不定詞をとる。印刷業者が「納品する」能動関係なので (B) to deliver が正解。"
+      },
+      {
+        id: 58,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "We _______ the backup server before installing the operating system patch, as several files were lost.",
+        options: ["should back up", "should have backed up", "must back up", "would back up"],
+        ans: 1,
+        point: "should have + 過去分詞 ＝「（過去に）〜すべきだったのに（しなかった）」",
+        trans: "複数のファイルが失われてしまったので、OSパッチをインストールする前にバックアップサーバーの控えを取っておくべきでした。",
+        exp: "「実際にファイルが失われた（過去）」という後悔・反省の文脈なので、「〜すべきだったのに」を表す (B) should have backed up が正解。"
+      },
+      {
+        id: 59,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "_______ the city to approve the zoning variance next month, construction on the hotel annex could begin in October.",
+        options: ["If", "Were", "Had", "Should"],
+        ans: 1,
+        point: "仮定法未来の倒置：Were + S + to do（＝ If S were to do）",
+        trans: "仮に来月、市が用途地域の特例を承認すれば、ホテル別館の建設は10月に開始できる可能性があります。",
+        exp: "後ろに the city to approve と to 不定詞が続いており、主節が could begin（仮定法）なので、If the city were to approve ... の倒置形 (B) Were が唯一解。(D) Should なら後ろは原形 approve になる。"
+      },
+      {
+        id: 60,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "Mr. Watanabe _______ the confidential contract yesterday, because he has been on medical leave since last Monday.",
+        options: ["must have signed", "cannot have signed", "should have signed", "would sign"],
+        ans: 1,
+        point: "cannot have + 過去分詞 ＝「（過去に）〜したはずがない」（強い否定推量）",
+        trans: "渡辺氏は先週の月曜日から病気休暇中なので、昨日その機密契約書に署名したはずがありません。",
+        exp: "先週からずっと休んでいるという根拠から「昨日署名したはずがない」と過去の可能性を強く否定する (B) cannot have signed が正解。(A)「署名したに違いない」は意味が正反対。"
+      }
+    );
+
+    // === 第3弾（Q061〜Q090） ===
+    QUESTIONS.push(
+      // --- 時制（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 61,
+        cat: "時制",
+        level: 1,
+        q: "The regional sales director _______ to the Seoul branch tomorrow morning to meet our new distribution partner.",
+        options: ["traveled", "will travel", "has traveled", "had traveled"],
+        ans: 1,
+        point: "tomorrow morning（明確な未来）→ 未来形（will + 動詞の原形）",
+        trans: "地域営業部長は新しい販売代理店と面会するため、明日の朝ソウル支店へ出張する予定です。",
+        exp: "tomorrow morning という明確な未来を表す語句があるため、未来形 (B) will travel が正解。(A)過去形、(C)現在完了形、(D)過去完了形はいずれも未来の予定を表せない。"
+      },
+      {
+        id: 62,
+        cat: "時制",
+        level: 1,
+        q: "Every Monday morning, the warehouse supervisor _______ an inventory audit of all refrigerated goods.",
+        options: ["conducts", "conducted", "will conduct", "is conducting"],
+        ans: 0,
+        point: "Every Monday morning（定期的な習慣）→ 現在形（三単現）",
+        trans: "毎週月曜日の朝、倉庫管理者はすべての冷蔵商品の在庫監査を実施します。",
+        exp: "Every Monday morning のように繰り返される習慣・定期業務は現在形で表す。主語 the warehouse supervisor が単数なので (A) conducts が正解。"
+      },
+      {
+        id: 63,
+        cat: "時制",
+        level: 2,
+        q: "Our engineering team _______ on the next-generation battery prototype for over eighteen months now.",
+        options: ["works", "worked", "has been working", "will work"],
+        ans: 2,
+        point: "for over eighteen months now（過去から現在まで継続中の動作）→ 現在完了進行形",
+        trans: "当社のエンジニアリングチームは、現在までに18か月以上にわたり次世代バッテリー試作品の開発に取り組んでいます。",
+        exp: "for over eighteen months now（今まで18か月以上ずっと）とあり、現在も進行中の動作を強調する現在完了進行形 (C) has been working が最適。(A)(B)(D)は継続を表せない。"
+      },
+      {
+        id: 64,
+        cat: "時制",
+        level: 2,
+        q: "Please do not distribute the press release until the chief executive officer _______ the final wording.",
+        options: ["approves", "will approve", "approved", "had approved"],
+        ans: 0,
+        point: "時を表す接続詞 until の節内では未来のことでも現在形",
+        trans: "最高経営責任者が最終的な文言を承認するまで、プレスリリースを配布しないでください。",
+        exp: "until（〜するまで）が導く時の副詞節の中では、未来の出来事でも will を使わず現在形 (A) approves を用いる。(B) will approve は定番のひっかけ。"
+      },
+      {
+        id: 65,
+        cat: "時制",
+        level: 3,
+        q: "When the external auditors inspected the Fukuoka plant, the facility _______ under strict ISO safety standards for a decade.",
+        options: ["operates", "has operated", "had been operating", "will operate"],
+        ans: 2,
+        point: "過去の基準点（inspected）＋ for a decade → 過去完了進行形（had been -ing）",
+        trans: "外部監査人が福岡工場を視察したとき、その施設はすでに10年間にわたり厳格なISO安全基準のもとで稼働していました。",
+        exp: "視察した（過去）時点まで10年間ずっと稼働し続けていたという「過去までの継続」を表すため、過去完了進行形 (C) had been operating が正解。(B)現在完了形は過去の基準点と噛み合わない。"
+      },
+      {
+        id: 66,
+        cat: "時制",
+        level: 3,
+        q: "At this time next Tuesday, our marketing specialists _______ the new product line at the Berlin trade fair.",
+        options: ["present", "presented", "will be presenting", "have presented"],
+        ans: 2,
+        point: "At this time next Tuesday（未来の特定の一時点）→ 未来進行形（will be -ing）",
+        trans: "来週火曜日の今ごろ、当社のマーケティング担当者たちはベルリンの見本市で新製品ラインを発表しているはずです。",
+        exp: "「At this time next + 曜日/月」のように未来の特定の時点で行われている最中の動作は、未来進行形 (C) will be presenting で表す。"
+      },
+
+      // --- 態・主語一致（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 67,
+        cat: "態・主語一致",
+        level: 1,
+        q: "Complimentary refreshments _______ in the main lobby during the fifteen-minute intermission.",
+        options: ["serve", "will be served", "serving", "have served"],
+        ans: 1,
+        point: "主語（refreshments）は「提供される」側＋後ろに目的語なし → 受動態",
+        trans: "15分間の休憩時間中、メインロビーにて無料の軽食・飲み物が提供されます。",
+        exp: "飲食物（refreshments）は提供される受動側であり、後ろに目的語もないため受動態 (B) will be served が正解。(A)(D)は能動態、(C)は本動詞になれない。"
+      },
+      {
+        id: 68,
+        cat: "態・主語一致",
+        level: 1,
+        q: "Both the accounting software and the payroll database _______ automatic security updates every Sunday night.",
+        options: ["receives", "receive", "is receiving", "was received"],
+        ans: 1,
+        point: "Both A and B → 複数扱い＋後ろに目的語（updates）→ 能動態・複数動詞",
+        trans: "会計ソフトウェアと給与データベースの両方が、毎週日曜日の夜に自動セキュリティ更新を受信します。",
+        exp: "Both A and B は常に複数扱い。後ろに目的語 automatic security updates があるため能動態・複数形の (B) receive を選ぶ。"
+      },
+      {
+        id: 69,
+        cat: "態・主語一致",
+        level: 2,
+        q: "Neither the operations manager nor the shift supervisors _______ aware of the sudden change in delivery routes.",
+        options: ["was", "were", "is", "has been"],
+        ans: 1,
+        point: "Neither A nor B → 動詞に近い側の主語（B: supervisors）に一致させる",
+        trans: "業務部長もシフト管理者たちも、配送ルートの突然の変更に気づいていませんでした。",
+        exp: "Neither A nor B が主語のとき、動詞は近い方の B に合わせる（近接一致）。B の the shift supervisors が複数なので (B) were が正解。"
+      },
+      {
+        id: 70,
+        cat: "態・主語一致",
+        level: 2,
+        q: "The keynote speaker, along with three senior economists, _______ scheduled to arrive at Terminal 2 at noon.",
+        options: ["are", "is", "were", "have been"],
+        ans: 1,
+        point: "A, along with B → 主語の核は A（The keynote speaker）なので単数扱い",
+        trans: "基調講演者は、3人のシニアエコノミストとともに正午に第2ターミナルに到着する予定です。",
+        exp: "along with 〜（〜とともに）は前置詞句であり、主語の数に影響しない。主語の核は単数の The keynote speaker なので (B) is が正解。"
+      },
+      {
+        id: 71,
+        cat: "態・主語一致",
+        level: 3,
+        q: "The newly patented water purifier _______ well in rural regions where electricity supply is unstable.",
+        options: ["is sold", "sells", "is selling by", "has been sold by"],
+        ans: 1,
+        point: "sell well（よく売れる）：能動形で受動的な意味を表す中間動詞の定番",
+        trans: "新たに特許を取得したその浄水器は、電力供給が不安定な地方地域でよく売れています。",
+        exp: "sell は副詞 well などを伴って「（商品が）よく売れる」という意味を能動態で表す。単数主語に呼応する (B) sells が正解。(A) is sold well とは通常言わない。"
+      },
+      {
+        id: 72,
+        cat: "態・主語一致",
+        level: 3,
+        q: "More than half of the budget allocated for the autumn exhibition _______ already been spent on venue rental.",
+        options: ["have", "has", "are", "were"],
+        ans: 1,
+        point: "分数・割合 + of + 不可算/単数名詞（the budget）→ 単数扱い（has）",
+        trans: "秋季展示会に割り当てられた予算の半分以上は、すでに会場の賃借料に費やされています。",
+        exp: "half of / percent of / most of などの後ろに来る名詞が単数（不可算）なら単数扱い、複数なら複数扱い。the budget は単数なので (B) has が正解。"
+      },
+
+      // --- 不定詞・動名詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 73,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "The customer service representative promised _______ the replacement part by express courier this afternoon.",
+        options: ["sending", "to send", "send", "sent"],
+        ans: 1,
+        point: "promise + to do（約束・計画系の動詞は to 不定詞を目的語にとる）",
+        trans: "カスタマーサービス担当者は、今日の午後に速達便で交換部品を送ることを約束しました。",
+        exp: "promise（〜すると約束する）は目的語に to 不定詞のみをとる。(B) to send が正解。(A)動名詞は不可。"
+      },
+      {
+        id: 74,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "To comply with data privacy laws, employees must avoid _______ confidential spreadsheets on personal flash drives.",
+        options: ["to store", "store", "storing", "stored"],
+        ans: 2,
+        point: "avoid + -ing（動名詞のみを目的語にとる超頻出動詞）",
+        trans: "データプライバシー法を遵守するため、従業員は個人のUSBメモリに機密のスプレッドシートを保存することを避けなければなりません。",
+        exp: "avoid（〜するのを避ける）は目的語に動名詞（-ing）のみをとる定番動詞。(C) storing が正解。(A) to store は不可。"
+      },
+      {
+        id: 75,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "The procurement team was praised for _______ a ten-percent discount from our primary packaging supplier.",
+        options: ["negotiate", "negotiating", "negotiated", "to negotiate"],
+        ans: 1,
+        point: "前置詞 for + 動名詞（目的語 a ten-percent discount を伴う）",
+        trans: "調達チームは、主要な包装資材サプライヤーから10パーセントの割引を引き出したことで称賛されました。",
+        exp: "前置詞 for の後ろには名詞または動名詞が来る。後ろに目的語 a ten-percent discount があるため動名詞 (B) negotiating を選ぶ。"
+      },
+      {
+        id: 76,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "The newly introduced tracking portal allows clients _______ the exact location of their overseas shipments in real time.",
+        options: ["monitoring", "to monitor", "monitor", "monitored"],
+        ans: 1,
+        point: "allow + 人（O）+ to do（Oが〜することを可能にする）",
+        trans: "新たに導入された追跡ポータルにより、顧客は海外貨物の正確な位置をリアルタイムで監視することができます。",
+        exp: "allow + O + to do（Oが〜できるようにする）はTOEIC Part 5の最重要語法のひとつ。(B) to monitor が正解。"
+      },
+      {
+        id: 77,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "The newly hired interns are not yet accustomed to _______ complex financial statements under tight deadlines.",
+        options: ["prepare", "preparing", "prepared", "be prepared"],
+        ans: 1,
+        point: "be accustomed to + -ing（〜することに慣れている：前置詞 to の罠）",
+        trans: "新しく採用されたインターンたちは、厳しい締め切りのもとで複雑な財務諸表を作成することにまだ慣れていません。",
+        exp: "be accustomed to の to は前置詞であるため、後ろには動名詞 (B) preparing が来る。(A) prepare は不定詞と誤認させる定番の罠。"
+      },
+      {
+        id: 78,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "Our legal counsel recommended _______ the intellectual property clause before signing the joint venture agreement.",
+        options: ["to revise", "revising", "revise", "revised"],
+        ans: 1,
+        point: "recommend + -ing（人を置かずに直接動作を目的語にとるときは動名詞）",
+        trans: "当社の法務顧問は、合弁事業契約に署名する前に知的財産条項を修正することを推奨しました。",
+        exp: "recommend は「recommend + 人 + to do」または「recommend + -ing」の形をとる。直後に人がないため動名詞 (B) revising が正解。(A) to revise は不可。"
+      },
+
+      // --- 分詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 79,
+        cat: "分詞",
+        level: 1,
+        q: "The revised employee handbook contains clear guidelines for _______ business travel expenses.",
+        options: ["report", "reporting", "reported", "reports"],
+        ans: 1,
+        point: "前置詞 for + 動名詞/分詞形：目的語（expenses）をとる能動形",
+        trans: "改訂された従業員ハンドブックには、出張経費を報告するための明確なガイドラインが記載されています。",
+        exp: "前置詞 for の後ろで目的語 business travel expenses をとるため、-ing 形の (B) reporting が正解。(C)過去分詞は目的語をとれない。"
+      },
+      {
+        id: 80,
+        cat: "分詞",
+        level: 1,
+        q: "Several investors appeared _______ by the sudden resignation of the company's chief technology officer.",
+        options: ["concern", "concerning", "concerned", "concernment"],
+        ans: 2,
+        point: "感情動詞の分詞：人が主語（investors）＋ by 〜 → 過去分詞（concerned）",
+        trans: "複数の投資家が、同社の最高技術責任者の突然の辞任に懸念を抱いているように見えました。",
+        exp: "concern（心配させる）の感情を受ける「人（investors）」が主語であり、後ろに by 〜 もあるため過去分詞形容詞 (C) concerned が正解。"
+      },
+      {
+        id: 81,
+        cat: "分詞",
+        level: 2,
+        q: "The seminar room _______ on the fourth floor has been reserved for the quarterly sales review.",
+        options: ["locate", "locating", "located", "to locate"],
+        ans: 2,
+        point: "名詞（The seminar room）の後置修飾：部屋は「位置している」＝ located",
+        trans: "4階にあるセミナールームは、四半期営業レビューのために予約されています。",
+        exp: "「〜に位置する」は be located in/on 〜 の受動形で表すため、名詞を後ろから修飾するときも過去分詞 (C) located を選ぶ。"
+      },
+      {
+        id: 82,
+        cat: "分詞",
+        level: 2,
+        q: "Any passenger _______ more than two carry-on bags will be asked to check the extra luggage at the gate.",
+        options: ["carry", "carrying", "carried", "carries"],
+        ans: 1,
+        point: "名詞（Any passenger）の後置修飾＋目的語（bags）→ 現在分詞",
+        trans: "機内持ち込み手荷物を3個以上お持ちの乗客は、搭乗口で超過手荷物を預けるよう求められます。",
+        exp: "本動詞は will be asked。主語 Any passenger は手荷物を「運んでいる」能動側で、直後に目的語 more than two carry-on bags があるため現在分詞 (B) carrying が正解。"
+      },
+      {
+        id: 83,
+        cat: "分詞",
+        level: 3,
+        q: "_______ the rising cost of aviation fuel, the airline decided to introduce a temporary surcharge on international routes.",
+        options: ["Given", "Giving", "Gave", "To giving"],
+        ans: 0,
+        point: "Given + 名詞（〜を考慮すると）：分詞由来の頻出前置詞表現",
+        trans: "航空燃料費の上昇を考慮して、その航空会社は国際線に一時的なサーチャージを導入することを決定しました。",
+        exp: "Given 〜（〜を考慮すると・〜を前提とすると）はTOEIC Part 5で超頻出の慣用的な分詞表現。(A) Given が唯一解。"
+      },
+      {
+        id: 84,
+        cat: "分詞",
+        level: 3,
+        q: "The new acoustic panels installed in the open office keep background noise _______ to a comfortable level.",
+        options: ["reduce", "reducing", "reduced", "reduces"],
+        ans: 2,
+        point: "keep + O（background noise）+ 過去分詞（C）：騒音が「抑えられた」状態",
+        trans: "オープンオフィスに設置された新しい吸音パネルは、周囲の騒音を快適な水準に抑えたままにします。",
+        exp: "「keep + O + C（OをCの状態に保つ）」のSVOC構文。目的語 background noise は「低減される」受動側なので過去分詞 (C) reduced が正解。"
+      },
+
+      // --- 助動詞・仮定法・語法（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 85,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "It is essential that every new employee _______ the cybersecurity orientation within their first week.",
+        options: ["completes", "complete", "completed", "completing"],
+        ans: 1,
+        point: "It is essential / imperative that + S + 動詞の原形（仮定法現在）",
+        trans: "すべての新入社員が入社1週間以内にサイバーセキュリティ研修を修了することが不可欠です。",
+        exp: "It is essential / important / necessary that 節の中では、主語が単数でも (should) + 動詞の原形を使う。(B) complete が正解。(A) completes は定番の罠。"
+      },
+      {
+        id: 86,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The regional manager let the junior analysts _______ the client briefing to help them gain presentation experience.",
+        options: ["to lead", "lead", "leading", "led"],
+        ans: 1,
+        point: "使役動詞 let + 人（O）+ 動詞の原形（C）",
+        trans: "地域マネージャーは、プレゼン経験を積ませるために若手アナリストたちに顧客説明会を主導させました。",
+        exp: "使役動詞 let は「let + O + 動詞の原形」の形をとる（to 不定詞は不可）。(B) lead が正解。"
+      },
+      {
+        id: 87,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "Before the trade delegation arrives, we must have all promotional flyers _______ into both French and Spanish.",
+        options: ["translate", "translating", "translated", "to translate"],
+        ans: 2,
+        point: "使役動詞 have + モノ（O）+ 過去分詞（C）＝「Oを〜してもらう」",
+        trans: "貿易使節団が到着する前に、すべての販促チラシをフランス語とスペイン語の両方に翻訳してもらわなければなりません。",
+        exp: "目的語 all promotional flyers は「翻訳される」受動側なので、過去分詞 (C) translated を選ぶ。"
+      },
+      {
+        id: 88,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "If our logistics partner _______ more refrigerated trucks available, we could expand our fresh-food delivery zone today.",
+        options: ["has", "had", "will have", "having"],
+        ans: 1,
+        point: "仮定法過去：If + S + 過去形, S + could + 動詞の原形（現在の事実に反する仮定）",
+        trans: "もし物流パートナーにもっと多くの冷蔵トラックがあれば、今すぐ生鮮食品の配送エリアを拡大できるのですが。",
+        exp: "主節が could expand ... today（現在の事実に反する仮定法過去）なので、If 節の動詞は過去形 (B) had を選ぶ。"
+      },
+      {
+        id: 89,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "_______ the finance committee approved the capital expenditure last spring, the automated warehouse would already be operational.",
+        options: ["If", "Were", "Had", "Should"],
+        ans: 2,
+        point: "混合仮定法の倒置：Had + S + 過去分詞（過去の仮定）, S + would + 原形（現在の結果）",
+        trans: "もし昨年の春に財務委員会が設備投資を承認していたなら、自動倉庫は今ごろすでに稼働していたでしょう。",
+        exp: "If 節が過去の事実への反仮定（last spring）で主節が現在（already be operational）の混合仮定法。後ろが S + 過去分詞（approved）の語順なので、If を省略して倒置した (C) Had が唯一解。"
+      },
+      {
+        id: 90,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "You _______ brought printed copies of the slide deck, because every conference room seat is equipped with a tablet.",
+        options: ["need not have", "must not have", "cannot have", "would not"],
+        ans: 0,
+        point: "need not have + 過去分詞 ＝「〜する必要はなかったのに（してしまった）」",
+        trans: "会議室のすべての席にタブレットが備え付けられているので、スライド資料の印刷コピーを持ってくる必要はありませんでした。",
+        exp: "「実際には持ってきたが、その必要はなかった」を表す (A) need not have（brought）が正解。(B) must not have は通常「〜したはずがない」には使わず不自然。"
+      }
+    );
+
+    // === 第4弾（Q091〜Q120） ===
+    QUESTIONS.push(
+      // --- 時制（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 91,
+        cat: "時制",
+        level: 1,
+        q: "Our logistics partner _______ a new automated sorting hub in Sendai last quarter.",
+        options: ["opens", "has opened", "opened", "will open"],
+        ans: 2,
+        point: "last quarter（明確な過去の時点）→ 過去形を即決",
+        trans: "当社の物流パートナーは前四半期に仙台に新しい自動仕分けハブを開設しました。",
+        exp: "last quarter（前四半期）という明確な過去の時点を表す語句があるため、現在完了形 (B) は使えず過去形 (C) opened を選ぶ。(A)現在形・(D)未来形は時制が不一致。"
+      },
+      {
+        id: 92,
+        cat: "時制",
+        level: 1,
+        q: "The human resources department _______ all employee benefit packages every October.",
+        options: ["reviews", "reviewed", "will review", "has reviewed"],
+        ans: 0,
+        point: "every October（毎年の定期習慣）→ 現在形（三単現）",
+        trans: "人事部は毎年10月にすべての従業員の福利厚生パッケージを見直します。",
+        exp: "every October のように毎年繰り返される定期業務は現在形で表す。単数主語 The human resources department に呼応する (A) reviews が正解。"
+      },
+      {
+        id: 93,
+        cat: "時制",
+        level: 2,
+        q: "The maintenance crew will reopen the west parking garage as soon as the resurfacing work _______.",
+        options: ["will finish", "finishes", "finished", "had finished"],
+        ans: 1,
+        point: "時を表す副詞節（as soon as）の中では未来のことでも現在形",
+        trans: "舗装工事が完了次第、保守チームは西側立体駐車場を再開します。",
+        exp: "as soon as（〜するとすぐに）は時を表す副詞節を導くため、主節が未来（will reopen）でも従属節内は現在形 (B) finishes を使う。(A) will finish は定番のひっかけ。"
+      },
+      {
+        id: 94,
+        cat: "時制",
+        level: 2,
+        q: "By the end of this fiscal year, our Tokyo headquarters _______ more than fifty bilingual engineers.",
+        options: ["recruits", "recruited", "is recruiting", "will have recruited"],
+        ans: 3,
+        point: "By the end of this fiscal year（未来の期限）→ 未来完了形（will have + 過去分詞）",
+        trans: "今会計年度末までに、東京本社は50名以上のバイリンガルエンジニアを採用し終えている予定です。",
+        exp: "「By + 未来の時点（〜までに完了している）」と最も相性が良いのは未来完了形 (D) will have recruited。(A)(B)(C)はいずれも未来の完了を表せない。"
+      },
+      {
+        id: 95,
+        cat: "時制",
+        level: 3,
+        q: "Before Ms. Kato was promoted to vice president, she _______ the European sales division for six years.",
+        options: ["leads", "has led", "had led", "will lead"],
+        ans: 2,
+        point: "過去の基準点（was promoted）＋ for six years → 過去完了形（had + 過去分詞）",
+        trans: "加藤さんが副社長に昇進する前、彼女は6年間欧州営業部門を率いていました。",
+        exp: "昇進した（過去）よりも前の期間に6年間率いていた（大過去までの継続）ため、過去完了形 (C) had led が正解。(B)現在完了形は過去の基準点 was promoted と併用できない。"
+      },
+      {
+        id: 96,
+        cat: "時制",
+        level: 3,
+        q: "The newly acquired manufacturing subsidiary _______ three patents for biodegradable packaging films.",
+        options: ["is owning", "owns", "has been owning", "was owning"],
+        ans: 1,
+        point: "own は状態動詞 → 原則として進行形にしない（現在形）",
+        trans: "新たに買収した製造子会社は、生分解性包装フィルムに関する3つの特許を所有しています。",
+        exp: "own（〜を所有している）は状態動詞のため進行形 (A)(C)(D) にはできない。現在の所有状態を表す現在形 (B) owns が唯一解。"
+      },
+
+      // --- 態・主語一致（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 97,
+        cat: "態・主語一致",
+        level: 1,
+        q: "All confidential medical records _______ in an encrypted cloud database that meets national privacy standards.",
+        options: ["store", "are stored", "storing", "have stored"],
+        ans: 1,
+        point: "主語（records）は「保管される」側＋後ろに目的語なし → 受動態",
+        trans: "すべての機密医療記録は、国のプライバシー基準を満たす暗号化されたクラウドデータベースに保管されています。",
+        exp: "記録（records）は保管される受動側であり、後ろに目的語がないため受動態 (B) are stored を選ぶ。(A)(D)は能動態、(C)は本動詞になれない。"
+      },
+      {
+        id: 98,
+        cat: "態・主語一致",
+        level: 1,
+        q: "Implementing flexible work schedules _______ employee retention across all regional offices.",
+        options: ["improve", "improves", "are improving", "were improved"],
+        ans: 1,
+        point: "動名詞主語（Implementing ...）は常に単数扱い → 三単現の動詞",
+        trans: "柔軟な勤務スケジュールを導入することは、すべての地域オフィスで従業員の定着率を高めます。",
+        exp: "主語が動名詞句（Implementing flexible work schedules）の場合、途中に複数名詞 schedules があっても常に単数扱い。目的語 employee retention があるため能動態 (B) improves が正解。"
+      },
+      {
+        id: 99,
+        cat: "態・主語一致",
+        level: 2,
+        q: "Either the project lead or the senior architects _______ responsible for approving the final blueprint.",
+        options: ["is", "was", "are", "has been"],
+        ans: 2,
+        point: "Either A or B → 動詞に近い側の主語（B: architects）に一致させる",
+        trans: "プロジェクトリーダーかシニア建築家たちのいずれかが、最終設計図を承認する責任を負っています。",
+        exp: "Either A or B が主語のとき、動詞は近い方の B に合わせる（近接一致）。B の the senior architects が複数なので (C) are が正解。"
+      },
+      {
+        id: 100,
+        cat: "態・主語一致",
+        level: 2,
+        q: "The delivery of replacement microchips for the assembly plants _______ delayed due to customs clearance issues.",
+        options: ["have been", "has been", "were", "are"],
+        ans: 1,
+        point: "長い主語の核を見抜く：The delivery (of ... plants) → 単数扱い（has been）",
+        trans: "組立工場向けの交換用マイクロチップの配送は、通関手続きの問題により遅延しています。",
+        exp: "of 以降に複数名詞（microchips, plants）が並んでいるが、主語の核は単数名詞 The delivery。したがって単数扱いの (B) has been が正解。"
+      },
+      {
+        id: 101,
+        cat: "態・主語一致",
+        level: 3,
+        q: "An unexpected software glitch _______ during yesterday's live demonstration, forcing the presenters to switch to backup slides.",
+        options: ["was happened", "happened", "has been happened", "happening"],
+        ans: 1,
+        point: "happen は自動詞 → 受動態（be happened）にできない超頻出の罠",
+        trans: "昨日のライブ実演中に予期せぬソフトウェアの不具合が発生し、発表者たちは予備スライドへの切り替えを余儀なくされました。",
+        exp: "happen（起こる・発生する）は自動詞のため受動態を作れない。(A)(C)は文法的に誤り。yesterday's があるため過去形 (B) happened が唯一解。"
+      },
+      {
+        id: 102,
+        cat: "態・主語一致",
+        level: 3,
+        q: "Nearly two-thirds of the survey respondents _______ satisfied with the redesigned mobile banking interface.",
+        options: ["is", "was", "were", "has been"],
+        ans: 2,
+        point: "分数 + of + 複数名詞（respondents）→ 複数扱い（were）",
+        trans: "調査回答者の約3分の2が、刷新されたモバイルバンキングのインターフェースに満足していました。",
+        exp: "two-thirds of の後ろにある名詞 respondents が複数形なので複数扱いとなる。(C) were が正解。(A)(B)(D)はいずれも単数扱い。"
+      },
+
+      // --- 不定詞・動名詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 103,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "Because of rising shipping costs, the retailer decided to discontinue _______ oversized furniture internationally.",
+        options: ["to ship", "ship", "shipping", "shipped"],
+        ans: 2,
+        point: "discontinue + -ing（中断・中止系の動詞は動名詞のみを目的語にとる）",
+        trans: "配送料の上昇により、その小売業者は大型家具の海外発送を中止することを決定しました。",
+        exp: "discontinue（〜を中止する）は finish / quit / avoid と同じく目的語に動名詞（-ing）のみをとる。(C) shipping が正解。"
+      },
+      {
+        id: 104,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "The regional director agreed _______ the keynote address at next month's supply chain summit.",
+        options: ["delivering", "to deliver", "deliver", "delivered"],
+        ans: 1,
+        point: "agree + to do（同意・約束系の動詞は to 不定詞を目的語にとる）",
+        trans: "地域ディレクターは、来月のサプライチェーン・サミットで基調講演を行うことに同意しました。",
+        exp: "agree（〜することに同意する）は目的語に to 不定詞のみをとる定番動詞。(B) to deliver が正解。(A)動名詞は不可。"
+      },
+      {
+        id: 105,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "Prior to _______ the laboratory equipment, all technicians must verify that the emergency shutoff switch is functional.",
+        options: ["operate", "operating", "operated", "to operate"],
+        ans: 1,
+        point: "prior to + -ing（前置詞句 prior to の後ろは動名詞）",
+        trans: "実験機器を操作する前に、すべての技術者は緊急停止スイッチが機能することを確認しなければなりません。",
+        exp: "prior to（〜より前に）の to は前置詞であるため、後ろには名詞または動名詞 (B) operating が来る。(A) operate は不定詞と誤認させる定番の罠。"
+      },
+      {
+        id: 106,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "The new scheduling policy encourages department managers _______ cross-training sessions for junior staff.",
+        options: ["organizing", "to organize", "organize", "organized"],
+        ans: 1,
+        point: "encourage + 人（O）+ to do（Oに〜するよう奨励する）",
+        trans: "新しいスケジュール方針は、部門長に対し若手スタッフ向けのクロス・トレーニング研修を企画するよう奨励しています。",
+        exp: "encourage + O + to do（Oが〜することを奨励する）はTOEIC Part 5の超頻出語法。(B) to organize が正解。"
+      },
+      {
+        id: 107,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "Please remember _______ the security badge to the front desk before departing the research campus.",
+        options: ["returning", "to return", "return", "returned"],
+        ans: 1,
+        point: "remember to do（これから忘れずに〜する）vs remember -ing（過去に〜したことを覚えている）",
+        trans: "研究キャンパスを出発する前に、忘れずにセキュリティバッジを受付へ返却してください。",
+        exp: "「これから忘れずに返却する」という未来の行為を指すため to 不定詞 (B) to return が正解。(A) returning だと「過去に返却したことを覚えている」になり文脈に合わない。"
+      },
+      {
+        id: 108,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "Our sustainability task force is dedicated to _______ packaging waste by forty percent over the next three years.",
+        options: ["cut", "cutting", "be cut", "cuts"],
+        ans: 1,
+        point: "be dedicated to + -ing（〜することに専念している：前置詞 to の罠）",
+        trans: "当社の持続可能性タスクフォースは、今後3年間で包装廃棄物を40パーセント削減することに専念しています。",
+        exp: "be dedicated to の to は前置詞なので、後ろには動名詞 (B) cutting を置く。(A) cut は不定詞と誤認させる典型的なひっかけ。"
+      },
+
+      // --- 分詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 109,
+        cat: "分詞",
+        level: 1,
+        q: "Please fill out the _______ feedback form and drop it in the collection box near the exit.",
+        options: ["enclose", "enclosing", "enclosed", "enclosure"],
+        ans: 2,
+        point: "the + [空欄] + 名詞（form）：用紙は「同封された」側 → 過去分詞",
+        trans: "同封のフィードバック用紙にご記入のうえ、出口付近の回収箱にお入れください。",
+        exp: "名詞 feedback form（用紙）は「同封された」受動の関係なので過去分詞形容詞 (C) enclosed が正解。(B) enclosing は能動、(A)動詞原形、(D)名詞。"
+      },
+      {
+        id: 110,
+        cat: "分詞",
+        level: 1,
+        q: "The board members were _______ by how quickly the newly opened Osaka store reached profitability.",
+        options: ["impress", "impressing", "impressed", "impression"],
+        ans: 2,
+        point: "感情動詞の分詞：人が主語（board members）＋ by 〜 → 過去分詞（impressed）",
+        trans: "取締役たちは、新しくオープンした大阪店がいかに早く黒字化を達成したかに感銘を受けました。",
+        exp: "人が「感銘を受ける」場合は be impressed by 〜 の過去分詞 (C) impressed を使う。(B) impressing はモノ・コトが「感銘を与える」場合。"
+      },
+      {
+        id: 111,
+        cat: "分詞",
+        level: 2,
+        q: "Any expense report _______ without itemized receipts will be returned to the employee for revision.",
+        options: ["submit", "submitting", "submitted", "to submit"],
+        ans: 2,
+        point: "名詞（Any expense report）の後置修飾：報告書は「提出される」側 → 過去分詞",
+        trans: "明細付き領収書なしで提出された経費報告書は、修正のため従業員へ差し戻されます。",
+        exp: "本動詞は will be returned。主語 Any expense report は「提出される」受動関係なので、後ろから修飾する過去分詞 (C) submitted が正解。"
+      },
+      {
+        id: 112,
+        cat: "分詞",
+        level: 2,
+        q: "Customers _______ to upgrade their annual membership plan can do so directly through the mobile app.",
+        options: ["hope", "hoping", "hoped", "hopes"],
+        ans: 1,
+        point: "名詞（Customers）の後置修飾：顧客は「希望している」側 → 現在分詞",
+        trans: "年間会員プランのアップグレードを希望する顧客は、モバイルアプリから直接手続きを行うことができます。",
+        exp: "本動詞は can do。主語 Customers は「希望している（能動）」側なので現在分詞 (B) hoping を選ぶ。(A)(D)は本動詞が重複して不可。"
+      },
+      {
+        id: 113,
+        cat: "分詞",
+        level: 3,
+        q: "_______ in the heart of the financial district, the boutique hotel attracts a steady stream of business travelers.",
+        options: ["Situating", "Situated", "Situate", "To situating"],
+        ans: 1,
+        point: "分詞構文：主節の主語（the boutique hotel）が「位置している」＝ Situated",
+        trans: "金融街の中心部に位置しているため、そのブティックホテルは絶えず出張客を引きつけています。",
+        exp: "「〜に位置している」は be situated in 〜 の受動形で表すため、文頭の分詞構文でも過去分詞 (B) Situated が正解。(A)能動、(C)命令文は不可。"
+      },
+      {
+        id: 114,
+        cat: "分詞",
+        level: 3,
+        q: "With raw material prices _______ steadily over the past six months, the automaker had to revise its retail pricing.",
+        options: ["rise", "rising", "risen", "rises"],
+        ans: 1,
+        point: "付帯状況の with + O + 現在分詞：価格が「上昇している（自動詞・能動）」",
+        trans: "過去6か月間にわたり原材料価格が着実に上昇しているため、その自動車メーカーは小売価格を見直さなければなりませんでした。",
+        exp: "「with + O + C」の付帯状況構文。rise（上昇する）は自動詞であり、価格が上昇し続けている能動・進行の関係を表すため現在分詞 (B) rising が正解。"
+      },
+
+      // --- 助動詞・仮定法・語法（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 115,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The lease agreement stipulates that the tenant _______ written notice at least sixty days before vacating the premises.",
+        options: ["provides", "provide", "provided", "providing"],
+        ans: 1,
+        point: "規定・要求の動詞（stipulate）+ that節 → 主語に関係なく動詞の原形",
+        trans: "賃貸借契約書には、借主は退去の少なくとも60日前までに書面で通知することが規定されています。",
+        exp: "stipulate（規定する）, request, demand などの後ろの that 節では (should) + 動詞の原形を使う。単数主語 the tenant に釣られず (B) provide を選ぶ。"
+      },
+      {
+        id: 116,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The new cloud dashboard helps regional managers _______ inventory levels across multiple warehouses simultaneously.",
+        options: ["tracking", "track", "tracked", "tracks"],
+        ans: 1,
+        point: "help + 人（O）+ 動詞の原形（または to do）",
+        trans: "新しいクラウドダッシュボードは、地域マネージャーが複数の倉庫の在庫水準を同時に追跡するのに役立ちます。",
+        exp: "help は「help + O + (to) do」の形をとる。選択肢の中で文法的に成立するのは動詞の原形 (B) track のみ。"
+      },
+      {
+        id: 117,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "We plan to get the annual sustainability report _______ by an independent auditing firm before publication.",
+        options: ["verify", "verifying", "verified", "to verify"],
+        ans: 2,
+        point: "get + モノ（O）+ 過去分詞（C）＝「Oを〜してもらう」",
+        trans: "公開前に、年次サステナビリティ報告書を独立監査法人に検証してもらう予定です。",
+        exp: "目的語 the annual sustainability report は「検証される」受動側なので、過去分詞 (C) verified を選ぶ。"
+      },
+      {
+        id: 118,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "_______ you require additional exhibit space for the autumn trade fair, please notify the event coordinator by August 15.",
+        options: ["Should", "Would", "Could", "Might"],
+        ans: 0,
+        point: "仮定法未来の倒置：Should + S + 動詞の原形（＝ If S should ...）",
+        trans: "秋季見本市で追加の展示スペースをご希望の場合は、8月15日までにイベント担当者へお知らせください。",
+        exp: "「万一〜の場合は」を表す If you should require ... から If を省略して倒置した (A) Should が正解。ビジネス文書で超頻出の定型パターン。"
+      },
+      {
+        id: 119,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "_______ the regional branch submitted its budget forecast on time, the headquarters would have allocated extra funding.",
+        options: ["If", "Were", "Had", "Should"],
+        ans: 2,
+        point: "仮定法過去完了の倒置：Had + S + 過去分詞（＝ If S had + 過去分詞）",
+        trans: "もし地域支店が期限通りに予算予測を提出していたなら、本社は追加資金を割り当てていたでしょう。",
+        exp: "主節が would have allocated（仮定法過去完了）であり、空欄の後ろが S + 過去分詞（submitted）の語順なので、If を省略して倒置した (C) Had が唯一解。"
+      },
+      {
+        id: 120,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "It is imperative that the quality control supervisor _______ notified immediately if any batch fails the sterility test.",
+        options: ["is", "be", "was", "being"],
+        ans: 1,
+        point: "It is imperative that + S + be + 過去分詞（仮定法現在の受動態）",
+        trans: "いずれかのロットが無菌試験に不合格となった場合、品質管理責任者に直ちに通知されることが極めて重要です。",
+        exp: "It is imperative / essential that 節の中で受動態を作る場合、(should) + be + 過去分詞となる。単数主語に釣られて (A) is を選ばないのが上級ポイント。(B) be が正解。"
+      }
+    );
+
+    // === 第5弾（Q121〜Q150） ===
+    QUESTIONS.push(
+      // --- 時制（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 121,
+        cat: "時制",
+        level: 1,
+        q: "The regional marketing team _______ a comprehensive brand survey across three prefectures last month.",
+        options: ["conducts", "has conducted", "conducted", "will conduct"],
+        ans: 2,
+        point: "last month（明確な過去の時点）→ 過去形を即決",
+        trans: "地域マーケティングチームは先月、3つの県にわたって包括的なブランド調査を実施しました。",
+        exp: "last month のように明確な過去の時点を示す語句がある場合、現在完了形 (B) は使えず過去形 (C) conducted を選ぶ。(A)現在形・(D)未来形は時制が不一致。"
+      },
+      {
+        id: 122,
+        cat: "時制",
+        level: 1,
+        q: "Since the new automated checkout lanes opened in April, average customer wait times _______ by nearly half.",
+        options: ["drop", "dropped", "have dropped", "will drop"],
+        ans: 2,
+        point: "Since + 過去の起点（opened in April）→ 現在完了形（have + 過去分詞）",
+        trans: "4月に新しい自動精算レーンが稼働して以来、顧客の平均待ち時間はおよそ半分に減少しました。",
+        exp: "Since 〜（〜して以来）という過去から現在までの継続・結果を表す節があるため、主節は現在完了形 (C) have dropped が正解。(B)過去形や(A)現在形では現在までの繋がりを表せない。"
+      },
+      {
+        id: 123,
+        cat: "時制",
+        level: 2,
+        q: "By the end of the third quarter, the Kyoto research lab _______ testing on the biodegradable polymer.",
+        options: ["completes", "completed", "will have completed", "is completing"],
+        ans: 2,
+        point: "By the end of the third quarter（未来の期限）→ 未来完了形（will have + 過去分詞）",
+        trans: "第3四半期末までに、京都研究所は生分解性ポリマーの試験を完了している予定です。",
+        exp: "「By + 未来の時点（〜までに完了している）」と最も相性が良いのは未来完了形 (C) will have completed。(A)(B)(D)はいずれも未来の完了を表せない。"
+      },
+      {
+        id: 124,
+        cat: "時制",
+        level: 2,
+        q: "Our logistics coordinators _______ tirelessly since dawn to reroute shipments affected by the coastal typhoon.",
+        options: ["work", "worked", "have been working", "will work"],
+        ans: 2,
+        point: "since dawn（夜明けから今までずっと継続中）→ 現在完了進行形",
+        trans: "当社の物流コーディネーターたちは、沿岸の台風の影響を受けた貨物の経路を変更するため、夜明けから休むことなく働き続けています。",
+        exp: "since dawn とあり、過去から現在まで途切れず動作が続いていることを強調する現在完了進行形 (C) have been working が最適。"
+      },
+      {
+        id: 125,
+        cat: "時制",
+        level: 3,
+        q: "The accounting department will issue the vendor payment immediately after the warehouse manager _______ the delivery receipt.",
+        options: ["will verify", "verifies", "verified", "had verified"],
+        ans: 1,
+        point: "時を表す副詞節（after）の中では未来のことでも現在形",
+        trans: "倉庫管理者が納品書を確認した直後に、経理部は納入業者への支払いを発行します。",
+        exp: "immediately after（〜した直後に）は時を表す副詞節を導くため、主節が未来（will issue）でも従属節内は現在形 (B) verifies を使う。(A) will verify は定番のひっかけ。"
+      },
+      {
+        id: 126,
+        cat: "時制",
+        level: 3,
+        q: "By the time the external consultants submitted their final audit, the plant director _______ most of the safety upgrades.",
+        options: ["implements", "has implemented", "had already implemented", "will implement"],
+        ans: 2,
+        point: "By the time + 過去形（submitted）→ それより前の完了＝過去完了形（had + 過去分詞）",
+        trans: "外部コンサルタントが最終監査報告を提出するまでに、工場長はすでに安全面の改修のほとんどを実施し終えていました。",
+        exp: "提出した（過去）時点で、すでに改修が終わっていた（大過去）ため過去完了形 (C) had already implemented が正解。(B)現在完了形は過去の基準点 submitted と併用できない。"
+      },
+
+      // --- 態・主語一致（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 127,
+        cat: "態・主語一致",
+        level: 1,
+        q: "All newly hired warehouse technicians _______ to complete a two-day forklift certification program.",
+        options: ["require", "are required", "requiring", "have required"],
+        ans: 1,
+        point: "be required to do（〜することを義務付けられている）→ 受動態",
+        trans: "新しく採用されたすべての倉庫技術者は、2日間のフォークリフト認定プログラムを修了することが義務付けられています。",
+        exp: "「人 + be required to do（〜することが義務付けられている）」の定番表現。複数主語 All newly hired warehouse technicians に呼応する (B) are required が正解。"
+      },
+      {
+        id: 128,
+        cat: "態・主語一致",
+        level: 1,
+        q: "The revised quarterly budget _______ scheduled to be presented to the executive board next Monday morning.",
+        options: ["are", "is", "were", "have been"],
+        ans: 1,
+        point: "単数主語（The revised quarterly budget）＋ be scheduled to → is",
+        trans: "改訂された四半期予算は、来週月曜日の朝に役員会へ提示される予定です。",
+        exp: "be scheduled to do（〜する予定である）の形。主語 The revised quarterly budget が単数で、next Monday morning（未来の予定）なので (B) is が正解。"
+      },
+      {
+        id: 129,
+        cat: "態・主語一致",
+        level: 2,
+        q: "The collection of vintage architectural blueprints donated by the founder's family _______ now on display in the lobby.",
+        options: ["are", "is", "were", "have been"],
+        ans: 1,
+        point: "長い主語の核を見抜く：The collection (of ... blueprints ...) → 単数扱い（is）",
+        trans: "創業者一族から寄贈されたヴィンテージ建築設計図のコレクションは、現在ロビーに展示されています。",
+        exp: "途中に複数名詞 blueprints があるが、主語の核は単数名詞 The collection。さらに now があるため現在形の単数動詞 (B) is が正解。"
+      },
+      {
+        id: 130,
+        cat: "態・主語一致",
+        level: 2,
+        q: "A high percentage of the imported electronic components _______ inspected manually before entering the assembly line.",
+        options: ["is", "are", "was", "has been"],
+        ans: 1,
+        point: "percentage of + 複数名詞（components）→ 複数扱い（are）",
+        trans: "輸入された電子部品の高い割合が、組立ラインに入る前に手作業で検査されます。",
+        exp: "A percentage of / Most of / Half of などの部分表現は、of の後ろの名詞の数に動詞を一致させる。the imported electronic components は複数なので (B) are が正解。"
+      },
+      {
+        id: 131,
+        cat: "態・主語一致",
+        level: 3,
+        q: "The customer complaints submitted through the online portal _______ promptly by our dedicated support specialists.",
+        options: ["are dealt", "are dealt with", "deal with", "have dealt"],
+        ans: 1,
+        point: "群動詞 deal with の受動態 → 前置詞 with を落とさない（are dealt with）",
+        trans: "オンラインポータルを通じて提出された顧客からの苦情は、専任のサポート担当者によって迅速に対処されます。",
+        exp: "deal with（〜に対処する）を受動態にするとき、前置詞 with を残すのが鉄則。(A) are dealt だと with が抜けており誤り。(B) are dealt with が正解。"
+      },
+      {
+        id: 132,
+        cat: "態・主語一致",
+        level: 3,
+        q: "A noticeable shortage of skilled software engineers _______ across the domestic technology sector over the past year.",
+        options: ["has been emerged", "has emerged", "was emerged", "emerging"],
+        ans: 1,
+        point: "emerge（現れる・浮上する）は自動詞 → 受動態にできない超頻出の罠",
+        trans: "過去1年間で、国内のテクノロジー業界全体において熟練ソフトウェアエンジニアの顕著な不足が浮上しています。",
+        exp: "emerge は自動詞のため受動態 (A)(C) を作れない。over the past year（過去1年間）と相性の良い現在完了形・能動態の (B) has emerged が唯一解。"
+      },
+
+      // --- 不定詞・動名詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 133,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "Due to the sudden snowstorm, the event committee decided to postpone _______ the outdoor trade exhibition.",
+        options: ["to hold", "hold", "holding", "held"],
+        ans: 2,
+        point: "postpone + -ing（動名詞のみを目的語にとる超頻出動詞）",
+        trans: "突然の吹雪のため、イベント委員会は屋外見本市の開催を延期することを決定しました。",
+        exp: "postpone（〜を延期する）は目的語に動名詞（-ing）のみをとる定番動詞。(C) holding が正解。(A) to hold は不可。"
+      },
+      {
+        id: 134,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "The operations director expects _______ the new inventory management software across all branches by December.",
+        options: ["deploying", "to deploy", "deploy", "deployed"],
+        ans: 1,
+        point: "expect + to do（期待・予定系の動詞は to 不定詞を目的語にとる）",
+        trans: "業務部長は、12月までに全支店へ新しい在庫管理ソフトウェアを展開することを見込んでいます。",
+        exp: "expect（〜することを予期・期待する）は目的語に to 不定詞のみをとる。(B) to deploy が正解。(A)動名詞は不可。"
+      },
+      {
+        id: 135,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "The regional sales manager is looking forward to _______ our key retail partners at next week's Osaka summit.",
+        options: ["meet", "meeting", "met", "be met"],
+        ans: 1,
+        point: "look forward to + -ing（前置詞 to の後ろは動名詞）",
+        trans: "地域営業部長は、来週の大阪サミットで主要な小売パートナーと会えることを楽しみにしています。",
+        exp: "look forward to の to は前置詞であるため、後ろには動名詞 (B) meeting を置く。(A) meet を選ぶのは最も多いミス。"
+      },
+      {
+        id: 136,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "Several veteran technicians objected to _______ the manual calibration step from the weekly maintenance checklist.",
+        options: ["remove", "removing", "removed", "to remove"],
+        ans: 1,
+        point: "object to + -ing（〜することに反対する：前置詞 to の罠）",
+        trans: "複数のベテラン技術者が、週次保守チェックリストから手動較正の手順を削除することに反対しました。",
+        exp: "object to の to は前置詞であるため、後ろには動名詞 (B) removing が来る。(A) remove は不定詞と誤認させる定番の罠。"
+      },
+      {
+        id: 137,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "We greatly appreciate _______ taking the time to review our revised partnership proposal on such short notice.",
+        options: ["you", "your", "yours", "yourself"],
+        ans: 1,
+        point: "動名詞の意味上の主語：appreciate + 所有格（your）+ -ing",
+        trans: "これほど急なお願いにもかかわらず、改訂された提携案をご確認いただくお時間を割いていただき深く感謝いたします。",
+        exp: "appreciate（〜に感謝する）は「人」を直接目的語にとらず、動名詞（taking）を目的語にとる。その意味上の主語を前に置くときは所有格 (B) your（フォーマルなビジネス英語の定番）を選ぶ。"
+      },
+      {
+        id: 138,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "The pharmaceutical firm denied _______ of the packaging defect prior to the voluntary product recall.",
+        options: ["informing", "having been informed", "to be informed", "informed"],
+        ans: 1,
+        point: "deny + 完了受動の動名詞（having been + 過去分詞）：「以前に知らされていたこと」",
+        trans: "その製薬会社は、自主的な製品回収より前に包装の欠陥について知らされていたことを否定しました。",
+        exp: "deny（〜を否定する）は目的語に動名詞をとる。会社は「知らされていた（受動）」側であり、否定した時点より前の出来事なので完了受動の動名詞 (B) having been informed が正解。"
+      },
+
+      // --- 分詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 139,
+        cat: "分詞",
+        level: 1,
+        q: "Early clinical trial data for the new allergy medication look extremely _______, according to the lead researcher.",
+        options: ["promise", "promising", "promised", "promises"],
+        ans: 1,
+        point: "モノ・コト（data）が主語＋「有望な」→ 現在分詞形容詞（promising）",
+        trans: "主任研究者によると、新しいアレルギー治療薬の初期臨床試験データは非常に有望に見えるとのことです。",
+        exp: "promising（有望な・前途有望な）は現在分詞由来の頻出形容詞。主語 data の性質を表す補語として (B) promising が正解。"
+      },
+      {
+        id: 140,
+        cat: "分詞",
+        level: 1,
+        q: "The customer support team felt _______ by the sudden surge in inquiries immediately following the software update.",
+        options: ["overwhelm", "overwhelming", "overwhelmed", "overwhelms"],
+        ans: 2,
+        point: "感情動詞の分詞：人が主語（team）＋ by 〜 → 過去分詞（overwhelmed）",
+        trans: "カスタマーサポートチームは、ソフトウェア更新直後の問い合わせの急増に圧倒されたと感じました。",
+        exp: "人が「圧倒される」場合は過去分詞形容詞 (C) overwhelmed を使う。(B) overwhelming はモノ・コトが「圧倒的な」場合。"
+      },
+      {
+        id: 141,
+        cat: "分詞",
+        level: 2,
+        q: "All promotional brochures _______ in the welcome kit were printed using recycled paper and soy-based ink.",
+        options: ["include", "including", "included", "to include"],
+        ans: 2,
+        point: "名詞（brochures）の後置修飾：パンフレットは「含まれる」側 → 過去分詞",
+        trans: "ウェルカムキットに含まれているすべての販促パンフレットは、再生紙と大豆インクを使用して印刷されました。",
+        exp: "本動詞は were printed。主語 All promotional brochures は「含まれている」受動関係なので、後ろから修飾する過去分詞 (C) included が正解。"
+      },
+      {
+        id: 142,
+        cat: "分詞",
+        level: 2,
+        q: "The recent server outage left hundreds of online orders _______ in the payment verification queue for two hours.",
+        options: ["stick", "sticking", "stuck", "sticks"],
+        ans: 2,
+        point: "leave + O（orders）+ 過去分詞（C）：注文が「滞ったままにする」",
+        trans: "最近のサーバー障害により、数百件のオンライン注文が決済確認の待機列で2時間滞ったままになりました。",
+        exp: "「leave + O + C（OをCの状態のままにする）」のSVOC構文。注文（orders）は「動けなくされた（滞った）」受動関係なので過去分詞 (C) stuck が正解。"
+      },
+      {
+        id: 143,
+        cat: "分詞",
+        level: 3,
+        q: "_______ the updated safety regulations thoroughly, the plant supervisor drafted a revised training manual for new hires.",
+        options: ["Having reviewed", "Reviewed", "Review", "To reviewing"],
+        ans: 0,
+        point: "完了形の分詞構文（Having + 過去分詞）：主節（drafted）より前の能動動作",
+        trans: "改訂された安全規制を徹底的に確認したうえで、工場監督者は新入社員向けの改訂版研修マニュアルを作成しました。",
+        exp: "主節の主語 the plant supervisor が「確認した（能動）」側であり、マニュアル作成より先に完了した動作を表すため完了形の分詞構文 (A) Having reviewed が正解。(B)は受動になり不可。"
+      },
+      {
+        id: 144,
+        cat: "分詞",
+        level: 3,
+        q: "With the new regional headquarters _______ ahead of schedule, the company plans to begin relocating staff in September.",
+        options: ["complete", "completing", "completed", "completes"],
+        ans: 2,
+        point: "付帯状況の with + O + 過去分詞：新地域本社が「完成された（受動）」",
+        trans: "新しい地域本社が予定より早く完成したため、同社は9月にスタッフの移転を開始する予定です。",
+        exp: "「with + O + C」の付帯状況構文。目的語 the new regional headquarters は「完成される」受動関係なので、過去分詞 (C) completed が正解。"
+      },
+
+      // --- 助動詞・仮定法・語法（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 145,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The procurement director requested that every supplier _______ an updated certificate of insurance by Friday.",
+        options: ["submits", "submit", "submitted", "submitting"],
+        ans: 1,
+        point: "要求の動詞（request）+ that節 → 主語に関係なく動詞の原形",
+        trans: "調達部長は、すべてのサプライヤーが金曜日までに最新の保険証明書を提出するよう要請しました。",
+        exp: "request, insist, recommend などの後ろの that 節では (should) + 動詞の原形を使う。単数主語 every supplier に釣られず (B) submit を選ぶ。"
+      },
+      {
+        id: 146,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The senior architect let the visiting interns _______ the client design review from the back of the conference room.",
+        options: ["to observe", "observe", "observing", "observed"],
+        ans: 1,
+        point: "使役動詞 let + 人（O）+ 動詞の原形（C）",
+        trans: "シニア建築家は、訪問中のインターンたちに会議室の後方から顧客デザインレビューを見学させました。",
+        exp: "使役動詞 let は「let + O + 動詞の原形」の形をとる（to 不定詞は不可）。(B) observe が正解。"
+      },
+      {
+        id: 147,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "Before the annual shareholders' meeting, the corporate communications team will have the financial summary _______ in three languages.",
+        options: ["publish", "publishing", "published", "to publish"],
+        ans: 2,
+        point: "使役動詞 have + モノ（O）+ 過去分詞（C）＝「Oを〜してもらう」",
+        trans: "年次株主総会の前に、広報チームは財務概要を3言語で発行してもらう予定です。",
+        exp: "目的語 the financial summary は「発行される」受動側なので、過去分詞 (C) published を選ぶ。"
+      },
+      {
+        id: 148,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "_______ any technical difficulties arise during the live webinar, please dial the IT help desk extension immediately.",
+        options: ["Should", "Would", "Could", "Might"],
+        ans: 0,
+        point: "仮定法未来の倒置：Should + S + 動詞の原形（＝ If S should ...）",
+        trans: "ライブウェビナー中に技術的な不具合が生じた場合は、直ちにITヘルプデスクの内線にお電話ください。",
+        exp: "「万一〜の場合は」を表す If any technical difficulties should arise ... から If を省略して倒置した (A) Should が正解。"
+      },
+      {
+        id: 149,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "_______ the logistics team anticipated the port congestion last week, the perishable goods would not have been delayed.",
+        options: ["If", "Were", "Had", "Should"],
+        ans: 2,
+        point: "仮定法過去完了の倒置：Had + S + 過去分詞（＝ If S had + 過去分詞）",
+        trans: "もし先週、物流チームが港の混雑を予測していたなら、生鮮品が遅延することはなかったでしょう。",
+        exp: "主節が would not have been delayed（仮定法過去完了）であり、空欄の後ろが S + 過去分詞（anticipated）の語順なので、If を省略して倒置した (C) Had が唯一解。"
+      },
+      {
+        id: 150,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "We _______ the server capacity before launching the holiday sale, because the sudden traffic spike crashed our checkout page.",
+        options: ["should expand", "should have expanded", "must expand", "would expand"],
+        ans: 1,
+        point: "should have + 過去分詞 ＝「（過去に）〜すべきだったのに（しなかった）」",
+        trans: "急激なアクセス増で決済ページがダウンしてしまったので、ホリデーセールを開始する前にサーバー容量を増強しておくべきでした。",
+        exp: "「実際に決済ページがダウンした（過去）」という後悔・反省の文脈なので、「〜すべきだったのに」を表す (B) should have expanded が正解。"
+      }
+    );
+
+    // === 第6弾（Q151〜Q180） ===
+    QUESTIONS.push(
+      // --- 時制（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 151,
+        cat: "時制",
+        level: 1,
+        q: "The corporate travel agency _______ our group flight reservations to Singapore yesterday afternoon.",
+        options: ["confirms", "has confirmed", "confirmed", "will confirm"],
+        ans: 2,
+        point: "yesterday afternoon（明確な過去の時点）→ 過去形を即決",
+        trans: "法人向け旅行代理店は、昨日の午後にシンガポール行きの団体航空券の予約を確定しました。",
+        exp: "yesterday afternoon のように明確な過去の一時点を示す語句があるため、現在完了形 (B) は使えず過去形 (C) confirmed を選ぶ。(A)現在形・(D)未来形は時制が不一致。"
+      },
+      {
+        id: 152,
+        cat: "時制",
+        level: 1,
+        q: "Since the downtown showroom opened in January, foot traffic _______ steadily every weekend.",
+        options: ["grows", "grew", "has grown", "will grow"],
+        ans: 2,
+        point: "Since + 過去の起点（opened in January）→ 現在完了形（has + 過去分詞）",
+        trans: "1月に都心のショールームがオープンして以来、毎週末の来店客数は着実に増加しています。",
+        exp: "Since 〜（〜して以来）という過去から現在までの継続・変化を表す節があるため、主節は現在完了形 (C) has grown が正解。(B)過去形や(A)現在形では現在までの繋がりを表せない。"
+      },
+      {
+        id: 153,
+        cat: "時制",
+        level: 2,
+        q: "Please do not unplug the network router until the firmware update _______ completely.",
+        options: ["will install", "installs", "installed", "had installed"],
+        ans: 1,
+        point: "時を表す接続詞 until の節内では未来のことでも現在形",
+        trans: "ファームウェアの更新が完全にインストールされるまで、ネットワークルーターの電源を抜かないでください。",
+        exp: "until（〜するまで）が導く時の副詞節の中では、未来の出来事でも will を使わず現在形 (B) installs を用いる。(A) will install は定番のひっかけ。"
+      },
+      {
+        id: 154,
+        cat: "時制",
+        level: 2,
+        q: "By the end of next week, the legal team _______ all vendor nondisclosure agreements for the upcoming summit.",
+        options: ["finalizes", "finalized", "will have finalized", "is finalizing"],
+        ans: 2,
+        point: "By the end of next week（未来の完了期限）→ 未来完了形（will have + 過去分詞）",
+        trans: "来週末までに、法務チームは次回のサミットに向けたすべての納入業者の秘密保持契約を最終確定し終えている予定です。",
+        exp: "「By + 未来の時点（〜までに完了している）」と最も相性が良いのは未来完了形 (C) will have finalized。(A)(B)(D)はいずれも未来の完了を表せない。"
+      },
+      {
+        id: 155,
+        cat: "時制",
+        level: 3,
+        q: "By the time the regional auditor reached the Hiroshima depot, the branch staff _______ all quarterly inventory logs.",
+        options: ["organizes", "have organized", "had already organized", "will organize"],
+        ans: 2,
+        point: "By the time + 過去形（reached）→ それより前の完了＝過去完了形（had + 過去分詞）",
+        trans: "地域監査人が広島拠点に到着するまでに、支店スタッフはすでにすべての四半期在庫記録を整理し終えていました。",
+        exp: "到着した（過去）時点で、すでに整理が終わっていた（大過去）ため過去完了形 (C) had already organized が正解。(B)現在完了形は過去の基準点 reached と併用できない。"
+      },
+      {
+        id: 156,
+        cat: "時制",
+        level: 3,
+        q: "At 2:00 P.M. tomorrow, our chief architect _______ the revised stadium blueprint to the municipal planning board.",
+        options: ["presents", "presented", "will be presenting", "has presented"],
+        ans: 2,
+        point: "At 2:00 P.M. tomorrow（未来の特定時刻）→ 未来進行形（will be -ing）",
+        trans: "明日の午後2時には、当社のチーフ建築家が市の都市計画委員会に改訂されたスタジアム設計図を発表しているはずです。",
+        exp: "「At 2:00 P.M. tomorrow」のように未来の特定の時点で行われている最中の動作は、未来進行形 (C) will be presenting で表す。"
+      },
+
+      // --- 態・主語一致（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 157,
+        cat: "態・主語一致",
+        level: 1,
+        q: "The main elevator in the east tower _______ for routine mechanical inspection at the moment.",
+        options: ["is servicing", "is being serviced", "serviced", "has serviced"],
+        ans: 1,
+        point: "主語（elevator）は「点検される」側＋at the moment → 現在進行形の受動態",
+        trans: "東棟のメインエレベーターは、ただいま定期的な機械点検を受けています。",
+        exp: "エレベーターは「点検される」受動側であり、at the moment（まさに今）があるため現在進行形の受動態 (B) is being serviced が正解。(A)能動進行形、(C)(D)能動態は不可。"
+      },
+      {
+        id: 158,
+        cat: "態・主語一致",
+        level: 1,
+        q: "Every participant in the executive leadership seminar _______ a printed workbook upon check-in.",
+        options: ["receive", "receives", "are receiving", "were received"],
+        ans: 1,
+        point: "Every + 単数名詞（participant）→ 単数扱い＋目的語あり → 能動態・三単現",
+        trans: "エグゼクティブ・リーダーシップ・セミナーのすべての参加者は、受付時に印刷されたワークブックを受け取ります。",
+        exp: "Every + 単数名詞は常に単数扱い。後ろに目的語 a printed workbook があるため能動態・三単現の (B) receives を選ぶ。"
+      },
+      {
+        id: 159,
+        cat: "態・主語一致",
+        level: 2,
+        q: "The number of international exhibitors attending the Tokyo Robotics Expo _______ doubled over the last three years.",
+        options: ["have", "has", "are", "were"],
+        ans: 1,
+        point: "The number of + 複数名詞 ＝「〜の数」→ 単数扱い（has）",
+        trans: "東京ロボティクス・エキスポに参加する海外出展者の数は、過去3年間で2倍になりました。",
+        exp: "A number of（たくさんの〜）は複数扱いだが、The number of（〜の数）は単数扱い。over the last three years があるので現在完了形を作る (B) has が正解。"
+      },
+      {
+        id: 160,
+        cat: "態・主語一致",
+        level: 2,
+        q: "Ms. Tanaka is one of the few engineers in our division who _______ certified to operate the laser cutter.",
+        options: ["is", "are", "was", "has been"],
+        ans: 1,
+        point: "one of the + 複数名詞（engineers）+ who → 先行詞が複数なので複数動詞（are）",
+        trans: "田中さんは、レーザーカッターの操作資格を持つ当部門の数少ないエンジニアの1人です。",
+        exp: "「one of the 複数名詞 + 関係代名詞」では、関係代名詞 who の先行詞は直前の複数名詞（engineers）となるため、節内の動詞は複数扱いの (B) are が正解。"
+      },
+      {
+        id: 161,
+        cat: "態・主語一致",
+        level: 3,
+        q: "A small crack _______ on the outer casing of the turbine shortly after the high-pressure test began.",
+        options: ["was appeared", "appeared", "has been appeared", "appearing"],
+        ans: 1,
+        point: "appear（現れる）は自動詞 → 受動態（be appeared）にできない超頻出の罠",
+        trans: "高圧試験が始まった直後、タービンの外装に小さな亀裂が現れました。",
+        exp: "appear（現れる）は自動詞のため受動態を作れない。(A)(C)は文法的に誤り。began と過去時制で呼応する (B) appeared が唯一解。"
+      },
+      {
+        id: 162,
+        cat: "態・主語一致",
+        level: 3,
+        q: "The annual maintenance fee, in addition to all utility charges, _______ included in the monthly office lease.",
+        options: ["are", "is", "were", "have been"],
+        ans: 1,
+        point: "A, in addition to B → 主語の核は A（The annual maintenance fee）なので単数扱い",
+        trans: "年間管理費は、すべての光熱費に加えて、月々のオフィス賃貸料に含まれています。",
+        exp: "in addition to 〜（〜に加えて）は前置詞句であり、主語の数に影響しない。主語の核は単数の The annual maintenance fee なので (B) is が正解。"
+      },
+
+      // --- 不定詞・動名詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 163,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "The logistics coordinator suggested _______ an alternative freight carrier to avoid delays at the customs checkpoint.",
+        options: ["to use", "use", "using", "used"],
+        ans: 2,
+        point: "suggest + -ing（動名詞のみを目的語にとる超頻出動詞）",
+        trans: "物流コーディネーターは、税関検査所での遅延を避けるために別の貨物運送業者を利用することを提案しました。",
+        exp: "suggest（〜することを提案する）は目的語に動名詞（-ing）のみをとり、to 不定詞 (A) は不可。(C) using が正解。"
+      },
+      {
+        id: 164,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "Our software development team hopes _______ the beta version of the translation app by the end of May.",
+        options: ["releasing", "to release", "release", "released"],
+        ans: 1,
+        point: "hope + to do（願望・計画系の動詞は to 不定詞を目的語にとる）",
+        trans: "当社のソフトウェア開発チームは、5月末までに翻訳アプリのベータ版をリリースしたいと考えています。",
+        exp: "hope（〜することを望む）は目的語に to 不定詞のみをとる基本動詞。(B) to release が正解。(A)動名詞は不可。"
+      },
+      {
+        id: 165,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "In addition to _______ the regional sales force, Mr. Kobayashi oversees key accounts in the Kansai area.",
+        options: ["train", "training", "trained", "to train"],
+        ans: 1,
+        point: "In addition to + -ing（前置詞句 in addition to の後ろは動名詞）",
+        trans: "地域営業部隊の研修に加えて、小林氏は関西エリアの主要顧客を統括しています。",
+        exp: "in addition to（〜に加えて）の to は前置詞であるため、後ろには名詞または動名詞 (B) training が来る。(A) train や (D) to train は定番の罠。"
+      },
+      {
+        id: 166,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "The board expects the newly appointed marketing director _______ brand visibility among younger consumers.",
+        options: ["expanding", "to expand", "expand", "expanded"],
+        ans: 1,
+        point: "expect + 人（O）+ to do（Oが〜することを期待する）",
+        trans: "取締役会は、新任のマーケティング部長が若年層消費者の間でブランド認知度を拡大することを期待しています。",
+        exp: "expect + O + to do（Oに〜することを期待する）はPart 5の頻出語法。(B) to expand が正解。"
+      },
+      {
+        id: 167,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "Although the printer malfunctioned twice, we tried _______ the driver software, and it immediately resumed working.",
+        options: ["to reinstall", "reinstalling", "reinstall", "reinstalled"],
+        ans: 1,
+        point: "try -ing（試しに〜してみる）vs try to do（〜しようと努力する）",
+        trans: "プリンターが2度誤作動しましたが、試しにドライバーソフトを再インストールしてみたところ、すぐに正常に動き出しました。",
+        exp: "「試しに再インストールしてみた」という試行の文脈なので動名詞 (B) reinstalling が正解。(A) to reinstall は「再インストールしようと試みた（ができたかどうか不明）」のニュアンス。"
+      },
+      {
+        id: 168,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "All contract employees must complete the safety orientation before _______ access to the automated assembly floor.",
+        options: ["granting", "being granted", "to be granted", "granted to"],
+        ans: 1,
+        point: "前置詞 before + 受動の動名詞（being + 過去分詞）：「アクセス権を付与される前に」",
+        trans: "すべての契約社員は、自動組立フロアへのアクセス権を付与される前に安全オリエンテーションを修了しなければなりません。",
+        exp: "前置詞 before の後ろには動名詞を置く。主語 All contract employees はアクセス権を「与えられる（受動）」側なので、受動の動名詞 (B) being granted が正解。(A)能動は不可。"
+      },
+
+      // --- 分詞（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 169,
+        cat: "分詞",
+        level: 1,
+        q: "The quarterly earnings report contained several _______ trends that prompted immediate cost-cutting measures.",
+        options: ["concern", "concerning", "concerned", "concerns"],
+        ans: 1,
+        point: "名詞（trends）を修飾：傾向は「懸念を引き起こす（能動）」側 → 現在分詞（concerning）",
+        trans: "四半期決算報告書には、即座のコスト削減策を促すいくつかの懸念すべき傾向が含まれていました。",
+        exp: "名詞 trends（傾向）は人に「懸念を抱かせる」能動側なので現在分詞形容詞 (B) concerning が正解。(C) concerned は人が「懸念している」ときに使う。"
+      },
+      {
+        id: 170,
+        cat: "分詞",
+        level: 1,
+        q: "Guests were pleasantly _______ by the complimentary upgrade to an ocean-view suite upon arrival.",
+        options: ["surprise", "surprising", "surprised", "surprises"],
+        ans: 2,
+        point: "感情動詞の分詞：人が主語（Guests）＋ by 〜 → 過去分詞（surprised）",
+        trans: "宿泊客たちは、到着時のオーシャンビュースイートへの無料アップグレードに嬉しい驚きを感じました。",
+        exp: "人が「驚く」場合は be surprised by 〜 の過去分詞 (C) surprised を使う。(B) surprising はモノ・コトが「驚かせる」場合。"
+      },
+      {
+        id: 171,
+        cat: "分詞",
+        level: 2,
+        q: "Any merchandise _______ during transit will be replaced at no additional charge upon verification.",
+        options: ["damage", "damaging", "damaged", "to damage"],
+        ans: 2,
+        point: "名詞（Any merchandise）の後置修飾：商品は「破損された」側 → 過去分詞",
+        trans: "輸送中に破損した商品は、確認のうえ追加料金なしで交換されます。",
+        exp: "本動詞は will be replaced。主語 Any merchandise は「破損された」受動側なので、後ろから修飾する過去分詞 (C) damaged が正解。"
+      },
+      {
+        id: 172,
+        cat: "分詞",
+        level: 2,
+        q: "When _______ the new accounting platform, please make sure to save your draft entries every ten minutes.",
+        options: ["use", "using", "used", "to use"],
+        ans: 1,
+        point: "接続詞（When）+ 分詞：主節の主語（you）が「使う」能動側＋目的語あり → 現在分詞",
+        trans: "新しい会計プラットフォームを使用する際は、10分ごとに下書きデータを保存するようにしてください。",
+        exp: "接続詞 When の後ろで主語＋be動詞が省略された分詞構文。直後に目的語 the new accounting platform があり能動関係なので現在分詞 (B) using が正解。"
+      },
+      {
+        id: 173,
+        cat: "分詞",
+        level: 3,
+        q: "_______ with strict European environmental directives, the redesigned diesel engine emits forty percent fewer particulates.",
+        options: ["Complying", "Complied", "Comply", "To complying"],
+        ans: 0,
+        point: "分詞構文：comply with（自動詞）→ 能動の現在分詞（Complying with）",
+        trans: "厳格な欧州の環境指令に準拠しているため、再設計されたディーゼルエンジンは粒子状物質の排出を40パーセント削減しています。",
+        exp: "comply with 〜（〜に従う・準拠する）は自動詞なので受動の過去分詞 (B) Complied にはならない。現在分詞 (A) Complying が正解。"
+      },
+      {
+        id: 174,
+        cat: "分詞",
+        level: 3,
+        q: "The facility manager wants all emergency exit signs _______ clearly from every corner of the exhibition hall.",
+        options: ["see", "seeing", "seen", "to see"],
+        ans: 2,
+        point: "want + O（exit signs）+ 過去分詞（C）：案内表示が「見られる」状態",
+        trans: "施設管理者は、すべての非常口案内表示が展示ホールの隅々からはっきりと見えるようにしたいと考えています。",
+        exp: "「want + O + 過去分詞（Oが〜された状態であることを望む）」のSVOC構文。exit signs は「見られる」受動側なので過去分詞 (C) seen が正解。"
+      },
+
+      // --- 助動詞・仮定法・語法（6問：lv1×2, lv2×2, lv3×2） ---
+      {
+        id: 175,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The financial advisor strongly recommended that our company _______ a reserve fund for unexpected currency fluctuations.",
+        options: ["maintains", "maintain", "maintained", "maintaining"],
+        ans: 1,
+        point: "提案の動詞（recommend）+ that節 → 主語に関係なく動詞の原形",
+        trans: "財務アドバイザーは、予期せぬ為替変動に備えて当社が準備基金を維持することを強く推奨しました。",
+        exp: "recommend, suggest, insist などの後ろの that 節では (should) + 動詞の原形を使う。単数主語 our company に釣られず (B) maintain を選ぶ。"
+      },
+      {
+        id: 176,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "All registered guests are supposed _______ their photo identification at the main security desk upon arrival.",
+        options: ["presenting", "to present", "present", "presented"],
+        ans: 1,
+        point: "be supposed to do（〜することになっている）",
+        trans: "登録済みのすべての来訪者は、到着時にメインの警備受付で写真付き身分証明書を提示することになっています。",
+        exp: "「be supposed to + 動詞の原形（〜することになっている・〜すべきである）」はTOEIC超頻出の慣用表現。(B) to present が正解。"
+      },
+      {
+        id: 177,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "You had better _______ the client immediately to explain the revised delivery timeline before they hear it elsewhere.",
+        options: ["to contact", "contact", "contacting", "contacted"],
+        ans: 1,
+        point: "had better + 動詞の原形（〜したほうがよい：to は不要）",
+        trans: "顧客が他から耳にする前に、改訂された納期スケジュールを説明するため直ちに連絡したほうがよいでしょう。",
+        exp: "had better は助動詞と同じ働きをするため、直後には必ず動詞の原形 (B) contact を置く。(A) to contact は定番のひっかけ。"
+      },
+      {
+        id: 178,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "We need to have the conference room's audio system _______ by a certified technician before Friday's town hall.",
+        options: ["calibrate", "calibrating", "calibrated", "to calibrate"],
+        ans: 2,
+        point: "使役動詞 have + モノ（O）+ 過去分詞（C）＝「Oを〜してもらう」",
+        trans: "金曜日の全社集会までに、認定技術者に会議室の音響システムを較正してもらう必要があります。",
+        exp: "目的語 the conference room's audio system は「較正される」受動側なので、過去分詞 (C) calibrated を選ぶ。"
+      },
+      {
+        id: 179,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "_______ the municipal government to subsidize solar panel installations, commercial demand would surge across the region.",
+        options: ["If", "Were", "Had", "Should"],
+        ans: 1,
+        point: "仮定法未来の倒置：Were + S + to do（＝ If S were to do）",
+        trans: "仮に自治体が太陽光パネルの設置に補助金を出すことになれば、地域全体で商業用需要が急増するでしょう。",
+        exp: "後ろに the municipal government to subsidize と to 不定詞が続いており、主節が would surge（仮定法）なので、If ... were to subsidize の倒置形 (B) Were が唯一解。"
+      },
+      {
+        id: 180,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "The courier _______ the wrong entrance earlier today, because the front reception desk has no record of any parcel.",
+        options: ["must have used", "should use", "cannot use", "would use"],
+        ans: 0,
+        point: "must have + 過去分詞 ＝「（過去に）〜したに違いない」（強い推量）",
+        trans: "正面受付に荷物の記録がまったくないため、配達員は今日もっと早い時間に別の入口を使ったに違いありません。",
+        exp: "「正面受付に記録がない」という根拠から、過去の出来事について「別の入口を使ったに違いない」と強く推量する (A) must have used が正解。"
+      }
+    );
+
+    // === 第7弾（最終回：Q181〜Q200） ===
+    QUESTIONS.push(
+      // --- 時制（4問：lv1×1, lv2×2, lv3×1） ---
+      {
+        id: 181,
+        cat: "時制",
+        level: 1,
+        q: "Our logistics division _______ with the same customs brokerage firm in Yokohama since 2018.",
+        options: ["partners", "has partnered", "partnered", "will partner"],
+        ans: 1,
+        point: "since 2018（過去の起点からの継続）→ 現在完了形（has + 過去分詞）",
+        trans: "当社の物流部門は2018年以来、横浜にある同じ通関業者と提携しています。",
+        exp: "since 2018（2018年以来ずっと）という継続の目印があるため、現在完了形 (B) has partnered が正解。(A)現在形・(C)過去形・(D)未来形はいずれも現在までの継続を表せない。"
+      },
+      {
+        id: 182,
+        cat: "時制",
+        level: 2,
+        q: "The customer service team will issue a full refund as soon as the returned merchandise _______ our inspection center.",
+        options: ["will reach", "reaches", "reached", "had reached"],
+        ans: 1,
+        point: "時を表す副詞節（as soon as）の中では未来のことでも現在形",
+        trans: "返品された商品が当社の検査センターに到着次第、カスタマーサービスチームは全額返金を行います。",
+        exp: "as soon as（〜するとすぐに）は時を表す副詞節を導くため、主節が未来（will issue）でも従属節内は現在形 (B) reaches を使う。(A) will reach は定番のひっかけ。"
+      },
+      {
+        id: 183,
+        cat: "時制",
+        level: 2,
+        q: "By the end of December, the engineering department _______ over two hundred automated sensors across the plant.",
+        options: ["installs", "installed", "will have installed", "is installing"],
+        ans: 2,
+        point: "By the end of December（未来の完了期限）→ 未来完了形（will have + 過去分詞）",
+        trans: "12月末までに、エンジニアリング部門は工場全体に200個以上の自動センサーを設置し終えている予定です。",
+        exp: "「By + 未来の時点（〜までに完了している）」と最も相性が良いのは未来完了形 (C) will have installed。(A)(B)(D)はいずれも未来の完了を表せない。"
+      },
+      {
+        id: 184,
+        cat: "時制",
+        level: 3,
+        q: "Before the merger took effect last April, the two regional banks _______ a joint digital payment platform for nearly two years.",
+        options: ["develop", "have developed", "had been developing", "will develop"],
+        ans: 2,
+        point: "過去の基準点（took effect）＋ for nearly two years → 過去完了進行形（had been -ing）",
+        trans: "昨年4月に合併が発効する前、その2つの地方銀行はおよそ2年間にわたり共同デジタル決済プラットフォームを開発し続けていました。",
+        exp: "合併が発効した（過去）時点まで約2年間ずっと開発を続けていたという「過去までの継続」を表すため、過去完了進行形 (C) had been developing が正解。(B)現在完了形は過去の基準点と併用できない。"
+      },
+
+      // --- 態・主語一致（4問：lv1×1, lv2×1, lv3×2） ---
+      {
+        id: 185,
+        cat: "態・主語一致",
+        level: 1,
+        q: "The main conference hall _______ right now in preparation for tomorrow's international trade symposium.",
+        options: ["is renovating", "is being renovated", "renovated", "has renovated"],
+        ans: 1,
+        point: "主語（conference hall）は「改装される」側＋right now → 現在進行形の受動態",
+        trans: "メイン会議ホールは、明日の国際貿易シンポジウムに向けてただいま改装中です。",
+        exp: "会議ホールは「改装される」受動側であり、right now（まさに今）があるため現在進行形の受動態 (B) is being renovated が正解。(A)能動進行形、(C)(D)能動態は不可。"
+      },
+      {
+        id: 186,
+        cat: "態・主語一致",
+        level: 2,
+        q: "A number of regional suppliers _______ expressed interest in joining our sustainable packaging initiative.",
+        options: ["has", "have", "is", "was"],
+        ans: 1,
+        point: "A number of + 複数名詞 ＝「たくさんの〜」→ 複数扱い（have）",
+        trans: "多くの地域サプライヤーが、当社の持続可能な包装イニシアチブへの参加に関心を示しています。",
+        exp: "The number of（〜の数）は単数扱いだが、A number of（たくさんの〜）は複数扱い。後ろに expressed があるため現在完了形を作る (B) have が正解。"
+      },
+      {
+        id: 187,
+        cat: "態・主語一致",
+        level: 3,
+        q: "The complete schedule of keynote speeches and panel discussions for both days _______ available on the event app.",
+        options: ["are", "is", "were", "have been"],
+        ans: 1,
+        point: "長い主語の核を見抜く：The complete schedule (of ... days) → 単数扱い（is）",
+        trans: "両日の基調講演およびパネルディスカッションの完全なスケジュールは、イベントアプリで確認できます。",
+        exp: "of 以降に複数名詞（speeches, discussions, days）が並んでいるが、主語の核は単数名詞 The complete schedule。したがって単数扱いの (B) is が正解。"
+      },
+      {
+        id: 188,
+        cat: "態・主語一致",
+        level: 3,
+        q: "An unexpected technical problem _______ during the final software migration, delaying the portal launch by three hours.",
+        options: ["was arisen", "arose", "has been arisen", "arising"],
+        ans: 1,
+        point: "arise（生じる・発生する）は自動詞 → 受動態（be arisen）にできない超頻出の罠",
+        trans: "最終ソフトウェア移行中に予期せぬ技術的問題が発生し、ポータルの公開が3時間遅れました。",
+        exp: "arise（生じる）は occur / happen と同じく自動詞のため受動態を作れない。(A)(C)は文法的に誤り。過去形 (B) arose が唯一解。(D)は本動詞になれない。"
+      },
+
+      // --- 不定詞・動名詞（4問：lv1×1, lv2×2, lv3×1） ---
+      {
+        id: 189,
+        cat: "不定詞・動名詞",
+        level: 1,
+        q: "To streamline monthly accounting, the finance team is considering _______ all paper receipts with digital scans.",
+        options: ["to replace", "replace", "replacing", "replaced"],
+        ans: 2,
+        point: "consider + -ing（動名詞のみを目的語にとる超頻出動詞）",
+        trans: "月次経理を効率化するため、財務チームはすべての紙の領収書をデジタルスキャンに置き換えることを検討しています。",
+        exp: "consider（〜することを検討する）は目的語に動名詞（-ing）のみをとる定番動詞。(C) replacing が正解。(A) to replace は不可。"
+      },
+      {
+        id: 190,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "The newly installed optical scanner enables warehouse clerks _______ shipping labels twice as fast as before.",
+        options: ["processing", "to process", "process", "processed"],
+        ans: 1,
+        point: "enable + 人（O）+ to do（Oが〜できるようにする）",
+        trans: "新たに設置された光学スキャナーにより、倉庫係は配送ラベルを以前の2倍の速さで処理できるようになります。",
+        exp: "enable + O + to do（Oが〜することを可能にする）はTOEIC Part 5の最重要語法のひとつ。(B) to process が正解。"
+      },
+      {
+        id: 191,
+        cat: "不定詞・動名詞",
+        level: 2,
+        q: "Our manufacturing division remains fully committed to _______ workplace accidents through continuous safety training.",
+        options: ["prevent", "preventing", "prevented", "to prevent"],
+        ans: 1,
+        point: "be/remain committed to + -ing（前置詞 to の後ろは動名詞）",
+        trans: "当社の製造部門は、継続的な安全研修を通じて労働災害を防止することに引き続き全面的に取り組んでいます。",
+        exp: "be/remain committed to の to は前置詞であるため、後ろには動名詞 (B) preventing を置く。(A) prevent は不定詞と誤認させる典型的な罠。"
+      },
+      {
+        id: 192,
+        cat: "不定詞・動名詞",
+        level: 3,
+        q: "We deeply regret _______ you that the Nagoya workshop scheduled for this Friday has been postponed due to a venue issue.",
+        options: ["informing", "to inform", "inform", "informed"],
+        ans: 1,
+        point: "regret to do（残念ながらこれから〜する）vs regret -ing（過去にしたことを後悔する）",
+        trans: "誠に残念ながら、会場の都合により今週金曜日に予定されていた名古屋ワークショップが延期となりましたことをお知らせいたします。",
+        exp: "ビジネス文書で「残念ながら〜をお知らせします」と伝える定型表現は regret to inform。(A) informing だと「知らせたことを後悔している」になり文脈に合わない。"
+      },
+
+      // --- 分詞（4問：lv1×2, lv2×1, lv3×1） ---
+      {
+        id: 193,
+        cat: "分詞",
+        level: 1,
+        q: "The quarterly customer feedback results were truly _______ for everyone on the product design team.",
+        options: ["motivate", "motivating", "motivated", "motivation"],
+        ans: 1,
+        point: "感情動詞の分詞：モノ・コトが主語（results）→ 現在分詞（motivating）",
+        trans: "四半期の顧客フィードバック結果は、製品設計チームの全員にとって本当に励みになるものでした。",
+        exp: "主語 results（結果）は人に「やる気を与える」能動側なので現在分詞形容詞 (B) motivating が正解。(C) motivated は人が主語のときに使う。"
+      },
+      {
+        id: 194,
+        cat: "分詞",
+        level: 1,
+        q: "Please sign the _______ confidentiality agreement and return it to Human Resources before your first day of work.",
+        options: ["attach", "attaching", "attached", "attachment"],
+        ans: 2,
+        point: "the + [空欄] + 名詞（agreement）：契約書は「添付された」側 → 過去分詞",
+        trans: "添付の秘密保持契約書に署名し、入社初日までに人事部へご返送ください。",
+        exp: "名詞 confidentiality agreement（秘密保持契約書）は「添付された」受動関係なので、過去分詞形容詞 (C) attached が正解。"
+      },
+      {
+        id: 195,
+        cat: "分詞",
+        level: 2,
+        q: "All warranty claims _______ after the thirty-day grace period will be reviewed on a case-by-case basis.",
+        options: ["file", "filing", "filed", "to file"],
+        ans: 2,
+        point: "名詞（All warranty claims）の後置修飾：請求は「提出される」側 → 過去分詞",
+        trans: "30日間の猶予期間後に提出されたすべての保証請求は、個別に審査されます。",
+        exp: "本動詞は will be reviewed。主語 All warranty claims は「提出される（file＝申請・提出する）」受動側なので、後ろから修飾する過去分詞 (C) filed が正解。"
+      },
+      {
+        id: 196,
+        cat: "分詞",
+        level: 3,
+        q: "With the revised safety regulations _______ effect next Monday, all plant supervisors are holding briefing sessions today.",
+        options: ["take", "taking", "taken", "takes"],
+        ans: 1,
+        point: "付帯状況の with + O + 現在分詞：take effect（発効する）の能動関係",
+        trans: "改訂された安全規制が来週月曜日に発効するのを控え、すべての工場監督者は本日説明会を開催しています。",
+        exp: "「with + O + C」の付帯状況構文。take effect（効力を生じる・発効する）は能動表現で後ろに目的語 effect を伴うため、現在分詞 (B) taking が正解。"
+      },
+
+      // --- 助動詞・仮定法・語法（4問：lv1×1, lv2×1, lv3×2） ---
+      {
+        id: 197,
+        cat: "助動詞・仮定法・語法",
+        level: 1,
+        q: "The regional manager insisted that every sales representative _______ the updated pricing guide before visiting clients.",
+        options: ["reviews", "review", "reviewed", "reviewing"],
+        ans: 1,
+        point: "要求の動詞（insist）+ that節 → 主語に関係なく動詞の原形",
+        trans: "地域マネージャーは、すべての営業担当者が顧客訪問前に最新の価格ガイドを確認するよう強く求めました。",
+        exp: "insist, recommend, request などの後ろの that 節では (should) + 動詞の原形を使う。単数主語や主節の過去形に釣られず (B) review を選ぶ。"
+      },
+      {
+        id: 198,
+        cat: "助動詞・仮定法・語法",
+        level: 2,
+        q: "You had better _______ a backup copy of the presentation slides onto a flash drive in case the Wi-Fi connection drops.",
+        options: ["to save", "save", "saving", "saved"],
+        ans: 1,
+        point: "had better + 動詞の原形（〜したほうがよい：to は不要）",
+        trans: "Wi-Fi接続が切れた場合に備えて、プレゼン資料のバックアップコピーをUSBメモリに保存しておいたほうがよいでしょう。",
+        exp: "had better は助動詞と同じ働きをするため、直後には必ず動詞の原形 (B) save を置く。(A) to save は定番のひっかけ。"
+      },
+      {
+        id: 199,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "_______ the procurement office placed the bulk order two days earlier, the factory would have avoided the weekend shutdown.",
+        options: ["If", "Were", "Had", "Should"],
+        ans: 2,
+        point: "仮定法過去完了の倒置：Had + S + 過去分詞（＝ If S had + 過去分詞）",
+        trans: "もし調達課が2日早く大口注文を出していたなら、工場は週末の稼働停止を回避できたはずです。",
+        exp: "主節が would have avoided（仮定法過去完了）であり、空欄の後ろが S + 過去分詞（placed）の語順なので、If を省略して倒置した (C) Had が唯一解。"
+      },
+      {
+        id: 200,
+        cat: "助動詞・仮定法・語法",
+        level: 3,
+        q: "The overnight freight train _______ delayed by the landslide in the mountain pass, as no shipments have arrived at the terminal yet.",
+        options: ["must have been", "should be", "cannot be", "would be"],
+        ans: 0,
+        point: "must have been + 過去分詞 ＝「（過去に）〜されたに違いない」（受動の強い推量）",
+        trans: "ターミナルにまだ荷物が一切到着していないため、夜行貨物列車は峠の土砂崩れで遅延したに違いありません。",
+        exp: "「まだ荷物が到着していない」という根拠から、過去の出来事について「遅延させられたに違いない」と強く推量する受動の完了形 (A) must have been が正解。"
+      }
+    );
+
+    // =========================================================================
+    // ★ 第2章：動詞の形（全200問）コンプリート！ ★
+    // =========================================================================
+
+  </script>
+
+  <!-- 全データ読み込み後にアプリを起動 -->
+  <script>initApp();</script>
+</body>
+</html>
