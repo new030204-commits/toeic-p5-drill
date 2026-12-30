@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TOEIC Part 5 進捗データ抽出（読み取り専用）</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 16px; line-height: 1.5; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    h1 { font-size: 1.1rem; margin: 0 0 8px; }
+    .note { font-size: 0.85rem; color: #94a3b8; margin: 0; }
+    .key-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #334155; word-break: break-all; font-size: 0.9rem; }
+    .key-item:last-child { border-bottom: none; }
+    .meta { display: block; font-size: 0.78rem; color: #94a3b8; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    button { background: #3b82f6; color: #fff; border: none; border-radius: 8px; padding: 10px 14px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    button.secondary { background: #334155; }
+    textarea { width: 100%; height: 220px; box-sizing: border-box; background: #0b1120; color: #cbd5e1; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-family: monospace; font-size: 12px; }
+    #status { font-size: 0.85rem; color: #38bdf8; margin-top: 8px; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>localStorage データ抽出（読み取り専用）</h1>
+    <p class="note">このページはデータを読むだけで、削除や変更は行いません。同じドメインに別アプリのキーがある場合は、対象のチェックだけ残してください。</p>
+  </div>
+
+  <div class="card">
+    <h1>保存されているキー一覧</h1>
+    <div id="keyList"></div>
+    <div class="btns">
+      <button id="downloadBtn" type="button">JSONファイルで保存</button>
+      <button id="copyBtn" class="secondary" type="button">JSONをコピー</button>
+    </div>
+    <div id="status"></div>
+  </div>
+
+  <div class="card">
+    <h1>抽出内容プレビュー</h1>
+    <textarea id="output" readonly></textarea>
+  </div>
+
+  <script>
+    (() => {
+      const keyListEl = document.getElementById('keyList');
+      const outputEl = document.getElementById('output');
+      const statusEl = document.getElementById('status');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const copyBtn = document.getElementById('copyBtn');
+
+      const keys = Object.keys(localStorage).sort();
+      const matchedAny = keys.some(k => /toeic|p5/i.test(k));
+      const checkboxes = [];
+
+      function parseSafe(raw) {
+        try { return JSON.parse(raw); } catch { return raw; }
+      }
+
+      function summarize(val) {
+        if (val && typeof val === 'object' && !Array.isArray(val)) {
+          const innerKeys = Object.keys(val);
+          const sample = val[innerKeys[0]];
+          const fields = (sample && typeof sample === 'object' && !Array.isArray(sample))
+            ? Object.keys(sample).join(', ')
+            : '';
+          return `項目数: ${innerKeys.length}${fields ? ' / 内部フィールド例: ' + fields : ''}`;
+        }
+        if (Array.isArray(val)) return `配列件数: ${val.length}`;
+        return `サイズ: ${String(val ?? '').length}文字`;
+      }
+
+      function buildPayload() {
+        const selected = {};
+        for (const cb of checkboxes) {
+          if (cb.checked) {
+            selected[cb.value] = parseSafe(localStorage.getItem(cb.value));
+          }
+        }
+        return {
+          exportedAt: new Date().toISOString(),
+          origin: location.origin,
+          keys: selected
+        };
+      }
+
+      function refresh() {
+        outputEl.value = JSON.stringify(buildPayload(), null, 2);
+      }
+
+      if (keys.length === 0) {
+        keyListEl.textContent = 'このオリジンにlocalStorageデータが見つかりませんでした。';
+      } else {
+        for (const key of keys) {
+          const raw = localStorage.getItem(key) || '';
+          const parsed = parseSafe(raw);
+          const label = document.createElement('label');
+          label.className = 'key-item';
+
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.value = key;
+          cb.checked = matchedAny ? /toeic|p5/i.test(key) : true;
+          cb.addEventListener('change', refresh);
+          checkboxes.push(cb);
+
+          const textWrap = document.createElement('span');
+          const title = document.createElement('span');
+          title.textContent = key;
+          const meta = document.createElement('span');
+          meta.className = 'meta';
+          meta.textContent = `${summarize(parsed)}（約${raw.length.toLocaleString()}文字）`;
+
+          textWrap.appendChild(title);
+          textWrap.appendChild(meta);
+          label.appendChild(cb);
+          label.appendChild(textWrap);
+          keyListEl.appendChild(label);
+        }
+      }
+
+      refresh();
+
+      downloadBtn.addEventListener('click', () => {
+        const d = new Date();
+        const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+        const blob = new Blob([outputEl.value], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `toeic_p5_export_${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        statusEl.textContent = 'JSONファイルを保存しました。';
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(outputEl.value);
+          statusEl.textContent = `クリップボードにコピーしました（${outputEl.value.length.toLocaleString()}文字）。`;
+        } catch {
+          outputEl.focus();
+          outputEl.select();
+          const ok = document.execCommand && document.execCommand('copy');
+          statusEl.textContent = ok
+            ? 'コピーしました（互換モード）。'
+            : '自動コピーに失敗しました。下の枠を長押しして手動コピーしてください。';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
