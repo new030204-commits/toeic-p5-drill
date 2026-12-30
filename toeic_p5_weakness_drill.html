@@ -418,64 +418,682 @@
     ];
     const LETTERS = ["A", "B", "C", "D"];
 
-    // [id, catIdx, lv, question, [origA,origB,origC,origD], origAnsIdx, point, translation, explanation]
-    // 42問（7カテゴリ×6問 / ★1:14, ★2:14, ★3:14 / origAns: 0×11, 1×11, 2×10, 3×10）
+    // [id, catIdx, lv, question, [choices...], ansIdx, point, translation, explanation]
+    // 42問（7カテゴリ×6問 / ★1:14, ★2:14, ★3:14）
+    // ※選択肢をシャッフル表示するため、解説文は記号(A〜D)に依存せず語句そのもので記述
     const RAW = [
-      // ① 後置修飾分詞（公式Q106・確認Q2対応）
-      ["W001",0,1,"Flyers _____ the grand opening discounts will be distributed near the station exit.",["advertising","advertise","advertised","being advertised"],0,"本動詞 will be distributed あり → 分詞。直後に目的語 discounts → 能動 -ing。","グランドオープンの割引を宣伝するチラシが駅出口付近で配布されます。","1文に本動詞が2つにならないため(B)advertiseは不可。目的語the grand opening discountsを後ろにとる能動関係なので(A)advertisingが正解。"],
-      ["W002",0,1,"All warranty claims _____ after the registration deadline will not be processed.",["submitting","submitted","submit","are submitted"],1,"本動詞 will not be processed あり。直後が前置詞 after（目的語なし）→ 受動 -ed。","登録期限後に提出された保証請求はすべて処理されません。","保証請求は「提出される」受動側で直後に目的語もないため過去分詞(B)submittedが正解。(C)(D)は本動詞重複、(A)は能動で不適合。"],
-      ["W003",0,2,"Representatives _____ the overseas trade fair must keep their corporate badges visible.",["attend","attended","attending","being attended"],2,"本動詞 must keep あり。他動詞 attend の目的語 trade fair が直後にある → 能動 -ing。","海外見本市に出席する代表者は社内バッジを見える位置に着用しなければなりません。","本動詞must keepがあるため(A)attendは不可。attendは他動詞で直後に目的語があるので能動現在分詞(C)attendingが正解。"],
-      ["W004",0,2,"Please review the updated manual _____ the safety guidelines for warehouse robots.",["contain","contained","is containing","containing"],3,"本動詞 Please review あり。直後に目的語 safety guidelines → 能動 -ing。","倉庫ロボットの安全ガイドラインを含む改訂版マニュアルをご確認ください。","本動詞reviewがすでにあるため(A)(C)は不可。目的語を後ろにとる能動修飾なので(D)containingが正解。"],
-      ["W005",0,3,"Samples _____ at the Kyoto laboratory undergo strict thermal testing before shipment.",["produced","producing","produce","are producing"],0,"本動詞 undergo あり。直後が前置詞 at（目的語なし）→ 受動 -ed。","京都研究所で製造された試作品は出荷前に厳格な熱試験を受けます。","試作品は「製造される」受動側で目的語もないため(A)producedが正解。(B)能動は目的語欠け、(C)(D)は動詞重複。"],
-      ["W006",0,3,"The brochure lists new workshops _____ practical training in spreadsheet modeling.",["offer","offering","offered","being offered"],1,"本動詞 lists あり。直後に目的語 practical training → 能動 -ing。","パンフレットには表計算モデリングの実践研修を提供する新ワークショップが掲載されています。","本動詞listsがあるため(A)offerは不可。目的語practical trainingをとる能動関係なので(B)offeringが正解。"],
-
-      // ② 動詞型 O to do vs that節（公式Q109・確認Q3対応）
-      ["W007",1,1,"Management _____ all employees to update their login passwords before Monday.",["suggested","explained","reminded","mentioned"],2,"後ろに「人＋to do」→ remind / encourage / urge 系。suggest / explain / mention は即消去。","経営陣は全従業員に対し月曜日前にログインパスワードを更新するよう念押ししました。","all employees to update（O＋to do）の形をとれるのは(C)remindedのみ。(A)(B)(D)はいずれもO＋to doをとれない。"],
-      ["W008",1,1,"The external auditor _____ that the firm simplify its travel reimbursement procedure.",["encouraged","allowed","enabled","recommended"],3,"後ろが「that節（＋原形 simplify）」→ recommend / suggest 系。encourage / allow / enable は不可。","外部監査人は同社に出張精算手続きを簡素化するよう推奨しました。","直後にthat節を直接とれるのは(D)recommendedのみ。(A)(B)(C)は能動態で直後に人目的語（O＋to do）が必要。"],
-      ["W009",1,2,"The trade association _____ local startups to apply for the clean-energy grant.",["urged","proposed","reported","insisted"],0,"後ろに「人＋to do」→ urge O to do。propose / report / insist は不可。","業界団体は地元のスタートアップにクリーンエネルギー助成金へ応募するよう促しました。","local startups to apply（O＋to do）をとれるのは(A)urgedのみ。(B)(C)(D)はO＋to doの語法を持たない。"],
-      ["W010",1,2,"The new scheduling app _____ shift managers to adjust staffing levels from a tablet.",["suggests","enables","explains","announces"],1,"後ろに「人＋to do」→ enable O to do。suggest / explain / announce は不可。","新しいシフト管理アプリにより、管理者はタブレットから人員配置を調整できます。","shift managers to adjust（O＋to do）の形をとれるのは(B)enablesのみ。(A)(C)(D)は不可。"],
-      ["W011",1,3,"Ms. Endo clearly _____ the revised warranty terms to our overseas distributors.",["informed","notified","explained","reminded"],2,"後ろが「モノ＋to 人」→ explain モノ to 人。inform / notify / remind は直後に人目的語が必要。","遠藤さんは改訂された保証条件を海外代理店へ明確に説明しました。","モノを直接目的語にして後ろにto 人を置けるのは(C)explainedのみ。(A)(B)(D)は「人＋of＋モノ」の型をとる。"],
-      ["W012",1,3,"The operations director _____ the team not to ship the pallets until inspection ends.",["suggested","mentioned","explained","advised"],3,"後ろに「人＋not to do」→ advise O (not) to do。suggest / mention / explain は不可。","業務部長はチームに対し、検査が終わるまでパレットを出荷しないよう助言しました。","the team not to ship（O＋to doの否定）をとれるのは(D)advisedのみ。(A)(B)(C)は不可。"],
-
-      // ③ 仮定法現在・be + 過去分詞（公式Q114・確認Q4対応）
-      ["W013",2,1,"The committee requested that the final report be _____ to all board members by noon.",["submitted","submit","submits","submitting"],0,"be がすでに原形＋後ろに前置詞 to（目的語なし）→ 受動の過去分詞。","委員会は最終報告書が正午までに全取締役へ提出されるよう要請しました。","主語final reportは「提出される」側で、直後に目的語もないため過去分詞(A)submittedが正解。"],
-      ["W014",2,1,"It is essential that every contractor _____ a valid safety certificate before entering.",["carries","carry","carrying","carried"],1,"be なし＋目的語 a valid safety certificate あり → 仮定法現在の能動原形。","すべての外部委託者は入場前に有効な安全証明書を携帯することが不可欠です。","It is essential that節なので単数主語でも三単現-sを付けず動詞原形(B)carryが正解。"],
-      ["W015",2,2,"The legal team recommended that all outdated brochures be _____ immediately.",["discard","discarding","discarded","discards"],2,"モノ（brochures）＋ be ＋ ___（目的語なし）→ 過去分詞。","法務チームは古いパンフレットがすべて直ちに破棄されるよう推奨しました。","brochuresは「破棄される」受動関係なので、原形beの後ろに過去分詞(C)discardedを置く。"],
-      ["W016",2,2,"Customers asked that their replacement units be _____ via express courier.",["send","sends","sending","sent"],3,"モノ（units）＋ be ＋ ___ ＋ 前置詞 via → 受動の過去分詞。","顧客は交換品が速達便で発送されるよう依頼しました。","unitsは「送られる」側で後ろに目的語もないため過去分詞(D)sentが正解。"],
-      ["W017",2,3,"The safety officer insisted that the damaged valve _____ replaced before morning operations.",["be","is","was","being"],0,"insisted that 節＋過去分詞 replaced → 仮定法現在の原形 be。","安全担当官は破損バルブが朝の稼働前に交換されるよう強く求めました。","要求動詞insistのthat節で受動態を作るため、単数主語でも(A)beを使う。"],
-      ["W018",2,3,"Our policy requires that all receipts be _____ for at least five years for tax audits.",["retaining","retained","retain","retains"],1,"モノ（receipts）＋ be ＋ ___ ＋ 前置詞 for → 過去分詞。","当社規定により、すべての領収書は税務監査のため少なくとも5年間保管されなければなりません。","receiptsは「保管される」受動側なので(B)retainedが正解。(A)ingだと「領収書が保管している」と意味が破綻する。"],
-
-      // ④ 所有格・「名詞に見える語」（公式Q102・確認Q1対応）
-      ["W019",3,1,"Guests thanked the front desk for making _____ check-in a smooth process.",["they","them","their","theirs"],2,"making [___ check-in] [a smooth process]（SVOC）。check-in は名詞 → 所有格。","宿泊客はチェックインを円滑な手続きにしてくれたことにフロントへ感謝しました。","後ろにa smooth processがありcheck-inは名詞（「手続き」）。修飾できる所有格(C)theirが正解。"],
-      ["W020",3,1,"The manager appreciated Ms. Lin for making _____ review of the draft a thorough one.",["she","herself","hers","her"],3,"review は名詞（後ろに of the draft a thorough one）→ 所有格 her。","マネージャーはリンさんが下書きの見直しを徹底したものにしたことを評価しました。","making [her review ...] [a thorough one]のSVOC構造。reviewを動詞と誤認せず所有格(D)herを選ぶ。"],
-      ["W021",3,2,"The airline apologized to Mr. Kato for delaying _____ return to Tokyo by four hours.",["his","he","him","himself"],0,"return は動詞ではなく名詞（「帰路・帰還」）。前置詞＋動名詞の目的語句 → 所有格。","航空会社は加藤氏の東京への帰路を4時間遅らせたことを謝罪しました。","delayingの目的語となる名詞returnを修飾する所有格(A)hisが正解。"],
-      ["W022",3,2,"Please review _____ transfer request carefully before forwarding it to Payroll.",["you","your","yours","yourself"],1,"transfer request で複合名詞（transfer は動詞に見える名詞）→ 所有格。","給与課へ転送する前に異動申請を注意深く確認してください。","名詞句transfer requestを前から修飾できる所有格(B)yourが正解。"],
-      ["W023",3,3,"The newly launched printer backs up _____ scan history automatically every evening.",["it","itself","its","them"],2,"scan history で複合名詞（単数モノ printer を受ける）→ 所有格 its。","新発売のプリンターは毎晩自動的にスキャン履歴をバックアップします。","単数のモノ（printer）の所有格(C)itsが正解。(A)主格/目的格、(B)再帰は名詞前不可。"],
-      ["W024",3,3,"The clients thanked the tour guide for keeping _____ visit to Kyoto both brief and informative.",["they","them","themselves","their"],3,"keeping [___ visit] [both brief and informative] → visit は名詞 → 所有格。","顧客は京都訪問を簡潔かつ有益にしてくれたことにツアーガイドへ感謝しました。","behindに形容詞補語があるためvisitは名詞。所有格(D)theirが正解。"],
-
-      // ⑤ 動詞消去＋前置詞句 -ing（公式Q125・確認Q5対応）
-      ["W025",4,1,"The team chose to repair the existing servers _____ buying an entirely new cluster.",["instead of","depends on","decided to","waits for"],0,"本動詞 chose あり＆接続詞なし → 動詞選択肢を即消去 → instead of -ing。","チームは全く新しいサーバー群を買う代わりに既存サーバーを修理することを選びました。","(B)(C)(D)は動詞表現のため構造上不可。動名詞buyingを受けられる前置詞句(A)instead ofが正解。"],
-      ["W026",4,1,"_____ completing the orientation, new hires will receive full portal access.",["Despite","Upon","During","Because of"],1,"後ろが動名詞 completing。During は動名詞不可。「修了するとすぐ」→ Upon。","オリエンテーションを修了するとすぐに、新入社員はポータルへの完全アクセス権を得ます。","(C)Duringは動名詞をとらない。(A)逆接、(D)理由のニュアンスは文脈不適合。(B)Upon「〜するとすぐに」が正解。"],
-      ["W027",4,2,"The branch will outsource delivery _____ expanding its own fleet this year.",["consists of","applies to","instead of","relies on"],2,"本動詞 will outsource あり → 動詞選択肢3つを即消去 → instead of。","同支店は今年、自社車両を拡大する代わりに配送を外部委託します。","(A)(B)(D)は動詞のため接続詞なしでは入れない。動名詞expandingと組む(C)instead ofが唯一解。"],
-      ["W028",4,2,"_____ managing the Osaka sales team, Ms. Sato oversees overseas partner accounts.",["Assists with","During","Refers to","In addition to"],3,"本動詞 oversees あり → 動詞消去。During は動名詞不可。「〜に加えて」→ In addition to。","大阪営業チームの管理に加えて、佐藤さんは海外パートナー顧客も統括しています。","(A)(C)は動詞で不可、(B)Duringは動名詞不可。「追加」を表す(D)In addition toが正解。"],
-      ["W029",4,3,"No staff member may enter the cleanroom _____ wearing protective footwear.",["without","avoids","requires","during"],0,"本動詞 may enter あり → 動詞消去。during は動名詞不可 → without -ing。","防護靴を着用せずにクリーンルームへ立ち入ることはどのスタッフにも許可されません。","(B)(C)は動詞で不可、(D)duringは動名詞不可。「〜せずに」を表す(A)withoutが正解。"],
-      ["W030",4,3,"_____ checking the invoice twice, the clerk still overlooked a shipping surcharge.",["Belongs to","Despite","Consists of","During"],1,"逆接（2回確認したのに見落とした）＋動詞消去＋During不可 → Despite -ing。","請求書を2回確認したにもかかわらず、係員は配送料の割増を見落としてしまいました。","(A)(C)は動詞で不可、(D)Duringは動名詞不可。逆接の前置詞(B)Despiteが正解。"],
-
-      // ⑥ 否定呼応・倒置（公式Q126・確認Q6対応）
-      ["W031",5,1,"The finance team could not verify the receipt, and _____ could the external auditors.",["meanwhile","therefore","neither","so"],2,"前節否定（could not）＋後節倒置（could S）→ neither。so は肯定用。","財務チームは領収書を確認できず、外部監査人たちも同様にできませんでした。","前節の否定を受けて倒置を導くのは(C)neither。(D)soは肯定用、(A)(B)副詞は不可。"],
-      ["W032",5,1,"The supplier did not meet the Friday deadline, _____ did it send a delay notice.",["so","either","meanwhile","nor"],3,"前節否定＋カンマのみで2節接続＋倒置 did it send → 等位接続詞 nor。","サプライヤーは金曜の期限を守れず、遅延通知も送りませんでした。","カンマだけで2節をつなぎ倒置を伴えるのは等位接続詞(D)norのみ。(A)肯定、(B)文末用、(C)副詞不可。"],
-      ["W033",5,2,"Our Tokyo office expanded its remote policy, and _____ did the Nagoya branch.",["so","neither","nor","however"],0,"前節肯定（expanded）＋倒置 did S → 肯定同意の so。反射で neither を選ばない。","東京オフィスはリモート制度を拡大し、名古屋支店も同様に拡大しました。","前節が肯定なので(B)(C)の否定系は不可。肯定の「〜もまたそうだ」を表す(A)soが正解。"],
-      ["W034",5,2,"Ms. Park has not reviewed the updated manual, and _____ have the new technicians.",["perhaps","neither","so","rather"],1,"前節否定（has not）＋倒置 have S → neither。","パークさんは改訂マニュアルを確認しておらず、新技術者たちも確認していません。","前節否定を受けて倒置を導く(B)neitherが正解。(C)soは肯定用、(A)(D)不可。"],
-      ["W035",5,3,"The conference room is not ready for the guests, and neither _____ the audio microphones.",["is","do","are","have"],2,"neither 倒置＋後ろの真の主語 the audio microphones（複数）→ are。","会議室は来客の準備ができておらず、音響マイクも準備できていません。","前節のisに釣られず、後節の複数主語microphonesと形容詞readyに合う(C)areを選ぶ。"],
-      ["W036",5,3,"At no time _____ customer payment records exposed during last night's outage.",["was","did","had","were"],3,"否定句文頭倒置＋複数主語 records ＋過去分詞 exposed → 受動態の were。","昨夜の障害の間、顧客の支払記録が露出したことは一度もありませんでした。","複数主語records＋過去分詞exposedの受動態倒置なので(D)wereが正解。(B)didは後ろに原形が必要。"],
-
-      // ⑦ 期限・期間・空間の前置詞（公式Q101・Q115・確認Q7対応）
-      ["W037",6,1,"All reimbursement claims must be submitted _____ 5:00 P.M. on Thursday.",["by","until","within","along"],0,"完了動作（submitted）＋時点（5:00 P.M.）→ 期限の by。within は期間用。","すべての精算申請は木曜日の午後5時までに提出されなければなりません。","具体的な締切時刻なので(A)byが正解。(C)withinは後ろに期間が必要、(B)untilは継続。"],
-      ["W038",6,1,"Refunds for canceled tickets will be issued _____ seven business days.",["by","within","until","among"],1,"後ろが期間（seven business days）＋「〜以内に」→ within。","キャンセルされたチケットの返金は7営業日以内に発行されます。","「7営業日以内に」という期間の上限なので(B)withinが正解。(A)byは時点用。"],
-      ["W039",6,2,"The exhibition gallery will remain open _____ 8:00 P.M. during the holiday week.",["by","within","until","into"],2,"継続状態（remain open）＋終点（8:00 P.M.）→ until。","展示ギャラリーは連休中、午後8時まで開館し続けます。","開館し続ける状態の終点を表すため(C)untilが正解。(A)byは完了期限、(B)withinは期間。"],
-      ["W040",6,2,"High-speed Wi-Fi is now accessible _____ all three floors of the research annex.",["into","to","until","throughout"],3,"空間全体への広がり（all three floors）→ throughout。","現在、研究別館の全3フロア全体で高速Wi-Fiが利用可能です。","建物・フロア全体に及ぶ意味の(D)throughoutが正解。(A)intoは「〜の中へ」の移動。"],
-      ["W041",6,3,"Demand for the compact purifier remained strong _____ the entire fiscal year.",["throughout","by","within","into"],0,"期間全体を通してずっと（the entire fiscal year）→ throughout。","小型空気清浄機の需要は会計年度全体を通して堅調でした。","年度全体という期間の網羅を強調する(A)throughoutが正解。(B)(C)は期限・上限。"],
-      ["W042",6,3,"The replacement sensor should arrive _____ the next forty-eight hours.",["by","within","until","between"],1,"後ろが期間（the next forty-eight hours）＋到着完了 → within。","交換用センサーは今後48時間以内に到着する予定です。","時点ではなく「48時間」という期間なので、byではなく(B)withinが正解。"]
+      [
+        "W001",
+        0,
+        1,
+        "Flyers _____ the grand opening discounts will be distributed near the station exit.",
+        [
+          "advertising",
+          "advertise",
+          "advertised",
+          "being advertised"
+        ],
+        0,
+        "本動詞 will be distributed あり → 分詞。直後に目的語 discounts → 能動 -ing。",
+        "グランドオープンの割引を宣伝するチラシが駅出口付近で配布されます。",
+        "1文に本動詞が2つにならないため advertise は不可。直後に目的語 the grand opening discounts があるため能動関係の advertising が正解。advertised / being advertised は受動形で目的語と噛み合わないため不可。"
+      ],
+      [
+        "W002",
+        0,
+        1,
+        "All warranty claims _____ after the registration deadline will not be processed.",
+        [
+          "submitting",
+          "submitted",
+          "submit",
+          "are submitted"
+        ],
+        1,
+        "本動詞 will not be processed あり。直後が前置詞 after（目的語なし）→ 受動 -ed。",
+        "登録期限後に提出された保証請求はすべて処理されません。",
+        "本動詞 will not be processed があるため submit / are submitted は動詞重複で不可。保証請求は「提出される」受動側で直後に目的語もないため、過去分詞 submitted が正解。submitting（能動）は不適合。"
+      ],
+      [
+        "W003",
+        0,
+        2,
+        "Representatives _____ the overseas trade fair must keep their corporate badges visible.",
+        [
+          "attend",
+          "attended",
+          "attending",
+          "being attended"
+        ],
+        2,
+        "本動詞 must keep あり。他動詞 attend の目的語 trade fair が直後にある → 能動 -ing。",
+        "海外見本市に出席する代表者は社内バッジを見える位置に着用しなければなりません。",
+        "本動詞 must keep があるため attend は動詞重複で不可。attend は他動詞で直後に目的語 the overseas trade fair があるため、能動の現在分詞 attending が正解。attended / being attended は受動形で不可。"
+      ],
+      [
+        "W004",
+        0,
+        2,
+        "Please review the updated manual _____ the safety guidelines for warehouse robots.",
+        [
+          "contain",
+          "contained",
+          "is containing",
+          "containing"
+        ],
+        3,
+        "本動詞 Please review あり。直後に目的語 safety guidelines → 能動 -ing。",
+        "倉庫ロボットの安全ガイドラインを含む改訂版マニュアルをご確認ください。",
+        "本動詞 review があるため contain / is containing は不可（contain は状態動詞のため進行形自体も原則不可）。目的語 the safety guidelines を後ろにとる能動修飾の containing が正解。contained は受動形で不可。"
+      ],
+      [
+        "W005",
+        0,
+        3,
+        "Samples _____ at the Kyoto laboratory undergo strict thermal testing before shipment.",
+        [
+          "produced",
+          "producing",
+          "produce",
+          "are producing"
+        ],
+        0,
+        "本動詞 undergo あり。直後が前置詞 at（目的語なし）→ 受動 -ed。",
+        "京都研究所で製造された試作品は出荷前に厳格な熱試験を受けます。",
+        "本動詞 undergo があるため produce / are producing は動詞重複で不可。試作品は「製造される」受動側で目的語もないため、過去分詞 produced が正解。producing は能動形で目的語が欠けるため不可。"
+      ],
+      [
+        "W006",
+        0,
+        3,
+        "The brochure lists new workshops _____ practical training in spreadsheet modeling.",
+        [
+          "offer",
+          "offering",
+          "offered",
+          "being offered"
+        ],
+        1,
+        "本動詞 lists あり。直後に目的語 practical training → 能動 -ing。",
+        "パンフレットには表計算モデリングの実践研修を提供する新ワークショップが掲載されています。",
+        "本動詞 lists があるため offer は動詞重複で不可。ワークショップは研修を「提供する」能動側で直後に目的語 practical training があるため offering が正解。offered / being offered は「提供される」受け身になり意味が崩れるため不可。"
+      ],
+      [
+        "W007",
+        1,
+        1,
+        "Management _____ all employees to update their login passwords before Monday.",
+        [
+          "suggested",
+          "explained",
+          "reminded",
+          "mentioned"
+        ],
+        2,
+        "後ろに「人＋to do」→ remind / encourage / urge 系。suggest / explain / mention は即消去。",
+        "経営陣は全従業員に対し、月曜日までにログインパスワードを更新するよう念押ししました。",
+        "all employees to update（O＋to do）の形をとれるのは reminded のみ。suggested / explained / mentioned はいずれも「O＋to do」の語法を持たないため不可。"
+      ],
+      [
+        "W008",
+        1,
+        1,
+        "The external auditor _____ that the firm simplify its travel reimbursement procedure.",
+        [
+          "reminded",
+          "allowed",
+          "enabled",
+          "recommended"
+        ],
+        3,
+        "後ろが「that節（＋原形 simplify）」→ recommend / suggest 系。reminded / allowed / enabled は不可。",
+        "外部監査人は同社に出張精算手続きを簡素化するよう推奨しました。",
+        "直後に that 節を直接とれるのは recommended のみ。reminded は直後に人目的語（reminded us that）が必要であり、allowed / enabled は「O＋to do」の型をとるため不可。"
+      ],
+      [
+        "W009",
+        1,
+        2,
+        "The trade association _____ local startups to apply for the clean-energy grant.",
+        [
+          "urged",
+          "proposed",
+          "reported",
+          "insisted"
+        ],
+        0,
+        "後ろに「人＋to do」→ urge O to do。propose / report / insist は不可。",
+        "業界団体は地元のスタートアップにクリーンエネルギー助成金へ応募するよう促しました。",
+        "local startups to apply（O＋to do）をとれるのは urged のみ。proposed / reported / insisted は「O＋to do」の語法を持たないため不可。"
+      ],
+      [
+        "W010",
+        1,
+        2,
+        "The new scheduling app _____ shift managers to adjust staffing levels from a tablet.",
+        [
+          "suggests",
+          "enables",
+          "explains",
+          "announces"
+        ],
+        1,
+        "後ろに「人＋to do」→ enable O to do。suggest / explain / announce は不可。",
+        "新しいシフト管理アプリにより、管理者はタブレットから人員配置を調整できます。",
+        "shift managers to adjust（O＋to do）の形をとれるのは enables のみ。suggests / explains / announces は「O＋to do」をとれないため不可。"
+      ],
+      [
+        "W011",
+        1,
+        3,
+        "Ms. Endo clearly _____ the revised warranty terms to our overseas distributors.",
+        [
+          "informed",
+          "notified",
+          "explained",
+          "reminded"
+        ],
+        2,
+        "後ろが「モノ＋to 人」→ explain モノ to 人。inform / notify / remind は直後に人目的語が必要。",
+        "遠藤さんは改訂された保証条件を海外代理店へ明確に説明しました。",
+        "モノを直接目的語にして後ろに to 人 を置けるのは explained のみ。informed / notified / reminded は「動詞＋人＋of＋モノ」の型をとるため不可。"
+      ],
+      [
+        "W012",
+        1,
+        3,
+        "The operations director _____ the team not to ship the pallets until the inspection ends.",
+        [
+          "suggested",
+          "mentioned",
+          "explained",
+          "advised"
+        ],
+        3,
+        "後ろに「人＋not to do」→ advise O (not) to do。suggest / mention / explain は不可。",
+        "業務部長はチームに対し、検査が終わるまでパレットを出荷しないよう助言しました。",
+        "the team not to ship（O＋not to do）をとれるのは advised のみ。suggested / mentioned / explained は「O＋to do」の形をとれないため不可。"
+      ],
+      [
+        "W013",
+        2,
+        1,
+        "The committee requested that the final report be _____ to all board members by noon.",
+        [
+          "submitted",
+          "submit",
+          "submits",
+          "submitting"
+        ],
+        0,
+        "be がすでに原形＋後ろに前置詞 to（目的語なし）→ 受動の過去分詞。",
+        "委員会は最終報告書が正午までに全取締役へ提出されるよう要請しました。",
+        "主語 final report は「提出される」受動側で直後に目的語もないため、原形 be の後ろに過去分詞 submitted を置くのが正解。submit / submits は能動動詞、submitting は能動進行になり意味が通らないため不可。"
+      ],
+      [
+        "W014",
+        2,
+        1,
+        "It is essential that every contractor _____ a valid safety certificate before entering.",
+        [
+          "carries",
+          "carry",
+          "carrying",
+          "carried"
+        ],
+        1,
+        "be なし＋目的語 a valid safety certificate あり → 仮定法現在の能動原形。",
+        "すべての外部委託者は入場前に有効な安全証明書を携帯することが不可欠です。",
+        "It is essential that 節（仮定法現在）では主語が単数でも三単現の -s を付けず動詞の原形 carry を使う。carries（三単現）、carrying（準動詞）、carried（過去形）は不可。"
+      ],
+      [
+        "W015",
+        2,
+        2,
+        "The legal team recommended that all outdated brochures be _____ immediately.",
+        [
+          "discard",
+          "discarding",
+          "discarded",
+          "discards"
+        ],
+        2,
+        "モノ（brochures）＋ be ＋ ___（目的語なし）→ 過去分詞。",
+        "法務チームは古いパンフレットがすべて直ちに破棄されるよう推奨しました。",
+        "主語 outdated brochures は「破棄される」受動側なので、原形 be の後ろに過去分詞 discarded を置く。discard / discards / discarding は受動態を作れないため不可。"
+      ],
+      [
+        "W016",
+        2,
+        2,
+        "Customers asked that their replacement units be _____ via express courier.",
+        [
+          "send",
+          "sends",
+          "sending",
+          "sent"
+        ],
+        3,
+        "モノ（units）＋ be ＋ ___ ＋ 前置詞 via → 受動の過去分詞。",
+        "顧客は交換品が速達便で発送されるよう依頼しました。",
+        "主語 replacement units は「送られる」受動側で目的語もないため、過去分詞 sent が正解。send / sends は能動動詞、sending は能動進行となり不適合。"
+      ],
+      [
+        "W017",
+        2,
+        3,
+        "The safety officer insisted that the damaged valve _____ replaced before morning operations.",
+        [
+          "be",
+          "is",
+          "was",
+          "being"
+        ],
+        0,
+        "insisted that 節＋過去分詞 replaced → 仮定法現在の原形 be。",
+        "安全担当官は破損バルブが朝の稼働前に交換されるよう強く求めました。",
+        "要求動詞 insisted に続く that 節で受動態を作るため、主語が単数でも原形 be を使う。is / was（直説法）、being（本動詞になれない）は不可。"
+      ],
+      [
+        "W018",
+        2,
+        3,
+        "Our policy requires that all receipts be _____ for at least five years for tax audits.",
+        [
+          "retaining",
+          "retained",
+          "retain",
+          "retains"
+        ],
+        1,
+        "モノ（receipts）＋ be ＋ ___ ＋ 前置詞 for → 過去分詞。",
+        "当社規定により、すべての領収書は税務監査のため少なくとも5年間保管されなければなりません。",
+        "主語 all receipts は「保管される」受動側なので、原形 be の後ろに過去分詞 retained を置く。retaining では「領収書が保管している」と能動になり、retain / retains も受動態を作れないため不可。"
+      ],
+      [
+        "W019",
+        3,
+        1,
+        "Guests thanked the front desk for making _____ check-in a smooth process.",
+        [
+          "they",
+          "them",
+          "their",
+          "theirs"
+        ],
+        2,
+        "making [___ check-in] [a smooth process]（SVOC）。check-in は名詞 → 所有格。",
+        "宿泊客はチェックインを円滑な手続きにしてくれたことにフロントへ感謝しました。",
+        "後ろに a smooth process があり check-in は名詞（「チェックイン手続き」）。名詞を前から修飾できる所有格 their が正解。they（主格）・them（目的格）・theirs（所有代名詞）は名詞の前に置けない。"
+      ],
+      [
+        "W020",
+        3,
+        1,
+        "The manager praised Ms. Lin for making _____ review of the draft a thorough one.",
+        [
+          "she",
+          "herself",
+          "hers",
+          "her"
+        ],
+        3,
+        "review は名詞（後ろに of the draft a thorough one）→ 所有格 her。",
+        "マネージャーはリンさんが下書きの見直しを徹底したものにしたことを称賛しました。",
+        "making [her review of the draft] [a thorough one] のSVOC構造。review を動詞と誤認せず、名詞を修飾する所有格 her を選ぶ。she（主格）・herself（再帰）・hers（所有代名詞）は名詞を修飾できない。"
+      ],
+      [
+        "W021",
+        3,
+        2,
+        "The airline apologized to Mr. Kato for delaying _____ return to Tokyo by four hours.",
+        [
+          "his",
+          "he",
+          "him",
+          "himself"
+        ],
+        0,
+        "return は動詞ではなく名詞（「帰路・帰還」）。前置詞＋動名詞の目的語句 → 所有格。",
+        "航空会社は加藤氏の東京への帰路を4時間遅らせたことを謝罪しました。",
+        "delaying の目的語となる名詞 return を修飾できる所有格 his が正解。he（主格）・him（目的格）・himself（再帰）は名詞の前に置けない。"
+      ],
+      [
+        "W022",
+        3,
+        2,
+        "Please review _____ transfer request carefully before forwarding it to Payroll.",
+        [
+          "you",
+          "your",
+          "yours",
+          "yourself"
+        ],
+        1,
+        "transfer request で複合名詞（transfer は動詞に見える名詞）→ 所有格。",
+        "給与課へ転送する前に異動申請を注意深く確認してください。",
+        "名詞句 transfer request を前から修飾できる所有格 your が正解。you（主格/目的格）・yours（所有代名詞）・yourself（再帰）は名詞の前に置けない。"
+      ],
+      [
+        "W023",
+        3,
+        3,
+        "The newly launched printer backs up _____ scan history automatically every evening.",
+        [
+          "it",
+          "itself",
+          "its",
+          "them"
+        ],
+        2,
+        "scan history で複合名詞（単数モノ printer を受ける）→ 所有格 its。",
+        "新発売のプリンターは毎晩自動的にスキャン履歴をバックアップします。",
+        "単数のモノ（printer）の所有格 its が正解。it（主格/目的格）・itself（再帰）・them（複数目的格）は名詞の前に置けない。"
+      ],
+      [
+        "W024",
+        3,
+        3,
+        "The clients thanked the tour guide for keeping _____ visit to Kyoto both brief and informative.",
+        [
+          "they",
+          "them",
+          "themselves",
+          "their"
+        ],
+        3,
+        "keeping [___ visit] [both brief and informative] → visit は名詞 → 所有格。",
+        "顧客は京都訪問を簡潔かつ有益にしてくれたことにツアーガイドへ感謝しました。",
+        "後ろに形容詞補語 both brief and informative があるため、ここでの visit は動詞ではなく名詞（「訪問」）。名詞を修飾できる所有格 their が正解。they（主格）・them（目的格）・themselves（再帰）は名詞の前に置けない。"
+      ],
+      [
+        "W025",
+        4,
+        1,
+        "The team chose to repair the existing servers _____ buying an entirely new cluster.",
+        [
+          "instead of",
+          "depends on",
+          "decided to",
+          "waits for"
+        ],
+        0,
+        "本動詞 chose あり＆接続詞なし → 動詞選択肢を即消去 → instead of -ing。",
+        "チームは全く新しいサーバー群を買う代わりに既存サーバーを修理することを選びました。",
+        "depends on / decided to / waits for は動詞表現のため接続詞なしでは置けない。動名詞 buying を受けられる前置詞句 instead of が正解。"
+      ],
+      [
+        "W026",
+        4,
+        1,
+        "_____ completing the orientation, new hires will receive full portal access.",
+        [
+          "Despite",
+          "Upon",
+          "During",
+          "Requires"
+        ],
+        1,
+        "本動詞 will receive あり → 動詞 Requires 消去。During は動名詞不可。「修了するとすぐ」→ Upon。",
+        "オリエンテーションを修了するとすぐに、新入社員はポータルへの完全アクセス権を得ます。",
+        "Requires は動詞表現で接続詞なしでは不可、During は動名詞 completing をとらない。Despite（〜にもかかわらず）は逆接となり文脈に合わない。「〜するとすぐに」を表す前置詞 Upon が正解。"
+      ],
+      [
+        "W027",
+        4,
+        2,
+        "The branch will outsource delivery _____ expanding its own fleet this year.",
+        [
+          "consists of",
+          "applies to",
+          "instead of",
+          "relies on"
+        ],
+        2,
+        "本動詞 will outsource あり → 動詞選択肢3つを即消去 → instead of。",
+        "同支店は今年、自社車両を拡大する代わりに配送を外部委託します。",
+        "consists of / applies to / relies on は動詞表現のため接続詞なしでは入れない。動名詞 expanding と組める前置詞句 instead of が唯一解。"
+      ],
+      [
+        "W028",
+        4,
+        2,
+        "_____ managing the Osaka sales team, Ms. Sato oversees overseas partner accounts.",
+        [
+          "Assists with",
+          "During",
+          "Refers to",
+          "In addition to"
+        ],
+        3,
+        "本動詞 oversees あり → 動詞 Assists with / Refers to 消去。During は動名詞不可。「〜に加えて」→ In addition to。",
+        "大阪営業チームの管理に加えて、佐藤さんは海外パートナー顧客も統括しています。",
+        "Assists with と Refers to は動詞表現のため接続詞なしでは不可。During は動名詞 managing をとらない。「〜に加えて（追加）」を表す前置詞句 In addition to が正解。"
+      ],
+      [
+        "W029",
+        4,
+        3,
+        "No staff member may enter the cleanroom _____ wearing protective footwear.",
+        [
+          "without",
+          "avoids",
+          "requires",
+          "during"
+        ],
+        0,
+        "本動詞 may enter あり → 動詞 avoids / requires 消去。during は動名詞不可 → without -ing。",
+        "防護靴を着用せずにクリーンルームへ立ち入ることはどのスタッフにも許可されません。",
+        "avoids と requires は動詞表現のため接続詞なしでは不可。during は動名詞 wearing をとらない。「〜せずに」を表す前置詞 without が正解。"
+      ],
+      [
+        "W030",
+        4,
+        3,
+        "_____ checking the invoice twice, the clerk still overlooked a shipping surcharge.",
+        [
+          "Belongs to",
+          "Despite",
+          "Consists of",
+          "During"
+        ],
+        1,
+        "逆接（2回確認したのに見落とした）＋動詞消去＋During不可 → Despite -ing。",
+        "請求書を2回確認したにもかかわらず、係員は配送料の割増を見落としてしまいました。",
+        "Belongs to と Consists of は動詞表現のため接続詞なしでは不可。During は動名詞 checking をとらない。逆接を表す前置詞 Despite が正解。"
+      ],
+      [
+        "W031",
+        5,
+        1,
+        "The finance team could not verify the receipt, and _____ could the external auditors.",
+        [
+          "meanwhile",
+          "therefore",
+          "neither",
+          "so"
+        ],
+        2,
+        "前節否定（could not）＋後節倒置（could S）→ neither。so は肯定用。",
+        "財務チームは領収書を確認できず、外部監査人たちも同様にできませんでした。",
+        "前節の否定を受けて倒置を導き「〜もまた…ない」を表すのは neither。so は肯定文用で、接続副詞の meanwhile / therefore はこの倒置構文を作れない。"
+      ],
+      [
+        "W032",
+        5,
+        1,
+        "The supplier did not meet the Friday deadline, _____ did it send a delay notice.",
+        [
+          "so",
+          "either",
+          "meanwhile",
+          "nor"
+        ],
+        3,
+        "前節否定＋カンマのみで2節接続＋倒置 did it send → 等位接続詞 nor。",
+        "サプライヤーは金曜の期限を守れず、遅延通知も送りませんでした。",
+        "カンマだけで2節をつなぎ倒置を伴えるのは等位接続詞 nor のみ。so は肯定用、either は文末の否定一致用（not ... either）、meanwhile は接続副詞のためカンマだけでは2節をつなげない。"
+      ],
+      [
+        "W033",
+        5,
+        2,
+        "Our Tokyo office expanded its remote policy, and _____ did the Nagoya branch.",
+        [
+          "so",
+          "neither",
+          "nor",
+          "however"
+        ],
+        0,
+        "前節肯定（expanded）＋倒置 did S → 肯定同意の so。反射で neither を選ばない。",
+        "東京オフィスはリモート制度を拡大し、名古屋支店も同様に拡大しました。",
+        "前節が肯定文（expanded）なので否定用の neither / nor は不可。接続副詞 however もこの倒置構文を作れない。肯定の「〜もまたそうだ」を表す so が正解。"
+      ],
+      [
+        "W034",
+        5,
+        2,
+        "Ms. Park has not reviewed the updated manual, and _____ have the new technicians.",
+        [
+          "perhaps",
+          "neither",
+          "so",
+          "rather"
+        ],
+        1,
+        "前節否定（has not）＋倒置 have S → neither。",
+        "パークさんは改訂マニュアルを確認しておらず、新技術者たちも確認していません。",
+        "前節の否定（has not reviewed）を受けて倒置を導く neither が正解。so は肯定文用で、副詞の perhaps / rather は倒置構文を作れない。"
+      ],
+      [
+        "W035",
+        5,
+        3,
+        "The conference room is not ready for the guests, and neither _____ the microphones.",
+        [
+          "is",
+          "do",
+          "are",
+          "have"
+        ],
+        2,
+        "neither 倒置＋後ろの真の主語 the microphones（複数）→ are。",
+        "会議室は来客の準備ができておらず、マイクも準備できていません。",
+        "前節の is に釣られず、倒置の後ろにある複数主語 the microphones と補語 ready に合う be 動詞 are を選ぶ。is（単数）、do / have（be 動詞ではない）は不可。"
+      ],
+      [
+        "W036",
+        5,
+        3,
+        "At no time _____ customer payment records exposed during last night's outage.",
+        [
+          "was",
+          "did",
+          "had",
+          "were"
+        ],
+        3,
+        "否定句文頭倒置＋複数主語 records ＋過去分詞 exposed → 受動態の were。",
+        "昨夜の障害の間、顧客の支払記録が露出したことは一度もありませんでした。",
+        "複数主語 customer payment records と過去分詞 exposed の受動態倒置なので were が正解。was は単数用、did は後ろに動詞原形が必要、had は受動態（had been exposed）を作れないため不可。"
+      ],
+      [
+        "W037",
+        6,
+        1,
+        "All reimbursement claims must be submitted _____ 5:00 P.M. on Thursday.",
+        [
+          "by",
+          "until",
+          "within",
+          "along"
+        ],
+        0,
+        "完了動作（submitted）＋時点（5:00 P.M.）→ 期限の by。within は期間用。",
+        "すべての精算申請は木曜日の午後5時までに提出されなければなりません。",
+        "submitted（提出する）という1回で完了する動作の締切時刻（時点）なので by が正解。until は状態の継続、within は後ろに期間が必要、along（〜に沿って）は場所の前置詞のため不可。"
+      ],
+      [
+        "W038",
+        6,
+        1,
+        "Refunds for canceled tickets will be issued _____ seven business days.",
+        [
+          "by",
+          "within",
+          "until",
+          "among"
+        ],
+        1,
+        "後ろが期間（seven business days）＋「〜以内に」→ within。",
+        "キャンセルされたチケットの返金は7営業日以内に発行されます。",
+        "「7営業日以内に」という期間の上限を表すため within が正解。by は時点用、until は継続の終点、among（〜の間で）は場所・集団の前置詞のため不可。"
+      ],
+      [
+        "W039",
+        6,
+        2,
+        "The exhibition gallery will remain open _____ 8:00 P.M. during the holiday week.",
+        [
+          "by",
+          "within",
+          "until",
+          "into"
+        ],
+        2,
+        "継続状態（remain open）＋終点（8:00 P.M.）→ until。",
+        "展示ギャラリーは連休中、午後8時まで開館し続けます。",
+        "remain open（開館し続ける）という状態の継続の終点を表すため until が正解。by は完了期限、within は期間用、into（〜の中へ）は移動の前置詞のため不可。"
+      ],
+      [
+        "W040",
+        6,
+        2,
+        "High-speed Wi-Fi is now accessible _____ all three floors of the research annex.",
+        [
+          "into",
+          "to",
+          "until",
+          "throughout"
+        ],
+        3,
+        "空間全体への広がり（all three floors）→ throughout。",
+        "現在、研究別館の全3フロアにわたって高速Wi-Fiが利用可能です。",
+        "建物・フロア全体に及ぶ意味の throughout が正解。into は「〜の中へ」の移動、to は方向・対象、until は時の終点のため不可。"
+      ],
+      [
+        "W041",
+        6,
+        3,
+        "Demand for the compact purifier remained strong _____ the entire fiscal year.",
+        [
+          "throughout",
+          "by",
+          "within",
+          "into"
+        ],
+        0,
+        "期間全体を通してずっと（the entire fiscal year）→ throughout。",
+        "小型空気清浄機の需要は会計年度全体を通して堅調でした。",
+        "年度全体という期間の網羅を強調する throughout が正解。by（期限）と within（〜以内に）は上限を表し継続に合わず、into は移動を表すため不可。"
+      ],
+      [
+        "W042",
+        6,
+        3,
+        "The replacement sensor should arrive _____ the next forty-eight hours.",
+        [
+          "by",
+          "within",
+          "until",
+          "between"
+        ],
+        1,
+        "後ろが期間（the next forty-eight hours）＋到着完了 → within。",
+        "交換用センサーは今後48時間以内に到着する予定です。",
+        "時点ではなく「今後48時間」という期間の上限を表すため、by ではなく within が正解。until は継続の終点、between は「AとBの間に」のペアが必要なため不可。"
+      ]
     ];
 
     const QUESTIONS = RAW.map(r => ({
@@ -743,6 +1361,8 @@
       const sec = Number(Math.max(0.1, (now - state.ses.startMs) / 1000).toFixed(1));
       const ok = !timeUp && selOrig === q.answer;
       const selText = timeUp ? "時間切れ" : (selOrig >= 0 ? q.choices[selOrig] : "未選択");
+      const ansDisp = state.ses.curOrder.indexOf(q.answer);
+      const ansLabel = ansDisp >= 0 ? `${LETTERS[ansDisp]} ${q.choices[q.answer]}` : q.choices[q.answer];
 
       const prev = state.data.answers[q.id] || { attempts: 0, correctCount: 0, streak: 0, history: [] };
       const streak = ok ? (Number(prev.streak) || 0) + 1 : 0;
@@ -775,9 +1395,9 @@
       $("qText").innerHTML = esc(q.question).replace(/_{3,}/g, `<span class="blank">${esc(q.choices[q.answer])}</span>`);
 
       const rb = $("resBadge");
-      if (timeUp) { rb.className = "res-b ng"; rb.textContent = `⏱️ 時間切れ（正解: ${q.choices[q.answer]}）`; }
+      if (timeUp) { rb.className = "res-b ng"; rb.textContent = `⏱️ 時間切れ（正解: ${ansLabel}）`; }
       else if (ok) { rb.className = "res-b ok"; rb.textContent = `⭕ 正解！（${sec.toFixed(1)}秒 / 連続${streak}）`; }
-      else { rb.className = "res-b ng"; rb.textContent = `❌ 不正解（正解: ${q.choices[q.answer]}）`; }
+      else { rb.className = "res-b ng"; rb.textContent = `❌ 不正解（正解: ${ansLabel}）`; }
 
       const lvMeta = LEVELS[q.level - 1] || LEVELS[1];
       $("expCat").textContent = q.category;
@@ -952,7 +1572,18 @@
           await navigator.clipboard.writeText(txt);
           $("statusMsg").textContent = "JSONをクリップボードにコピーしました。";
         } catch {
-          $("statusMsg").textContent = "コピーに失敗しました。「JSON保存」をお使いください。";
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand && document.execCommand("copy");
+          ta.remove();
+          $("statusMsg").textContent = ok
+            ? "JSONをクリップボードにコピーしました。"
+            : "コピーに失敗しました。「JSON保存」をお使いください。";
         }
       });
 
