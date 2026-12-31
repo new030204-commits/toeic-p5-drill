@@ -429,6 +429,34 @@
     .mini-fill.mid { background: var(--warning); }
     .mini-fill.low { background: var(--danger); }
 
+    .bar-card-link {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color var(--transition), background-color var(--transition), transform var(--transition);
+    }
+
+    .bar-card-link:hover {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    .bar-card-link:active {
+      transform: translateY(0);
+    }
+
+    .bar-card-link:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .bar-arrow {
+      color: var(--primary);
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
     /* =========================================================================
        バッジ・ピル・ボタン
        ========================================================================= */
@@ -1007,7 +1035,7 @@
           </div>
         </div>
 
-        <div class="setting-label"><span>章別 進捗・正答率</span></div>
+        <div class="setting-label"><span>章別 進捗・正答率（タップで各章ページへ）</span></div>
         <div id="chapterBars" class="bars-grid"></div>
 
         <div class="setting-label"><span>難易度別 進捗・正答率</span></div>
@@ -1879,13 +1907,13 @@
         const rate = s.attempted > 0 ? Math.round((s.correct / s.attempted) * 100) : 0;
         const cls = s.attempted === 0 ? "" : rate >= 80 ? "high" : rate >= 60 ? "mid" : "low";
         return `
-          <div class="bar-card">
+          <a class="bar-card bar-card-link" href="${escapeHtml(ch.file)}" aria-label="${escapeHtml(ch.num)} ${escapeHtml(ch.title)}の演習ページを開く">
             <div class="bar-head">
-              <span>${escapeHtml(ch.num)} ${escapeHtml(ch.title)}</span>
+              <span>${escapeHtml(ch.num)} ${escapeHtml(ch.title)}<span class="bar-arrow">›</span></span>
               <span class="bar-meta">${s.attempted > 0 ? rate + "%" : "--%"} (${s.attempted}/${s.total})</span>
             </div>
             <div class="mini-track"><div class="mini-fill ${cls}" style="width:${s.attempted > 0 ? rate : 0}%;"></div></div>
-          </div>
+          </a>
         `;
       }).join("");
 
@@ -2311,6 +2339,13 @@
       });
 
       document.addEventListener("keydown", handleKeyDown);
+
+      window.addEventListener("pageshow", e => {
+        if (e.persisted && state.allQuestions.length > 0 && !$("homeView").classList.contains("hidden")) {
+          renderDashboard();
+          updateMatchHint();
+        }
+      });
 
       loadAllChapters();
     }
