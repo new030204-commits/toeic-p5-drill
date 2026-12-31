@@ -626,8 +626,13 @@
         if (p.answers && typeof p.answers === "object" && !Array.isArray(p.answers)) {
           Object.keys(p.answers).forEach(k => {
             const v = p.answers[k];
-            if (v && typeof v === "object") {
-              ans[k] = { selected: Number(v.selected), correct: Boolean(v.correct), updatedAt: Number(v.updatedAt) || Date.now() };
+            if (v && typeof v === "object" && !Array.isArray(v)) {
+              ans[k] = {
+                ...v,
+                selected: (v.selected != null && Number.isFinite(Number(v.selected))) ? Number(v.selected) : -1,
+                correct: Boolean(v.correct),
+                updatedAt: Number(v.updatedAt) || Date.now()
+              };
             }
           });
         }
@@ -635,7 +640,7 @@
         if (p.bookmarks && typeof p.bookmarks === "object" && !Array.isArray(p.bookmarks)) {
           Object.keys(p.bookmarks).forEach(k => { if (p.bookmarks[k]) bm[k] = true; });
         }
-        state.data = { answers: ans, bookmarks: bm };
+        state.data = { ...p, answers: ans, bookmarks: bm };
       } catch (e) {
         state.data = { answers: {}, bookmarks: {} };
       }
@@ -835,7 +840,21 @@
       const sec = Math.max(0.1, (Date.now() - state.ses.startMs) / 1000);
       const ok = !timeUp && sel === q.answer;
 
-      state.data.answers[q.id] = { selected: sel, correct: ok, updatedAt: Date.now() };
+      const prev = (state.data.answers[q.id] && typeof state.data.answers[q.id] === "object")
+        ? state.data.answers[q.id]
+        : {};
+      const baseAttempts = (Number(prev.attempts) > 0)
+        ? Number(prev.attempts)
+        : (Object.keys(prev).length > 0 ? 1 : 0);
+      state.data.answers[q.id] = {
+        ...prev,
+        attempts: baseAttempts + 1,
+        correct: ok,
+        isCorrect: ok,
+        lastCorrect: ok,
+        selected: sel,
+        updatedAt: Date.now()
+      };
       saveData();
       state.ses.res.push({ q, sel, ok, timeUp, sec });
 
